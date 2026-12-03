@@ -50,7 +50,7 @@ def main():
 
     # ── 1. per model ──
     print(f"run '{args.tag}': {len({r['row'] for r in runs})} papers × {len(models)} models\n")
-    print(f"{'model':<10} {'ok':>5} {'given':>6} {'kept':>5} {'bad id':>6} {'bad ev':>6} {'ev ok':>6} "
+    print(f"{'model':<10} {'ok':>5} {'given':>6} {'kept':>5} {'review':>6} {'bad id':>6} {'bad ev':>6} {'ev ok':>6} "
           f"{'in tok':>7} {'cached':>7} {'out tok':>7} {'think':>6} {'¥ total':>8} {'¥/paper':>8} {'sec':>5}")
     total = 0.0
     for m in models:
@@ -72,7 +72,7 @@ def main():
         checked = c["given"] - c["unknown_id"]
         ev_ok = f"{(checked - c['evidence_failed']) / checked:.0%}" if checked else "-"
         lat = [r["latency_s"] for r in rs if r["latency_s"]]
-        print(f"{m:<10} {len(ok):>2}/{len(rs):<2} {c['given']:>6} {c['accepted']:>5} {c['unknown_id']:>6} "
+        print(f"{m:<10} {len(ok):>2}/{len(rs):<2} {c['given']:>6} {c['accepted']:>5} {c['review']:>6} {c['unknown_id']:>6} "
               f"{c['evidence_failed']:>6} {ev_ok:>6} {u['in']:>7} {u['cached']:>7} {u['out']:>7} {u['think']:>6} "
               f"{cost:>8.4f} {cost / len(rs):>8.4f} {sum(lat) / max(len(lat), 1):>5.0f}")
         for r in rs:
@@ -94,6 +94,8 @@ def main():
             for l in r["validation"]["labels"]:
                 tag = SHORT[m] + ("*" if l["role"] == "primary" else "")
                 votes[l["facet"]][l["value"]].append(tag)
+            for l in r["validation"].get("review", []):
+                votes[l["facet"]][l["value"]].append(SHORT[m] + "?")
             for p in r["validation"]["pending"]:
                 pending[p].append(SHORT[m])
         n = sum(1 for m in models if latest.get((row, m), {}).get("status") == "ok")
@@ -117,7 +119,7 @@ def main():
                 for x in (r or {}).get("validation", {}).get("rejected", []) if r and r["status"] == "ok" else []:
                     cited = x.get("evidence") or x.get("cited") or ""
                     print(f"    ✗ {SHORT[m]} {x['facet']}:{x['value']} {x['reason']}  {str(cited)[:90]!r}")
-    print("\n(* = chosen as primary IS topic)")
+    print("\n(* = chosen as primary IS topic; ? = set aside for review, not shown)")
 
 
 if __name__ == "__main__":

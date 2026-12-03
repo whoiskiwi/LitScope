@@ -5,7 +5,7 @@
 # Bump `version` whenever a definition changes, so stored labels record which
 # definitions they were produced under.
 
-version: 0.2.1   # 0.2.1 (2026-12-03): related topics optional; AI topic must be in the research question. 0.2.0: decision questions + examples; government/firm records; manipulation / changed / measured
+version: 0.2.2   # 0.2.2 (2026-12-03): manipulation = researcher-assigned conditions only (model benchmarks excluded); firm records = transaction & fulfilment records; adoption / theory questions sharpened. 0.2.1: related topics optional; AI topic must be in the research question. 0.2.0: decision questions + examples; government/firm records; manipulation / changed / measured
 
 # How each facet gets its values:
 #   metadata  copied from the source record (no model)
@@ -102,20 +102,32 @@ facets:
     scope: all
 
   - id: manipulated_observed
-    name: What Was Changed / What Was Measured
-    zh: 研究者主动改变的条件、测量的变量
+    name: Researcher-Assigned Conditions / Measured Variables
+    zh: 研究者分配的实验或干预条件、测量的变量
     assigned_by: extracted           # {manipulation: yes|no|unclear, changed: [...], measured: [...]}
     description: >-
-      manipulation = "yes" if the researchers themselves assigned different conditions to
-      different participants or units (experiments, A/B tests, built artifacts compared in
-      a study), "no" if the abstract makes clear it is observational (survey, archival data,
-      interviews), "unclear" if it does not say. changed = only those assigned conditions.
-      measured = the variables and outcomes measured, including constructs measured by
-      questionnaire (e.g. "work exhaustion", "trust").
-    question: What different conditions did the researchers actually give to different participants or units?
+      manipulation = "yes" only if the researchers themselves assigned different conditions
+      or interventions to different participants or units (people, stores, users, teams):
+      lab, online and field experiments, A/B tests, randomized interventions. "no" if the
+      abstract makes clear nothing was assigned: surveys, archival or observational data,
+      interviews, natural experiments and policy changes the researchers did not cause, and
+      a new model or algorithm compared with existing ones on the same data (that is
+      method.design design_build_evaluate and evidence_type performance_benchmark, not
+      an assigned condition). "unclear" if the abstract does not say. changed = only the
+      assigned conditions, each naming what was changed and who received it. measured =
+      the variables and outcomes measured, including constructs measured by questionnaire
+      (e.g. "work exhaustion", "trust").
+    question: What different conditions or interventions did the researchers themselves assign, and to which participants or units?
     examples:
-      positive: Participants were randomly shown one of two interface versions — changed = interface version
-      negative: A survey measures burnout and turnover intention — manipulation = no, both go to measured, changed stays empty
+      positive: >-
+        Stores are assigned to recommender system A or B and sales are compared —
+        manipulation = yes, changed = "recommender system version, assigned to stores";
+        participants randomly see one of two interface versions — changed = "interface version, assigned to participants"
+      negative: >-
+        Models A and B each forecast the same historical orders and their errors are
+        compared — manipulation = no; label performance_benchmark, plus design_build_evaluate
+        if A is the authors' own model; a survey measures burnout and turnover intention —
+        manipulation = no, both go to measured, changed stays empty
     cardinality: multi
     scope: all
 
@@ -135,12 +147,17 @@ facets:
       Named theoretical frameworks the authors use to derive hypotheses, explain the
       phenomenon or guide a design (e.g. "protection motivation theory", "technology
       acceptance model"). Constructs and variables ("work exhaustion", "trust") are not
-      theories — they go to manipulated_observed.measured. Leave empty unless the abstract
-      says a framework is used.
-    question: Which named framework do the authors use to form hypotheses, explain the phenomenon or guide the design?
+      theories — they go to manipulated_observed.measured. Nor are a mathematical technique,
+      a statistical or forecasting model (e.g. a sales diffusion model), or the phenomenon
+      being studied (a bias, a cost, an effect). Leave
+      empty unless the abstract says a theory or theoretical perspective is used.
+    question: Which named theory do the authors use, and what relationship does it explain?
     examples:
-      positive: '"Drawing on protection motivation theory, we hypothesize…" → protection motivation theory'
-      negative: '"Work exhaustion (job burnout) mediates…" → a construct, not a theory'
+      positive: '"Drawing on protection motivation theory, we hypothesize…" → protection motivation theory (explains why users follow security advice)'
+      negative: >-
+        "Work exhaustion (job burnout) mediates…" → a construct, not a theory; "the model
+        draws on fractional calculus" → a mathematical technique; "users show confirmation
+        bias" → the phenomenon studied, not a theory used to explain it
     cardinality: multi
     scope: all
 
@@ -194,5 +211,8 @@ rules:
       paper behavioral, and people's behavior is "technology adoption" only if a named
       technology is adopted, used or resisted; (b) mentioning or using AI does not by
       itself make AI the topic; (c) a company's own records are not government records;
-      (d) variables measured in a survey were not "changed" by the researchers; (e) a
-      construct is not a theory. Each has a decision question and examples in its facet.
+      (d) variables measured in a survey were not "changed" by the researchers, and a new
+      model compared with existing ones is a benchmark, not an assigned condition; (e) a
+      construct, a mathematical technique or the phenomenon studied is not a theory; (f) a
+      platform's clicks, listings or case studies are not transaction records. Each has a
+      decision question and examples in its facet.

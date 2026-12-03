@@ -22,10 +22,18 @@ values:
     name: Technology Adoption & User Behavior
     zh: 技术采纳与用户行为
     tags: [technology acceptance, continued use, user engagement, resistance to use, technology diffusion]
-    question: Which technology or information system do people adopt, use, keep using or resist? If you cannot name it, this topic does not apply.
+    question: >-
+      Is what the authors explain whether, why or how people or organizations adopt, use,
+      keep using or resist a named technology or information system? If the technology is
+      only the setting or the data source, or you cannot name it, this topic does not apply.
     examples:
-      positive: Why employees resist a mandatory enterprise system (survey, status quo bias)
-      negative: IT professionals' intention to quit their jobs (turnover) — behavioral research, but no technology is adopted or resisted
+      positive: >-
+        Why employees resist a mandatory enterprise system (survey, status quo bias); a game
+        model of when firms decide to adopt a shared data platform
+      negative: >-
+        IT professionals' intention to quit their jobs (turnover) — behavioral research, but
+        no technology is adopted or resisted; shoppers' price sensitivity studied with a
+        mobile app's purchase logs — the app is only the data source
 
   - id: hci_human_ai
     name: Human–Computer Interaction & Human–AI Collaboration
@@ -60,7 +68,10 @@ values:
     question: Is AI, analytics or a decision aid the thing the paper studies or builds — its design, performance, use or effects? Applies to primary and related topics alike; your research_question should then mention it.
     examples:
       positive: A deep learning method for detecting fake reviews, evaluated on three datasets; how physicians respond to AI diagnostic advice
-      negative: Machine learning is used to estimate the causal effect of email advertising on sales — label method.analysis machine_learning; the topic is advertising and retail
+      negative: >-
+        Machine learning is used to estimate the causal effect of email advertising on sales —
+        label method.analysis machine_learning; the topic is advertising and retail. AI is
+        mentioned only in the background, implications or future research — no label
 
   - id: is_development_implementation
     name: IS Design, Development & Implementation

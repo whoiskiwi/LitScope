@@ -52,6 +52,10 @@ _TAILS = [
                                    r"(?:[\w\-]+\s){0,3}?(?:professor|lecturer|doctoral|Ph\.?D|"
                                    r"postdoc\w*|candidate|scientist)\b)", re.S)),
     ("copyright",       re.compile(r"\s*(?:Copyright\s*)?(?:©|\([cC]\))\s*(?:\d{4}|[A-Z]).{0,200}$", re.S)),
+    # A reference-list entry glued on after the last sentence, with its footnote number:
+    # "…adoption.88 Sun Yin, H.H.; Langenheldt, K.; … [Taylor & Francis Online], [Google Scholar]"
+    ("reference",       re.compile(_END + r"\d{0,3}\s*(?=[A-Z][\w\-’']+(?: [A-Z][\w\-’']+)*, (?:[A-Z]\.)+[;,]"
+                                   r".{0,500}?\[(?:Taylor & Francis Online|Google Scholar|Web of Science|CrossRef))", re.S)),
 ]
 
 # Whole-field contents that are not an abstract.

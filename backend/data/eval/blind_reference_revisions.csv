@@ -1,0 +1,6 @@
+row,judgement,v1,v2,date,reason
+699,manipulation,yes,no,2026-12-03,"Codebook 0.2.2: computational experiments comparing the authors' provisioning policies are a benchmark, not conditions assigned to participants or units."
+3996,manipulation,yes,no,2026-12-03,"Codebook 0.2.2: a new deep-learning model evaluated against existing ones on public datasets is a benchmark, not an assigned condition."
+268,manipulation,yes,no,2026-12-03,"Codebook 0.2.2: the privacy framework is compared with ten baselines on the same trajectories — a benchmark, not an assigned condition."
+430,manipulation,yes,no,2026-12-03,"Codebook 0.2.2: the sales model is compared with benchmark models on the same data — a benchmark, not an assigned condition."
+920,manipulation,yes,no,2026-12-03,"Codebook 0.2.2: the readmission model is compared with extant models on the same data — a benchmark, not an assigned condition."

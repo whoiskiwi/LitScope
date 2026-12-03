@@ -3,8 +3,9 @@ litscope/labeling/validate.py — Check one model answer against the codebook an
 
 Models cite evidence by sentence number ([T] title, [S1] … abstract sentences). A label
 survives only if its id belongs to that facet and it cites at least one sentence that
-exists; the program then attaches the original sentence text itself. Everything removed
-is counted so the pilot report can compare models on it.
+exists; the program then attaches the original sentence text itself. Every label ends in
+one of three lists, each entry with its reason: kept (`labels`), set aside for review
+(`review` — not shown, not discarded) or removed (`rejected`).
 """
 
 import json
@@ -22,6 +23,9 @@ _AI_TERMS = re.compile(r"\b(?:AI|artificial intelligence|machine learning|ML|dee
                        r"analytics|data[- ]driven|big data|predict\w*|forecast\w*|decision (?:support|aid)\w*|"
                        r"recommend\w*|automat\w*|chatbots?|bots?|LLMs?|language models?|generative|"
                        r"expert systems?|knowledge-based|intelligent)\b", re.I)
+# Words that mark a named theory in the text; a "theory" cited without any of them is
+# usually a construct, a technique or the phenomenon studied ("fractional calculus").
+_THEORY_TERMS = re.compile(r"theor|perspective|\blens\b|framework|economics|\bview\b|paradigm", re.I)
 
 
 def normalize(text: str) -> str:
@@ -66,10 +70,10 @@ def _items(value):
 
 def validate(answer: dict, cb: Codebook, sentences: dict) -> dict:
     """
-    Returns {"facts", "labels", "rejected", "pending", "problems", "counts"}.
-    Each label: {facet, value, role, sentences, why}.
+    Returns {"facts", "labels", "review", "rejected", "pending", "problems", "counts"}.
+    Each label: {facet, value, role, sentences, why}; review and rejected entries add "reason".
     """
-    labels, rejected, problems = [], [], []
+    labels, review, rejected, problems = [], [], [], []
     all_ids = {key: cf.ids for key, cf in cb.controlled.items()}
 
     def check(facet, item, role=None, controlled=True):
@@ -145,32 +149,45 @@ def validate(answer: dict, cb: Codebook, sentences: dict) -> dict:
             labels.append({**l, "value": parents[l["value"]], "role": "implied"})
             have.add(parents[l["value"]])
 
-    # Topic labels that contradict the model's own reasoning.
+    # Topic labels that contradict the model's own reasoning. AI / analytics must be named
+    # in the model's research question or in the paper's own title.
     question = str(answer.get("research_question") or "")
+    title    = sentences.get("T", "")
     for l in list(labels):
         if l["facet"] != "is_topic":
             continue
         reason = None
         if l.get("why") and _WHY_DENIES.search(str(l["why"])):
             reason = "why_contradicts"
-        elif l["value"] == "ai_analytics_decision_support" and not _AI_TERMS.search(question):
-            reason = "not_in_research_question"
+        elif l["value"] == "ai_analytics_decision_support" and not _AI_TERMS.search(question + " " + title):
+            reason = "not_in_research_question_or_title"
         if reason:
             labels.remove(l)
             rejected.append({**l, "reason": reason})
+
+    # A theory whose cited sentences and title never speak of a theory goes to review.
+    for l in list(labels):
+        if l["facet"] == "theory":
+            cited = " ".join(sentences.get(k, "") for k in l["sentences"])
+            if not _THEORY_TERMS.search(cited + " " + title):
+                labels.remove(l)
+                review.append({**l, "reason": "no_theory_word_in_text"})
 
     proposed = [l for l in labels if l["role"] != "implied" and l["sentences"]]
     return {
         "facts":    {k: answer.get(k) for k in ("research_question", "approach")},
         "labels":   labels,
+        "review":   review,
         "rejected": rejected,
         "pending":  [p for p in (answer.get("pending") or []) if isinstance(p, str)],
         "problems": problems,
         "counts": {
-            "given":           len(proposed) + len(rejected),
+            "given":           len(proposed) + len(review) + len(rejected),
             "accepted":        len(proposed),
             "unknown_id":      sum(r["reason"] == "unknown_id" or r["reason"].startswith("id_from_") for r in rejected),
             "evidence_failed": sum(r["reason"] == "no_valid_sentence" for r in rejected),
-            "inconsistent":    sum(r["reason"] in ("why_contradicts", "not_in_research_question") for r in rejected),
+            "inconsistent":    sum(r["reason"] in ("why_contradicts", "not_in_research_question_or_title")
+                                   for r in rejected),
+            "review":          len(review),
         },
     }

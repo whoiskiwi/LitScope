@@ -48,12 +48,21 @@ data_source:     # 取数方式 — where the evidence comes from
       positive: Census, tax, court or public health-insurance claims data
       negative: A retailer's own purchase records (→ firm_records)
   - id: firm_records
-    name: Company Business Records
-    zh: 企业经营记录
-    question: Are these a company's own operational records — sales, orders, customer accounts, ERP or CRM data?
+    name: Firm / Platform Transaction & Fulfilment Records
+    zh: 企业／平台交易与履约记录
+    question: >-
+      What events do the records log? Only real orders, payments, refunds or deliveries kept
+      by a firm or platform — or sales volumes summed from them — count. If the abstract only
+      says "data from platform X" without saying what was recorded, do not use this label.
     examples:
-      positive: Item-level purchase records from a retailer's stores and website
-      negative: Government statistics on firm counts (→ government_records); platform clickstreams alone (→ digital_trace)
+      positive: >-
+        Ride-hailing orders with pickup time and fare; a retailer's item-level purchase
+        records; monthly unit sales of a product
+      negative: >-
+        Clicks, page views and searches (→ digital_trace); an app or add-on directory, or a
+        vendor's published customer case studies (→ documents_text); M&A deal databases and
+        stock prices (→ financial_market_data); government statistics on firm counts
+        (→ government_records)
   - { id: secondary_survey,     name: Secondary Survey / Panel Data,     zh: 二手调查或面板数据 }
   - { id: sensor_device,        name: Sensor / Device Data,              zh: 传感器或设备数据 }
   - { id: benchmark_dataset,    name: Benchmark Datasets,                zh: 基准数据集 }
