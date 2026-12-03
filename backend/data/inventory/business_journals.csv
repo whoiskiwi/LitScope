@@ -1,0 +1,30 @@
+field,query_name,openalex_id,display_name,issn_l,publisher,articles_with_abstract,articles_without_abstract
+Accounting,The Accounting Review,S160506855,The Accounting Review,0001-4826,American Accounting Association,7764,142
+Accounting,Journal of Accounting and Economics,S62142384,Journal of Accounting and Economics,0165-4101,Elsevier BV,127,1289
+Accounting,Journal of Accounting Research,S111116695,Journal of Accounting Research,0021-8456,Wiley,2132,68
+Finance,The Journal of Finance,S5353659,The Journal of Finance,0022-1082,Wiley,3776,6156
+Finance,Journal of Financial Economics,S149240962,Journal of Financial Economics,0304-405X,Elsevier BV,402,3821
+Finance,Review of Financial Studies,S170137484,Review of Financial Studies,0893-9454,Oxford University Press,2946,34
+Information Systems,Information Systems Research,S202812398,Information Systems Research,1047-7047,Institute for Operations Research and the Management Sciences,1704,148
+Information Systems,INFORMS Journal on Computing,S165318533,INFORMS journal on computing,0899-1499,Institute for Operations Research and the Management Sciences,2483,61
+Information Systems,MIS Quarterly,S57293258,MIS Quarterly,0276-7783,MIS Quarterly,1898,353
+Marketing,Journal of Consumer Research,S145429826,Journal of Consumer Research,0093-5301,Oxford University Press,2722,299
+Marketing,Journal of Marketing,S142990027,Journal of Marketing,0022-2429,SAGE Publishing,4200,2836
+Marketing,Journal of Marketing Research,S119950638,Journal of Marketing Research,0022-2437,SAGE Publishing,3461,614
+Marketing,Marketing Science,S163534328,Marketing Science,0732-2399,Institute for Operations Research and the Management Sciences,1987,189
+Operations,Management Science,S33323087,Management Science,0025-1909,Institute for Operations Research and the Management Sciences,11747,1227
+Operations,Operations Research,S125775545,Operations Research,0030-364X,Institute for Operations Research and the Management Sciences,6877,311
+Operations,Journal of Operations Management,S142306484,Journal of Operations Management,0272-6963,Wiley,1564,238
+Operations,Manufacturing & Service Operations Management,S81410195,Manufacturing & Service Operations Management,1523-4614,Institute for Operations Research and the Management Sciences,1678,47
+Operations,Production and Operations Management,S149070780,Production and Operations Management,1059-1478,SAGE Publishing,3198,363
+Management,Academy of Management Journal,S117778295,Academy of Management Journal,0001-4273,Academy of Management,3944,215
+Management,Academy of Management Review,S46763546,Academy of Management Review,0363-7425,Academy of Management,2321,341
+Management,Administrative Science Quarterly,S143668711,Administrative Science Quarterly,0001-8392,SAGE Publishing,1772,1327
+Management,Organization Science,S206124708,Organization Science,1047-7039,Institute for Operations Research and the Management Sciences,2388,136
+Management,Journal of International Business Studies,S38024979,Journal of International Business Studies,0047-2506,Palgrave Macmillan,214,2407
+Management,Strategic Management Journal,S102949365,Strategic Management Journal,0143-2095,Wiley,3427,99
+Economics,American Economic Review,S23254222,American Economic Review,0002-8282,American Economic Association,7002,2927
+Economics,Econometrica,S95464858,Econometrica,0012-9682,Wiley,3867,2988
+Economics,Journal of Political Economy,S95323914,Journal of Political Economy,0022-3808,University of Chicago Press,3376,4301
+Economics,The Quarterly Journal of Economics,S203860005,The Quarterly Journal of Economics,0033-5533,Oxford University Press,4419,1913
+Economics,The Review of Economic Studies,S88935262,The Review of Economic Studies,0034-6527,Oxford University Press,2635,1475

@@ -1,0 +1,69 @@
+# research_traditions.yaml — The research traditions of IS and business research.
+#
+# Multi-select: one paper can draw on several traditions (e.g. a field experiment on a
+# redesigned interface that also estimates the revenue effect = behavioral + design
+# science + economics). Scope: business-school papers.
+#
+# Basis: the traditions discussed by the Association for Information Systems
+# (behavioral, organizational, economics of IS, design science), consistent with the
+# research streams in Banker & Kauffman (2004, Management Science 50(3)).
+# The legacy `is_behavioral` label maps to `behavioral` (see legacy_mapping).
+
+version: 0.1.0
+
+values:
+  - id: behavioral
+    name: Behavioral
+    zh: 行为研究
+    question: How do people perceive, decide about and use systems, products or information?
+    include:
+      - Explains individual judgments, motivation, attitudes, intentions or choices
+      - Tests a model of human behavior (often with surveys or experiments on people)
+    exclude:
+      - Merely surveys people to measure firm-level facts (→ organizational or economics)
+      - Mentions "users" or "consumers" without explaining their judgments or choices
+    examples:
+      positive: "Why do employees resist mandatory enterprise systems? (survey, status quo bias)"
+      negative: "Optimal pricing of cloud services under demand uncertainty (analytical model)"
+
+  - id: organizational
+    name: Organizational
+    zh: 组织研究
+    question: How do systems change work, structures, processes and coordination in organizations?
+    include:
+      - Division of labor, routines, governance, implementation, coordination, institutional change
+      - Often case studies, field studies, process theories, organization-level surveys
+    exclude:
+      - Firm-level financial outcomes without an organizational mechanism (→ economics)
+    examples:
+      positive: "How an ERP implementation reshaped coordination across departments (case study)"
+      negative: "Consumer trust in online vendors (individual-level survey)"
+
+  - id: economics
+    name: Economics
+    zh: 经济学研究
+    question: What costs, benefits, prices, productivity or market changes do systems create?
+    include:
+      - Outcomes are prices, productivity, costs, revenue, welfare, market structure, competition
+      - Econometric analysis of archival/field data, analytical (game-theoretic) models
+    exclude:
+      - Perceived value measured by questionnaire only (→ behavioral)
+    examples:
+      positive: "The effect of online reviews on sales: evidence from a natural experiment"
+      negative: "Antecedents of perceived usefulness of mobile banking"
+
+  - id: design_science
+    name: Design Science
+    zh: 设计科学
+    question: How should a system or artifact be designed, and does it demonstrably solve the problem?
+    include:
+      - Proposes and evaluates an artifact: system, algorithm, model, method, interface or design principles
+      - Evaluation shows the artifact works (experiments, benchmarks, field deployment)
+    exclude:
+      - Uses an existing algorithm only as an analysis tool (→ a method, not this tradition)
+    examples:
+      positive: "A deep learning method for detecting fraudulent reviews, evaluated on three datasets"
+      negative: "Using topic modeling to study what customers complain about"
+
+legacy_mapping:
+  is_behavioral_true: behavioral     # old label kept with its source; not a substitute for relabelling

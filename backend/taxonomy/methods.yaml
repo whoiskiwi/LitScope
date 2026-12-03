@@ -1,0 +1,63 @@
+# methods.yaml — How the authors got their evidence. Three independent sub-facets,
+# each multi-select, so "field experiment + platform log data + difference-in-differences"
+# can be filtered on any part.
+#
+# Basis: the MIS research-methodology categories of Palvia et al. (CAIS 2003, 2004),
+# extended with designs common in economics, finance and operations.
+# Rule R3: a technique used only to process data is an analysis method, never a topic
+# or focus.
+
+version: 0.1.0
+
+design:          # 研究设计 — the overall research strategy
+  - { id: lab_experiment,       name: Lab / Online Experiment,           zh: 实验室或在线实验 }
+  - { id: field_experiment,     name: Field Experiment / A-B Test,       zh: 现场实验 }
+  - { id: natural_experiment,   name: Natural / Quasi-Experiment,        zh: 自然实验或准实验 }
+  - { id: survey_study,         name: Survey Study,                      zh: 问卷研究 }
+  - { id: observational_archival, name: Observational / Archival Study,  zh: 观察性或档案数据研究,
+      note: "Econometric analysis of existing records (panel data, transactions, filings)" }
+  - { id: case_study,           name: Case Study,                        zh: 案例研究 }
+  - { id: qualitative_field_study, name: Interview / Ethnographic Field Study, zh: 访谈或民族志田野研究 }
+  - { id: action_research,      name: Action Research,                   zh: 行动研究 }
+  - { id: design_build_evaluate, name: Design & Evaluation of an Artifact, zh: 设计并评估人工制品,
+      note: "Design science; algorithm/system proposed and benchmarked" }
+  - { id: analytical_model,     name: Analytical / Mathematical Model,   zh: 分析模型或数学模型,
+      note: "Game theory, optimization, economic theory models" }
+  - { id: simulation,           name: Simulation,                        zh: 仿真模拟 }
+  - { id: literature_review,    name: Literature Review / Meta-Analysis, zh: 文献综述或元分析 }
+  - { id: conceptual,           name: Conceptual / Theory Development,   zh: 概念或理论构建 }
+  - { id: commentary,           name: Editorial / Commentary,            zh: 社论或评论 }
+
+data_source:     # 取数方式 — where the evidence comes from
+  - { id: questionnaire,        name: Questionnaire,                     zh: 问卷 }
+  - { id: experimental_measures, name: Experimental Measurements,        zh: 实验测量 }
+  - { id: interviews,           name: Interviews / Focus Groups,         zh: 访谈或焦点小组 }
+  - { id: observation,          name: Observation / Field Notes,         zh: 观察或田野笔记 }
+  - { id: digital_trace,        name: Digital Trace / Log Data,          zh: 数字痕迹或日志数据,
+      note: "Clickstreams, platform transactions, usage logs" }
+  - { id: user_generated_content, name: User-Generated Content,          zh: 用户生成内容,
+      note: "Online reviews, social media posts, forum text" }
+  - { id: financial_market_data, name: Financial / Market Data,          zh: 财务或市场数据,
+      note: "Stock prices, filings, accounting databases" }
+  - { id: documents_text,       name: Documents / Text Corpora,          zh: 文档或文本语料 }
+  - { id: administrative_records, name: Administrative / Government Records, zh: 行政或政府记录 }
+  - { id: secondary_survey,     name: Secondary Survey / Panel Data,     zh: 二手调查或面板数据 }
+  - { id: sensor_device,        name: Sensor / Device Data,              zh: 传感器或设备数据 }
+  - { id: benchmark_dataset,    name: Benchmark Datasets,                zh: 基准数据集 }
+  - { id: simulated_data,       name: Simulated Data,                    zh: 模拟数据 }
+  - { id: no_empirical_data,    name: No Empirical Data,                 zh: 无实证数据 }
+
+analysis:        # 分析方法 — how the evidence is analyzed
+  - { id: sem_pls,              name: SEM / PLS,                         zh: 结构方程或偏最小二乘 }
+  - { id: regression,           name: Regression / Econometrics,         zh: 回归或计量 }
+  - { id: causal_identification, name: Causal Identification (DiD, IV, RDD, matching), zh: 因果识别 }
+  - { id: experimental_stats,   name: Experimental Statistics (ANOVA, t-tests), zh: 实验统计 }
+  - { id: qualitative_coding,   name: Qualitative Coding / Grounded Theory, zh: 质性编码或扎根理论 }
+  - { id: content_analysis,     name: Content Analysis,                  zh: 内容分析 }
+  - { id: machine_learning,     name: Machine Learning / Predictive Modeling, zh: 机器学习或预测建模 }
+  - { id: text_mining_nlp,      name: Text Mining / NLP,                 zh: 文本挖掘或自然语言处理 }
+  - { id: network_analysis,     name: Network Analysis,                  zh: 网络分析 }
+  - { id: optimization_derivation, name: Optimization / Mathematical Derivation, zh: 优化或数学推导 }
+  - { id: agent_based_simulation, name: Agent-Based / Monte Carlo Simulation, zh: 智能体或蒙特卡洛仿真 }
+  - { id: meta_analytic,        name: Meta-Analytic Synthesis,           zh: 元分析综合 }
+  - { id: bibliometric,         name: Bibliometric / Citation Analysis,  zh: 文献计量 }

@@ -1,0 +1,82 @@
+# disciplines.yaml — Discipline navigation (no model needed).
+#
+# Level 1: the six OECD Fields of Research and Development (Frascati Manual 2015,
+#          Table 2.2) — the homepage browsing entries.
+# Level 2: OpenAlex fields, mapped onto OECD. Papers get disciplines from the OpenAlex
+#          topics attached to them (primary topic → subfield → field → OECD), so this
+#          facet costs nothing to label. A field may map to two OECD fields; the
+#          mapping basis is recorded in `note`.
+# Business school: the first expansion's sub-disciplines, defined by OpenAlex subfields
+#          and by the journal list in data/inventory/business_journals.csv.
+
+version: 0.1.0
+
+oecd_fields:
+  - { id: oecd1, name: Natural Sciences,                   zh: 自然科学 }
+  - { id: oecd2, name: Engineering and Technology,         zh: 工程与技术 }
+  - { id: oecd3, name: Medical and Health Sciences,        zh: 医学与健康科学 }
+  - { id: oecd4, name: Agricultural and Veterinary Sciences, zh: 农业与兽医学 }
+  - { id: oecd5, name: Social Sciences,                    zh: 社会科学 }
+  - { id: oecd6, name: Humanities and the Arts,            zh: 人文与艺术 }
+
+# OpenAlex field id → OECD field(s)
+openalex_fields:
+  - { openalex_id: 26, name: Mathematics,                                oecd: [oecd1] }
+  - { openalex_id: 17, name: Computer Science,                           oecd: [oecd1], note: "OECD 1.2 Computer and information sciences" }
+  - { openalex_id: 31, name: Physics and Astronomy,                      oecd: [oecd1] }
+  - { openalex_id: 16, name: Chemistry,                                  oecd: [oecd1] }
+  - { openalex_id: 19, name: Earth and Planetary Sciences,               oecd: [oecd1] }
+  - { openalex_id: 23, name: Environmental Science,                      oecd: [oecd1, oecd2], note: "OECD 1.5 earth/environmental sciences; 2.7 environmental engineering" }
+  - { openalex_id: 13, name: "Biochemistry, Genetics and Molecular Biology", oecd: [oecd1] }
+  - { openalex_id: 24, name: Immunology and Microbiology,                oecd: [oecd1, oecd3], note: "OECD 1.6 biological sciences; 3.1 basic medicine" }
+  - { openalex_id: 28, name: Neuroscience,                               oecd: [oecd1, oecd3], note: "OECD 1.6 biological sciences; 3.1 basic medicine" }
+  - { openalex_id: 11, name: Agricultural and Biological Sciences,       oecd: [oecd4, oecd1], note: "OECD 4 agriculture; 1.6 biological sciences" }
+  - { openalex_id: 22, name: Engineering,                                oecd: [oecd2] }
+  - { openalex_id: 15, name: Chemical Engineering,                       oecd: [oecd2] }
+  - { openalex_id: 25, name: Materials Science,                          oecd: [oecd2] }
+  - { openalex_id: 21, name: Energy,                                     oecd: [oecd2] }
+  - { openalex_id: 27, name: Medicine,                                   oecd: [oecd3] }
+  - { openalex_id: 29, name: Nursing,                                    oecd: [oecd3] }
+  - { openalex_id: 35, name: Dentistry,                                  oecd: [oecd3] }
+  - { openalex_id: 36, name: Health Professions,                         oecd: [oecd3] }
+  - { openalex_id: 30, name: "Pharmacology, Toxicology and Pharmaceutics", oecd: [oecd3] }
+  - { openalex_id: 34, name: Veterinary,                                 oecd: [oecd4] }
+  - { openalex_id: 14, name: "Business, Management and Accounting",      oecd: [oecd5], note: "OECD 5.2 economics and business" }
+  - { openalex_id: 20, name: "Economics, Econometrics and Finance",      oecd: [oecd5], note: "OECD 5.2 economics and business" }
+  - { openalex_id: 18, name: Decision Sciences,                          oecd: [oecd5], note: "OECD 5.2; operations research is often filed under management science" }
+  - { openalex_id: 32, name: Psychology,                                 oecd: [oecd5], note: "OECD 5.1 psychology and cognitive sciences" }
+  - { openalex_id: 33, name: Social Sciences,                            oecd: [oecd5] }
+  - { openalex_id: 12, name: Arts and Humanities,                        oecd: [oecd6] }
+
+# Business-school sub-disciplines (the first expansion). A paper belongs to one if its
+# journal is in the list for that sub-discipline OR one of its OpenAlex topics falls in
+# one of the listed subfields.
+business_disciplines:
+  - id: accounting
+    name: Accounting
+    zh: 会计
+    openalex_subfields: [1402]
+  - id: finance
+    name: Finance
+    zh: 金融
+    openalex_subfields: [2003]
+  - id: information_systems
+    name: Information Systems
+    zh: 信息系统
+    openalex_subfields: [1404, 1802]
+  - id: marketing
+    name: Marketing
+    zh: 市场营销
+    openalex_subfields: [1406]
+  - id: operations
+    name: Operations & Management Science
+    zh: 运营与管理科学
+    openalex_subfields: [1803]
+  - id: management
+    name: Management, Strategy & Organizations
+    zh: 管理、战略与组织
+    openalex_subfields: [1403, 1405, 1407, 1408, 1410]
+  - id: economics
+    name: Economics
+    zh: 经济学
+    openalex_subfields: [2002]

@@ -20,8 +20,11 @@ def fetch_openalex(journal: dict, exclude_dois: set = None, since_year: int = No
     url     = "https://api.openalex.org/works"
     headers = {"User-Agent": OPENALEX_USER_AGENT}
 
-    # Build filter — add year lower-bound if provided (incremental fetch)
-    base_filter = f"primary_location.source.id:{journal['openalex_id']},has_abstract:true,type:article"
+    # Build filter — add year lower-bound if provided (incremental fetch).
+    # Papers without abstracts are kept: in finance and accounting journals OpenAlex lacks
+    # abstracts for most articles (data/inventory/business_journals.csv), and they remain
+    # findable by title, authors and venue.
+    base_filter = f"primary_location.source.id:{journal['openalex_id']},type:article"
     if since_year:
         base_filter += f",publication_year:>{since_year - 1}"
         print(f"[Fetcher] {journal['short']} — incremental fetch since year {since_year}")
@@ -51,9 +54,7 @@ def fetch_openalex(journal: dict, exclude_dois: set = None, since_year: int = No
                 break
 
             for item in items:
-                abstract = _reconstruct_abstract(item.get("abstract_inverted_index") or {})
-                if not abstract:
-                    continue
+                abstract = _reconstruct_abstract(item.get("abstract_inverted_index") or {}) or None
 
                 raw_doi = (item.get("doi") or "").strip()
                 doi     = raw_doi.replace("https://doi.org/", "").lower()  # clean identifier only

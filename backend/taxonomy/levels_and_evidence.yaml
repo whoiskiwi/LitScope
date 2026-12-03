@@ -1,0 +1,33 @@
+# levels_and_evidence.yaml — Level of analysis and type of evidence. Both multi-select.
+#
+# `subject` (who or what is studied: "physicians", "online retailers", "battery cells")
+# is extracted as free text; the LEVEL it sits at is controlled here.
+# `evidence_type` separates what people SAY (self-reports) from what they DO (records),
+# so "people think…" and "people actually did…" searches find different papers.
+
+version: 0.1.0
+
+level_of_analysis:   # 分析层次
+  - { id: individual,          name: Individual,                    zh: 个人 }
+  - { id: group_team,          name: Dyad / Group / Team,           zh: 二元关系、群体或团队 }
+  - { id: organization,        name: Organization / Firm,           zh: 组织或企业 }
+  - { id: inter_organizational, name: Inter-Organizational / Network, zh: 组织间或网络,
+      note: "Supply chains, alliances, ecosystems" }
+  - { id: industry_market,     name: Industry / Market / Platform,  zh: 行业、市场或平台 }
+  - { id: society_country,     name: Society / Region / Country,    zh: 社会、地区或国家 }
+  - { id: artifact_system,     name: Artifact / System / Algorithm, zh: 人工制品、系统或算法,
+      note: "The unit studied is a system, model or device, not people" }
+  - { id: text_content,        name: Text / Content,                zh: 文本或内容 }
+
+evidence_type:       # 证据类型
+  - { id: self_reported,       name: Self-Reported Attitudes & Intentions, zh: 自报态度与意愿 }
+  - { id: observed_records,    name: Observed Behavior Records,     zh: 实际行为记录,
+      note: "Logs, transactions, purchases, usage" }
+  - { id: experimental_measurement, name: Experimental Measurement, zh: 实验测量 }
+  - { id: financial_archival,  name: Financial / Archival Records,  zh: 财务或档案记录 }
+  - { id: text_evidence,       name: Text / Content Evidence,       zh: 文本内容证据 }
+  - { id: interview_accounts,  name: Interview & Field Accounts,    zh: 访谈与田野叙述 }
+  - { id: performance_benchmark, name: Performance Benchmarks,      zh: 性能基准测试 }
+  - { id: simulation_output,   name: Simulation Output,             zh: 仿真结果 }
+  - { id: formal_proof,        name: Formal Proof / Derivation,     zh: 形式证明或推导 }
+  - { id: historical_sources,  name: Historical Sources,            zh: 历史资料 }

@@ -1,0 +1,86 @@
+# is_topics.yaml — IS subject-area topics for the Information Systems entry.
+#
+# 11 level-1 topics merged from the ICIS 2026 tracks and the AIS Special Interest
+# Groups; level-2 tags are what a reader can click into. Each paper gets ONE primary
+# topic (what the authors actually set out to answer, judged from title + abstract) and
+# up to TWO related topics.
+#
+# Example: an ISR paper testing whether making privacy information more salient on
+# shopping sites changes which store consumers choose →
+#   primary  security_privacy, related  platforms_ecommerce,
+#   tradition behavioral, method experiment.
+#
+# Rule: a technique is not the topic. ML applied to online reviews to study how bad
+# reviews affect sales → primary platforms_ecommerce; "machine learning" goes to method.
+# Industries (healthcare, finance, education, government) are NOT topics here — they are
+# recorded under `setting` and offered as a separate "application domain" filter.
+
+version: 0.1.0
+
+values:
+  - id: adoption_user_behavior
+    name: Technology Adoption & User Behavior
+    zh: 技术采纳与用户行为
+    tags: [technology acceptance, continued use, user engagement, resistance to use, technology diffusion]
+
+  - id: hci_human_ai
+    name: Human–Computer Interaction & Human–AI Collaboration
+    zh: 人机交互与人机协作
+    tags: [interface design, user experience, trust in AI, how people interpret and use system recommendations]
+
+  - id: strategy_governance_transformation
+    name: Digital Strategy, IT Governance & Organizational Transformation
+    zh: 数字战略、IT 治理与组织转型
+    tags: [business value of IT investment, IT outsourcing, digital transformation, how technology changes organizational processes]
+
+  - id: digital_work_knowledge
+    name: Digital Work & Knowledge Management
+    zh: 数字化工作与知识管理
+    tags: [remote collaboration, virtual teams, knowledge sharing, algorithmic management of workers]
+
+  - id: digital_innovation_entrepreneurship
+    name: Digital Innovation & Entrepreneurship
+    zh: 数字创新与创业
+    tags: [digital product innovation, technology entrepreneurship, new business models, innovation ecosystems]
+
+  - id: platforms_ecommerce
+    name: Digital Platforms, E-Commerce & Online Communities
+    zh: 数字平台、电子商务与在线社群
+    tags: [platform pricing, network effects, online reviews, social media, crowdsourcing, sharing economy]
+
+  - id: ai_analytics_decision_support
+    name: AI, Data Analytics & Decision Support
+    zh: 人工智能、数据分析与决策支持
+    tags: [evaluating AI systems, data quality and governance, business analytics, forecasting, decision support systems]
+    note: Only when AI/analytics is what the paper studies or builds — not when it is merely the analysis tool.
+
+  - id: is_development_implementation
+    name: IS Design, Development & Implementation
+    zh: 信息系统设计、开发与实施
+    tags: [system architecture, software development, enterprise system deployment, IT project management, digital infrastructure]
+
+  - id: security_privacy
+    name: Information Security & Privacy
+    zh: 信息安全与隐私
+    tags: [security behavior, organizational security management, privacy disclosure, data protection, risk management]
+
+  - id: society_policy_sustainability
+    name: Digital Society, Public Policy & Sustainability
+    zh: 数字社会、公共政策与可持续发展
+    tags: [digital divide, technology ethics, platform regulation, social equity, green IS]
+
+  - id: is_theory_methods_discipline
+    name: IS Theory, Research Methods & the Discipline
+    zh: IS 理论、研究方法与学科发展
+    tags: [new theory development, measurement assessment, comparing research methods, development of the IS field]
+
+# Application domains — a separate filter (also usable as homepage entries). Stored in
+# `setting`; a paper on physicians adopting e-records and one on hospitals sharing data
+# both belong to healthcare while answering different questions.
+application_domains:
+  - { id: healthcare,  name: Healthcare,               zh: 医疗健康 }
+  - { id: finance,     name: Finance & FinTech,        zh: 金融与金融科技 }
+  - { id: education,   name: Education,                zh: 教育 }
+  - { id: government,  name: Government & Public Sector, zh: 政府与公共部门 }
+  - { id: retail,      name: Retail & E-Commerce,      zh: 零售与电商 }
+  - { id: manufacturing, name: Manufacturing & Supply Chain, zh: 制造与供应链 }

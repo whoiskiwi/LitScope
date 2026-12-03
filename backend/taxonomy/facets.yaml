@@ -1,0 +1,169 @@
+# facets.yaml — Registry of every search facet and the global labelling rules.
+#
+# The codebook is DATA: the labelling pipeline (multi-model) and the search UI both
+# read these files. Every label has a stable `id`; display names may change, ids never.
+# Bump `version` whenever a definition changes, so stored labels record which
+# definitions they were produced under.
+
+version: 0.1.0   # draft for review — 2026-12-02
+
+# How each facet gets its values:
+#   metadata  copied from the source record (no model)
+#   openalex  OpenAlex topics/fields attached to the work (no model)
+#   model     assigned by the multi-model labelling pipeline from a controlled list,
+#             with a supporting evidence sentence from the title/abstract
+#   extracted free text pulled from the abstract by the model (normalised later)
+facets:
+  - id: discipline
+    name: Discipline
+    zh: 学科
+    file: disciplines.yaml
+    lists: [oecd_fields, business_disciplines]   # openalex_fields is the mapping between them
+    assigned_by: openalex
+    cardinality: multi
+    scope: all
+
+  - id: topic
+    name: Topic
+    zh: 研究主题
+    assigned_by: openalex            # OpenAlex topic hierarchy (domain › field › subfield › topic)
+    cardinality: primary_plus_related   # 1 primary + up to 2 related
+    scope: all
+
+  - id: is_topic
+    name: IS Topic
+    zh: IS 专题主题
+    file: is_topics.yaml
+    lists: [values]
+    assigned_by: model
+    cardinality: primary_plus_related
+    scope: information_systems
+
+  - id: application_domain
+    name: Application Domain
+    zh: 应用领域
+    file: is_topics.yaml
+    lists: [application_domains]
+    assigned_by: model               # derived from `setting`; a separate filter, not a topic
+    cardinality: multi
+    scope: all
+
+  - id: research_tradition
+    name: Research Tradition
+    zh: 研究传统
+    file: research_traditions.yaml
+    lists: [values]
+    assigned_by: model
+    cardinality: multi
+    scope: business                  # IS and the other business-school fields
+
+  - id: research_focus
+    name: Research Focus
+    zh: 研究关注点
+    file: research_focus.yaml
+    lists: [values]
+    assigned_by: model
+    cardinality: multi               # two levels; level-2 values imply their level-1 parent
+    scope: all
+
+  - id: method
+    name: Method
+    zh: 研究方法
+    file: methods.yaml
+    lists: [design, data_source, analysis]
+    assigned_by: model
+    cardinality: multi               # three sub-facets: design, data_source, analysis
+    scope: all
+
+  - id: level_of_analysis
+    name: Level of Analysis
+    zh: 分析层次
+    file: levels_and_evidence.yaml
+    lists: [level_of_analysis]
+    assigned_by: model
+    cardinality: multi
+    scope: all
+
+  - id: evidence_type
+    name: Evidence Type
+    zh: 证据类型
+    file: levels_and_evidence.yaml
+    lists: [evidence_type]
+    assigned_by: model
+    cardinality: multi
+    scope: all
+
+  - id: subject
+    name: Studied Subject
+    zh: 研究对象
+    assigned_by: extracted           # e.g. "physicians", "online retailers", "lithium-ion cells"
+    cardinality: multi
+    scope: all
+
+  - id: manipulated_observed
+    name: What Was Changed / What Was Observed
+    zh: 作者改变了什么、观察了什么
+    assigned_by: extracted           # {changed: [...], observed: [...]} — the comparison and outcome measures
+    cardinality: multi
+    scope: all
+
+  - id: setting
+    name: Setting, Region, Period
+    zh: 场景、地区、时期
+    assigned_by: extracted           # setting (hospital, e-commerce platform), country/region, study period
+    cardinality: multi
+    scope: all
+
+  - id: theory
+    name: Theory
+    zh: 理论
+    assigned_by: extracted           # only theories the paper actually uses; normalised to a canonical list later
+    cardinality: multi
+    scope: all
+
+  # Publication facets come straight from metadata
+  - id: publication
+    name: Publication
+    zh: 出版与获取条件
+    assigned_by: metadata            # venue, year, work type, open-access status, version, retraction status
+    cardinality: multi
+    scope: all
+
+# ── Global labelling rules (apply to every model-assigned facet) ─────────────────
+rules:
+  - id: R1_evidence
+    rule: >
+      Assign a label only if the title or abstract shows the authors actually study it.
+      Every label must cite one supporting sentence copied verbatim from the title or
+      abstract. A label whose evidence sentence is not found in the text is discarded.
+  - id: R2_changed_observed
+    rule: >
+      Decide by what the authors CHANGED (manipulated, designed, compared) and what they
+      OBSERVED (measured as an outcome). E.g. a paper that changes how recommendation
+      reasons are displayed and records whether readers open the source gets
+      Interface Design + Observed Behavior; if trust is measured by questionnaire it gets
+      Cognition & Perception instead.
+  - id: R3_tool_not_focus
+    rule: >
+      A technique used only as an analysis tool is a method, not a focus. "Machine
+      learning is used to code interviews" → method only. "Compares the accuracy of
+      algorithms" → Technical Performance.
+  - id: R4_background_not_label
+    rule: >
+      Topics mentioned only as background or motivation ("AI is transforming work…")
+      are not labels.
+  - id: R5_subject_vs_behavior
+    rule: >
+      Studying a group is not the same as studying its behavior. "Studies physicians"
+      → subject = physicians. "Studies whether physicians adopt AI advice" → also
+      Behavior & Cognition.
+  - id: R6_pending
+    rule: >
+      If the title/abstract is too thin to decide a facet, leave that facet as
+      `pending` rather than guessing. Papers without abstracts are labelled from the
+      title only where the title alone is decisive; otherwise pending.
+  - id: R7_known_errors
+    rule: >
+      Watch for the two known error patterns: (a) the word "user" or "consumer" does not
+      by itself make a paper behavioral; (b) mentioning AI does not by itself make AI the
+      topic.

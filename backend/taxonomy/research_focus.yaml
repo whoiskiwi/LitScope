@@ -1,0 +1,149 @@
+# research_focus.yaml — What aspect of the phenomenon a paper studies. Multi-select.
+#
+# Two levels:
+#   level 1 — cross-disciplinary angles, used for every paper ("behavior" is one of 15)
+#   level 2 — finer IS/business focuses under some level-1 angles. Choosing a level-2
+#             value implies its parent. Where the IS focus is identical to the level-1
+#             angle (data quality, security & privacy) there is no separate level 2.
+#
+# Decide by rule R2 (facets.yaml): what did the authors CHANGE and what did they OBSERVE?
+# Level-2 IS examples use a literature-search website as the system being studied.
+#
+# Basis: the project plan's angle list; for IS, the DeLone & McLean IS success model's
+# split of system / information / service quality, task–technology fit research, and
+# ICIS track areas (HCI, user behavior, data, security & privacy, governance, digital economy).
+
+version: 0.1.0
+
+values:
+  - id: behavior_cognition
+    name: Behavior & Cognition
+    zh: 行为与认知
+    question: Does the paper explain people's trust, judgments, adoption or continued use?
+    note: Separate attitudes/intentions/self-reports (cognition_perception) from observed actions (observed_behavior).
+    children:
+      - id: observed_behavior
+        name: Observed Behavior
+        zh: 用户行为
+        question: Does it measure what people actually DID (logged clicks, purchases, usage, return visits)?
+        example: "Do users rewrite queries, open the full text, save papers, come back days later?"
+      - id: cognition_perception
+        name: Cognition & Perception
+        zh: 认知与感知
+        question: Does it measure what people THINK or FEEL (perceived trust, usefulness, cognitive load), usually self-reported?
+        example: "Do users find results credible? Do too many filters raise cognitive load?"
+
+  - id: interaction_collaboration
+    name: Interaction & Collaboration
+    zh: 互动与协作
+    question: Does it study how participants communicate, coordinate or work together?
+
+  - id: organization_process
+    name: Organization & Process
+    zh: 组织与流程
+    question: Does it study division of labor, routines, institutions, workload, implementation or process change?
+    children:
+      - id: organization_workflow
+        name: Organizational Workflow
+        zh: 组织与工作流程
+        question: How do teams/organizations divide, coordinate and change work around a system?
+        example: "How does a research team split screening work in a shared library and resolve disagreements?"
+      - id: task_technology_fit
+        name: Task–Technology Fit
+        zh: 任务与技术匹配
+        question: Does it study how well a technology supports a specific task, and the consequences of (mis)fit?
+        example: "Known-item lookup vs. systematic topic search — which task does the site support better?"
+
+  - id: economics_markets
+    name: Economics & Markets
+    zh: 经济与市场
+    question: Is the core outcome price, productivity, cost, revenue, welfare, transactions or market structure?
+    note: Record the measure and its unit in manipulated_observed.
+    children:
+      - id: economic_value_market_impact
+        name: Economic Value & Market Impact
+        zh: 经济价值与市场影响
+        question: Business value of IT, ROI, productivity, pricing, competition, platform economics.
+        example: "How many hours does each truly relevant paper found save? Is adoption worth it for a library?"
+
+  - id: technical_performance
+    name: Technical Performance
+    zh: 技术性能
+    question: Does it compare accuracy, reliability, robustness, latency, efficiency or energy use?
+    children:
+      - id: system_quality_performance
+        name: System Quality & Performance
+        zh: 系统质量与技术性能
+        question: Speed, recall/precision, stability and reliability of an information system.
+        example: "How fast is search? How many known relevant papers does it retrieve? Are results stable under rephrasing?"
+
+  - id: design_implementation
+    name: Design & Implementation
+    zh: 设计与实现
+    question: Does it propose AND evaluate a system, algorithm, interface, device or design principles?
+    children:
+      - id: hci_interface_design
+        name: HCI & Interface Design
+        zh: 人机交互与界面设计
+        question: Does it change or evaluate how an interface presents information or supports interaction?
+        example: "Does showing 'why this paper matched' next to the title help readers judge relevance faster?"
+
+  - id: data_information_quality
+    name: Data & Information Quality
+    zh: 数据与信息质量
+    question: Does it study missing, noisy, inaccurate, outdated or non-interoperable data or information?
+    example: "Are authors and years accurate? Are abstracts complete? Are retractions updated promptly?"
+
+  - id: security_privacy
+    name: Security & Privacy
+    zh: 安全与隐私
+    question: Does it study risk, protection, information disclosure, compliance or privacy choices?
+    example: "Who can see users' search histories? Could unpublished research ideas leak through shared records?"
+
+  - id: ethics_fairness
+    name: Ethics & Fairness
+    zh: 伦理与公平
+    question: Does it compare rights, effects on groups, fairness, bias or accountability?
+    children:
+      - id: social_impact_fairness
+        name: Social Impact & Fairness
+        zh: 社会影响与公平
+        question: Who benefits or is disadvantaged; digital divides; bias across groups.
+        example: "At equal relevance, are small-journal or no-DOI papers less likely to reach the first page?"
+
+  - id: policy_governance
+    name: Policy & Governance
+    zh: 政策与治理
+    question: Does it analyze regulation, rules, incentives, decision rights or their implementation effects?
+    children:
+      - id: governance_accountability
+        name: Governance & Accountability
+        zh: 治理与责任
+        question: Who decides, who is responsible, how are errors reviewed and corrected (IT governance, platform governance)?
+        example: "Who decides which sources are indexed? Who corrects a wrongly merged record?"
+
+  - id: natural_mechanisms_materials
+    name: Natural Mechanisms & Material Properties
+    zh: 自然机理与材料性质
+    question: Does it explain natural or physical processes, or compare materials and their properties?
+
+  - id: health_biological_effects
+    name: Health & Biological Effects
+    zh: 健康与生物效应
+    question: Does it study health outcomes or biological effects?
+
+  - id: environment_resources
+    name: Environment & Resources
+    zh: 环境与资源
+    question: Does it study environmental impact, resource use, ecology or sustainability?
+
+  - id: social_cultural_historical
+    name: Social, Cultural & Historical Interpretation
+    zh: 社会文化与历史解释
+    question: Does it interpret meaning, institutional change, cultural representation, historical narrative or texts?
+
+  - id: formal_theory_proof
+    name: Formal Theory & Proof
+    zh: 形式理论与证明
+    question: Does it establish mathematical propositions, proofs, complexity bounds or logical derivations?
+    note: Analytical game-theoretic models in economics/IS also count here when the contribution is the derivation.
