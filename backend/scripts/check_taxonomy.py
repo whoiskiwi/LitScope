@@ -16,6 +16,10 @@ import yaml
 
 TAXONOMY = os.path.join(os.path.dirname(__file__), "..", "taxonomy")
 ID_RE    = re.compile(r"^[a-z][a-z0-9_]*$")
+# An unquoted comma inside a YAML flow map ({ name: A (B, C) }) silently splits the value
+# into bogus keys, so any key outside this set is reported.
+KNOWN_KEYS = {"id", "name", "zh", "question", "note", "example", "examples",
+              "include", "exclude", "tags", "children", "oecd", "openalex_subfields"}
 problems = []
 
 
@@ -30,6 +34,9 @@ def walk(values, path):
         if "id" not in v:
             problems.append(f"{path}: entry without id: {v}")
             continue
+        unknown = set(v) - KNOWN_KEYS
+        if unknown:
+            problems.append(f"{path}.{v['id']}: unexpected keys {sorted(unknown)} (unquoted comma?)")
         yield v["id"], 1
         for cid, depth in walk(v.get("children"), f"{path}.{v['id']}"):
             yield cid, depth + 1

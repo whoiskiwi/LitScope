@@ -50,8 +50,8 @@ data_source:     # 取数方式 — where the evidence comes from
 analysis:        # 分析方法 — how the evidence is analyzed
   - { id: sem_pls,              name: SEM / PLS,                         zh: 结构方程或偏最小二乘 }
   - { id: regression,           name: Regression / Econometrics,         zh: 回归或计量 }
-  - { id: causal_identification, name: Causal Identification (DiD, IV, RDD, matching), zh: 因果识别 }
-  - { id: experimental_stats,   name: Experimental Statistics (ANOVA, t-tests), zh: 实验统计 }
+  - { id: causal_identification, name: "Causal Identification (DiD, IV, RDD, matching)", zh: 因果识别 }
+  - { id: experimental_stats,   name: "Experimental Statistics (ANOVA, t-tests)", zh: 实验统计 }
   - { id: qualitative_coding,   name: Qualitative Coding / Grounded Theory, zh: 质性编码或扎根理论 }
   - { id: content_analysis,     name: Content Analysis,                  zh: 内容分析 }
   - { id: machine_learning,     name: Machine Learning / Predictive Modeling, zh: 机器学习或预测建模 }
