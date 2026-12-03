@@ -7,7 +7,7 @@ sample is built for coverage, not drawn at random:
   random       50  ordinary papers — do models over-label?
   trap_user    15  mention users/consumers but were judged non-behavioral — rule R7a
   trap_ai      15  mention AI / machine learning in passing only — rule R7b
-  non_research 10  editorials, calls for papers — should get almost no labels
+  non_research 10  editorials and special-issue introductions — mostly commentary labels
   category     ~   added until every model-assigned category has at least
                    TARGET likely members in the sample
 
@@ -21,6 +21,8 @@ the models decide the actual labels:
 
 Writes data/eval/pilot_sample.csv and data/eval/pilot_coverage.csv.
 
+Run scripts/clean_corpus.py first; the sample only uses rows it marks label_ready.
+
 Usage (from backend/): HF_HUB_OFFLINE=1 python scripts/build_pilot_sample.py
 """
 
@@ -33,12 +35,12 @@ import pandas as pd
 import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from litscope.classifier import is_non_research
 from litscope.config import SEARCH_MODEL
 
 BACKEND     = os.path.join(os.path.dirname(__file__), "..")
 TAXONOMY    = os.path.join(BACKEND, "taxonomy")
 CSV         = os.path.join(BACKEND, "data", "papers_classified.csv")
+CLEAN_CSV   = os.path.join(BACKEND, "data", "papers_clean.csv")
 EMBEDDINGS  = os.path.join(BACKEND, "data", "papers_embeddings.npy")
 OUT_SAMPLE  = os.path.join(BACKEND, "data", "eval", "pilot_sample.csv")
 OUT_COVER   = os.path.join(BACKEND, "data", "eval", "pilot_coverage.csv")
@@ -184,22 +186,20 @@ def categories():
 
 
 def main():
-    df  = pd.read_csv(CSV)
-    emb = np.load(EMBEDDINGS)
-    assert len(df) == len(emb), "embeddings are not row-aligned with the CSV"
+    df    = pd.read_csv(CSV)                 # legacy labels
+    clean = pd.read_csv(CLEAN_CSV)           # cleaned text, same rows (scripts/clean_corpus.py)
+    emb   = np.load(EMBEDDINGS)
+    assert len(df) == len(clean) == len(emb), "CSV, cleaned CSV and embeddings are not row-aligned"
 
-    title    = df["title"].fillna("").astype(str)
-    abstract = df["abstract"].fillna("").astype(str)
-    journal  = df["platform"].astype(str).str.split(" / ").str[-1]
+    title    = clean["title"].fillna("").astype(str)
+    abstract = clean["abstract"].fillna("").astype(str)
+    journal  = clean["journal"].astype(str)
 
-    non_research = np.array([is_non_research(t, a) for t, a in zip(title, abstract)])
-    non_research |= title.str.contains(
-        r"^(?:editorial|introduction to|erratum|corrigendum|retraction|in memoriam)\b|reviewers\b",
-        case=False, regex=True).to_numpy()
-    # Duplicate titles (re-indexed copies) would test the same text twice; keep the first.
-    norm_title = title.str.lower().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()
-    duplicate  = norm_title.duplicated().to_numpy()
-    eligible   = ~non_research & ~duplicate
+    # Only rows the labelling pipeline would label: no duplicate copies, no front matter,
+    # a real English abstract. Editorials are kept apart as their own group.
+    ready        = clean["label_ready"].eq(1).to_numpy()
+    non_research = ready & clean["work_type"].eq("editorial").to_numpy()
+    eligible     = ready & clean["work_type"].eq("article").to_numpy()
 
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer(SEARCH_MODEL)
@@ -231,8 +231,7 @@ def main():
                 n -= 1
 
     # Fixed groups first, so category picks only fill what they do not already cover.
-    pool = np.flatnonzero(non_research & ~duplicate)
-    add(rng.permutation(pool), "non_research", 10)
+    add(rng.permutation(np.flatnonzero(non_research)), "non_research", 10)
 
     behavioral = df["is_behavioral"].astype(str).str.lower()
     user_words = abstract.str.contains(r"\b(?:users?|consumers?|customers?)\b", case=False, regex=True)
