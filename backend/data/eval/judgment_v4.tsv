@@ -1,0 +1,101 @@
+query_id	doi	relevant	source_url	evidence
+q01	10.17705/1jais.00049	0	https://core.ac.uk/reader/301382910	Institutional-theory conceptual paper on EIS lock-in/acquiescence; not employee resistance to mandatory systems.
+q01	10.1287/isre.2018.0817	UNAVAIL	none	Paywalled (INFORMS/SSRN/ResearchGate 403); abstract only.
+q01	10.1111/isj.12198	UNAVAIL	none	Paywalled (Wiley/ResearchGate); abstract only.
+q02	10.25300/misq/2022/14861	UNAVAIL	none	Paywalled (MISQ/AISEL/HKUST); abstract only.
+q02	10.2307/249775	UNAVAIL	none	Only bibliographic pages (MISQ/AISEL); abstract only.
+q03	10.25300/misq/2023/16434	0	https://aisel.aisnet.org/misq/vol48/iss1/8/	Interpretive study of managing ICT interruptions; finds interruptions often not harmful — not causes of technostress/exhaustion.
+q04	10.17705/1jais.00022	1	https://aisel.aisnet.org/jais/vol3/iss1/2/	Model: service quality builds consumer trust in vendor (antecedent), trust drives loyalty — addresses how consumer-vendor trust develops.
+q04	10.2753/mis0742-1222270206	UNAVAIL	none	Paywalled (JMIS); abstract only.
+q04	10.17705/1jais.00226	0	https://aisel.aisnet.org/jais/vol11/iss4/2/	Studies SELLERS' trust in intermediary/community, not consumer-to-vendor trust.
+q05	10.2307/20721433	0	https://aisel.aisnet.org/misq/vol34/iss2/11/	fMRI on manipulated online SELLER profiles — vendor trust, not AI/algorithmic recommendations.
+q05	10.1057/s41303-016-0027-9	0	https://oasis.library.unlv.edu/met_fac_articles/76/	Trust/distrust/ambivalence toward e-commerce websites — vendor trust, not AI recommendations.
+q05	10.5555/2017458.2017468	0	https://aisel.aisnet.org/misq/vol34/iss2/11/	Same paper as 10.2307/20721433 (Dimoka fMRI); vendor trust, not AI recommendations.
+q10	10.2307/248694	UNAVAIL	none	Paywalled (AISEL PDF 403/MISQ); abstract only.
+q13	10.1057/palgrave.ejis.3000331	UNAVAIL	none	Paywalled (T&F, no OA copy); abstract only.
+q18	10.1287/isre.1090.0262	0	https://openresearch-repository.anu.edu.au/items/4ff9c085-3e32-4642-81d4-e8fb5a6057f3	About TIMING of personalized content, explicitly not pricing — fails pricing intent.
+q24	10.1080/07421222.1989.11517865	UNAVAIL	none	Paywalled (T&F); abstract only.
+q07	10.1287/isre.1060.0082	UNAVAIL	none	Paywalled (INFORMS); abstract only.
+q07	10.17705/1jais.00615	0	https://aisel.aisnet.org/jais/vol21/iss3/5/	Proposes a "tapestry" network typology of OSS org structures; not individual contribution motivation.
+q07	10.1046/j.1365-2575.2002.00110.x	UNAVAIL	none	Paywalled (Wiley); SE effort/coordination study of GNOME, full text not read.
+q07	10.1111/isj.12485	UNAVAIL	none	Not retrieved this round (pending).
+q08	10.1080/0960085x.2018.1512944	UNAVAIL	none	Paywalled (T&F 403); abstract only.
+q08	10.25300/misq/2014/38.1.13	0	https://aisel.aisnet.org/misq/vol38/iss1/15/	Framework/agenda for SNA in social media; not opinion formation/polarization.
+q09	10.17705/1jais.00149	0	https://aisel.aisnet.org/jais/vol9/iss2/3/	Heuristic-Systematic Model of information adoption; not sustained-participation motivation.
+q09	10.25300/misq/2015/39.2.06	0	https://aisel.aisnet.org/misq/vol39/iss2/8/	Antecedents of who is seen as a leader; not participation motivation.
+q09	10.17705/1jais.00394	0	https://aisel.aisnet.org/jais/vol16/iss4/3/	Reconceptualizes lurking roles; not motivation to sustain participation.
+q09	10.25300/misq/2014/38.3.08	0	https://mcgill.scholaris.ca/server/api/core/bitstreams/faea8094-0a60-4db4-857e-3cbe3772d74b/content	Agent-based sim of power-law popularity mechanisms; not participation motivation.
+q10	10.1080/07421222.2021.1870382	UNAVAIL	none	Paywalled (JMIS); abstract only.
+q11	10.1016/j.jsis.2024.101835	0	https://ouci.dntb.gov.ua/en/works/le1MnPVl/	Conceptual clarification of digital-resource primacy; not empirical incumbent response.
+q11	10.1111/isj.12539	UNAVAIL	none	Paywalled (Wiley 403); abstract only.
+q12	10.5555/2017264.2017273	0	https://aisel.aisnet.org/misq/vol29/iss3/9/	Post-go-live ERP fit/impacts; not implementation success factors. (dup of 25148695)
+q12	10.1080/07421222.2002.11045716	UNAVAIL	none	Paywalled (JMIS); abstract only.
+q12	10.2307/25148695	0	https://aisel.aisnet.org/misq/vol29/iss3/9/	Post-implementation ERP fit/impacts; not implementation success factors.
+q12	10.1057/palgrave.jit.2000069	UNAVAIL	none	AISEL abstract only; full text not read.
+q13	10.2753/mis0742-1222300305	UNAVAIL	none	Paywalled (T&F); IT outsourcing governance ambidexterity, full text not read.
+q13	10.1111/j.1365-2575.1991.tb00034.x	UNAVAIL	none	No accessible full text.
+q13	10.25300/misq/2013/37.2.13	0	https://aisel.aisnet.org/misq/vol37/iss2/16/	Value-network control points/digital biz strategy; not IT governance-strategy alignment.
+q13	10.25300/misq/2013/37.2.09	UNAVAIL	none	MISQ abstract only; full text not read.
+q13	10.1080/026839698344846	1	https://api.openalex.org/works/doi:10.1080%2F026839698344846	Survey of 530 Australian firms on IT-business strategy alignment; finds misalignment causes underused IT.
+q15	10.1287/isre.2017.0736	0	https://ideas.repec.org/a/inm/orisre/v29y2018i3p723-738.html	Reviews' effect on product RETURNS, not sales/purchase decisions.
+q15	10.1287/isre.2013.0512	0	https://community.mis.temple.edu/seminars/files/2013/02/Goes-Lin-Yeung.pdf	How reviews are generated (popularity->ratings), not reviews->purchase/sales.
+q15	10.1287/isre.2019.0852	0	https://scholars.cityu.edu.hk/ws/portalfiles/portal/169230538/26451816.pdf	Supply-side firm pricing driven by reviews; review->sales taken as premise, not RQ.
+q15	10.25300/misq/2017/41.2.06	0	https://misq.umn.edu/on-self-selection-biases-in-online-product-reviews.html	Self-selection biases in review generation; not reviews->purchase/sales.
+q15	10.5555/2895238.2895240	0	https://community.mis.temple.edu/seminars/files/2013/02/Goes-Lin-Yeung.pdf	Same as isre.2013.0512; popularity effect on rating behavior, not sales.
+q16	10.1080/0960085x.2020.1860655	0	https://research.cbs.dk/en/publications/when-crowds-play-god-a-promethean-perspective-on-crowdfunding/	Dialectic narrative analysis of 3 campaigns; not determinants of success.
+q16	10.1287/isre.2018.0777	0	https://www.runi.ac.il/media/s4mhhh3w/crowdmodelname.pdf	Model of whether to run a campaign for VC signaling; not success determinants.
+q16	10.1080/07421222.2016.1243967	1	https://research.cbs.dk/en/publications/effects-of-social-interaction-dynamics-on-platforms/	23,300 Indiegogo campaigns: eWOM/popularity signals affect funding decisions - success determinants.
+q16	10.25300/misq/2019/14572	UNAVAIL	none	Paywalled (403); findings only via snippets, full text not read.
+q16	10.1111/isj.12190	UNAVAIL	none	Paywalled (Wiley 403); abstract only.
+q17	10.2753/mis0742-1222230205	0	https://www.jmis-web.org/articles/628	Producer licensing-contract choice under network effects; not platform competition.
+q17	10.1080/07421222.2015.1138368	0	https://www.jmis-web.org/articles/1269	Learning+network effects driving single-platform video diffusion; not platform competition.
+q18	10.1287/isre.2016.0651	0	https://ideas.repec.org/a/inm/orisre/v27y2016i3p596-617.html	Normative seller pricing-metric design; not pricing effect on consumer behavior.
+q18	10.1287/isre.1120.0434	0	none	Normative service-vs-traffic pricing model; not consumer-behavior effects. (summary only)
+q18	10.1287/isre.2021.1094	0	https://ideas.repec.org/a/inm/orisre/v33y2022i3p784-793.html	PWYW vs posted pricing for firm profit; firm-side, not consumer-behavior effect.
+q18	10.25300/misq/2022/16301	0	https://aisel.aisnet.org/misq/vol46/iss1/23/	About recommendations/ratings biases, not pricing.
+q18	10.17705/1jais.00574	0	https://aisel.aisnet.org/jais/vol20/iss10/4/	Normative FUT pricing design; not pricing effect on consumer behavior.
+q18	10.25300/misq/2013/37.4.07	0	https://misq.umn.edu	Personalization-privacy paradox; not pricing.
+q18	10.1080/07421222.2003.11045766	0	https://www.jstor.org/stable/40398632	Quality-contingent pricing mechanism design; not consumer-behavior effects.
+q19	10.1287/isre.2021.1044	0	https://pubsonline.informs.org/doi/10.1287/isre.2021.1044	Airbnb self-regulation -> crime reduction; societal effect, not on incumbents.
+q19	10.25300/misq/2021/15514	0	https://misq.umn.edu/misq/article-abstract/45/3/1213	Uber entry -> household bankruptcy drop; household effect, not incumbents.
+q20	10.1111/j.1365-2575.2007.00259.x	0	https://www.semanticscholar.org/paper/0a62a5a3500e2b07e57d22720c0a681f32fa9d96	Agile RE practices/challenges; not team-performance improvement.
+q20	10.1287/isre.9.2.101	0	https://pubsonline.informs.org/doi/abs/10.1287/isre.9.2.101	Behavioral vs technical factors in requirements (1998); not agile practices.
+q20	10.1287/isre.2021.0352	0	https://pubsonline.informs.org/doi/10.1287/isre.2021.0352	Translation/ratcheting of agile across contexts; not performance improvement.
+q20	10.1287/isre.1090.0237	1	https://ideas.repec.org/a/inm/orisre/v20y2009i3p329-354.html	Identifies agile enablers -> team learning/mindfulness capabilities producing agility.
+q20	10.1057/ejis.2009.26	0	https://link.springer.com/article/10.1057/ejis.2009.26	Tailoring agile via AST; not which practices improve performance.
+q20	10.1111/j.1365-2575.2011.00393.x	0	https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2575.2011.00393.x	Assimilation stages of agile; not performance improvement.
+q20	10.2753/mis0742-1222240210	0	https://www.jstor.org/stable/40398685	Gender diversity -> team cognition; not agile practices.
+q21	10.1046/j.1365-2575.1999.00048.x	0	https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1365-2575.1999.00048.x	Critical/conceptual on requirements-as-inscriptions; not effective elicitation methods.
+q21	10.2753/mis0742-1222280402	0	https://www.jmis-web.org/articles/990	Automated NL requirements classifier for OSS forums; not human elicitation in large IS projects.
+q21	10.1057/ejis.2010.51	0	https://link.springer.com/article/10.1057/ejis.2010.51	Critical on developers black-boxing requirements; not effective elicitation methods.
+q22	10.25300/misq/2019/13980	0	https://aisel.aisnet.org/misq/vol43/iss2/15/	Mutual understanding -> project success mechanisms; not causes of failure.
+q22	10.1287/isre.1090.0244	0	informs (PDF read)	Editorial intro to special issue; does not study failure causes.
+q22	10.1057/jit.1995.2	UNAVAIL	none	Paywalled (Springer/AISEL 403); abstract only.
+q22	10.1177/026839629501000102	UNAVAIL	none	Same 1995 paper; Sage 403; abstract only.
+q22	10.1287/isre.5.4.350	0	https://pubsonline.informs.org/doi/10.1287/isre.5.4.350	Conceptual deconstruction of IS-user relationship; not causes of failure.
+q23	10.1080/0960085x.2018.1458065	0	https://www.tandfonline.com/doi/full/10.1080/0960085X.2018.1458065	Editorial for DSR special issue; not a build/evaluate methodology.
+q23	10.1080/0960085x.2017.1395545	1	https://www.tandfonline.com/doi/full/10.1080/0960085X.2017.1395545	Proposes aesthetics + 12 quality criteria for evaluating DSR artifacts.
+q23	10.1177/02683962211006429	0	https://aisel.aisnet.org/jit/vol36/iss3/1/	Replication-study typology for DSR; not general build/evaluate methodology.
+q23	10.2307/25148869	0	https://aisel.aisnet.org/misq/vol32/iss4/6/	Editorial intro to DSR special issue; not a methodology.
+q23	10.1057/ejis.2008.44	0	https://www.tandfonline.com/doi/abs/10.1057/ejis.2008.44	Editorial for European DSR special issue; not a methodology.
+q24	10.1080/07421222.1993.11518014	0	https://www.jmis-web.org/articles/604	1990s EIS/DSS decision impact; not modern ML/analytics.
+q24	10.25300/misq/2025/18900	0	https://misq.umn.edu/misq/article-abstract/doi/10.25300/MISQ/2025/18900	ML for inductive theory building in research; not managerial decisions.
+q24	10.1287/isre.2023.0340	0	https://pubsonline.informs.org/doi/10.1287/isre.2023.0340	Robust optimization for ML-generated-variable inference; econometric method, not managerial decisions.
+q24	10.1287/isre.2024.0888	0	https://pubsonline.informs.org/doi/10.1287/isre.2024.0888	Guide to double/debiased ML for researchers; not managerial decisions.
+q24	10.1080/07421222.2022.2127453	0	https://jmis-web.org/articles/1597	Technical ML imbalanced-sampling algorithm; not managerial decisions.
+q25	10.1080/0960085x.2021.1934130	0	https://ouci.dntb.gov.ua/en/works/7AYe5Ym7/	Conceptual algorithmic-justice theory; makes injustices visible but no bias detection/mitigation technique.
+q25	10.1016/j.jsis.2024.101838	0	https://www.sciencedirect.com/science/article/pii/S0963868724000209	Process model of humanistic algorithmic management; not bias detection/mitigation.
+q25	10.1287/isre.2020.0990	1	https://arxiv.org/pdf/2008.04068	Detects gender/race bias in ML lending and proposes a debiasing method (Prosper data).
+q26	10.1111/j.1365-2575.2011.00378.x	0	https://dora.dmu.ac.uk/items/e90e7a59-2d1a-4955-9cb6-4239439c0527	Critical discourse analysis of NHS policy docs; not antecedents/drivers of employee compliance.
+q26	10.17705/1jais.00095	0	https://aisel.aisnet.org/jais/vol7/iss1/19/	Normative ethical design theories for security policies; not empirical compliance drivers.
+q28	10.1287/isre.2025.editorial.v36.n4	1	https://wrap.warwick.ac.uk/id/eprint/194801/2/	Editorial on generative AI reshaping scholarly knowledge work (productivity + integrity); addresses GenAI effect.
+q28	10.25300/misq/2021/16564	0	https://www.law.nyu.edu/	ML classification diagnostic tools (radiology ground truth); not generative AI.
+q28	10.25300/misq/2024/18232	0	https://scholars.cityu.edu.hk/ws/portalfiles/portal/326542271/238871641.pdf	HMM of delegation to decision/recommendation AI; not generative AI.
+q28	10.1287/isre.2021.1079	0	https://pubsonline.informs.org/doi/10.1287/isre.2021.1079	Classification-task human-AI delegation; not generative AI.
+q29	10.17705/1jais.00226	0	https://aisel.aisnet.org/jais/vol11/iss4/2/	Sellers' trust via trust transference; not reputation/rating systems building trust.
+q29	10.2753/mis0742-1222240411	0	https://www.dhi.ac.uk/san/waysofbeing/data/data-crone-gefen-2008.pdf	Broad online-trust research agenda; reputation only a minor antecedent.
+q29	10.1080/07421222.2002.11045715	0	https://www.tandfonline.com/doi/abs/10.1080/07421222.2002.11045715	Scale development for individual trust in online firms; not reputation/rating systems.
+q29	10.1287/isre.1050.0065	0	https://inn.theorizeit.org/Details/Paper/6822	Core RQ is psychological contract violation; feedback tech only 1 of 4 structures.
+q29	10.25300/misq/2014/38.1.10	0	https://aisel.aisnet.org/misq/vol38/iss1/12/	CMC tools building swift guanxi/trust; feedback/reputation system peripheral.
+q30	10.25300/misq/2015/39.1.11	0	https://aisel.aisnet.org/misq/vol39/iss1/14/	Reframes to SERVICE divide (service-dominant logic); deliberately not tech-access digital divide.
+q30	10.1287/isre.1110.0409	1	https://ideas.repec.org/a/inm/orisre/v24y2013i2p239-260.html	Models drivers of technology USE in a rural-India digital-divide initiative; explains the divide.

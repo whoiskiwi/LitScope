@@ -1,0 +1,101 @@
+query_id,doi,v1,v2,flag,reason,year,venue,title
+q01,10.17705/1jais.00049,0,1,?,v1v2分歧 v1标?,2004,Journal of the Association for Information Systems,Enterprise Information Systems as Objects and Carriers of Institutional Forces: The New Iron Cage?
+q01,10.1287/isre.2018.0817,0,1,,v1v2分歧,2019,Information Systems Research,How Does the Implementation of Enterprise Information Systems Affect a Professional’s Mobility? An Empirical Study
+q01,10.1111/isj.12198,0,0,?,v1标?,2018,Information Systems Journal,Innovation at work: The relative advantage of using consumer IT in the workplace
+q02,10.25300/misq/2022/14861,0,1,?,v1v2分歧 v1标?,2022,MIS Quarterly,Peer Privacy Concern: Conceptualization and Measurement
+q02,10.2307/249775,0,1,?,v1v2分歧 v1标?,1993,MIS Quarterly,‘How Did They Get My Name?”: An Exploratory Investigation of Consumer Attitudes Toward Secondary Information Use
+q03,10.25300/misq/2023/16434,0,1,?,v1v2分歧 v1标?,2024,MIS Quarterly,"Toward a Process-Based, Interpretive Understanding of How Collaborative Groups Deal With ICT Interruptions"
+q04,10.17705/1jais.00022,1,0,,v1v2分歧,2002,Journal of the Association for Information Systems,Customer Loyalty in E-Commerce
+q04,10.2753/mis0742-1222270206,0,1,?,v1v2分歧 v1标?,2010,Journal of Management Information Systems,No Free Lunch: Price Premium for Privacy Seal-Bearing Vendors
+q04,10.17705/1jais.00226,0,1,,v1v2分歧,2010,Journal of the Association for Information Systems,Sellers’ Trust and Continued Use of Online Marketplaces
+q05,10.2307/20721433,0,0,?,v1标?,2010,MIS Quarterly,What Does the Brain Tell Us About Trust and Distrust? Evidence from a Functional Neuroimaging Study
+q05,10.1057/s41303-016-0027-9,0,0,?,v1标?,2017,European Journal of Information Systems,"It’s complicated: explaining the relationship between trust, distrust, and ambivalence in online transaction relationships using polynomial regression analysis and response surface analysis"
+q05,10.5555/2017458.2017468,0,0,?,v1标?,2010,MIS Quarterly,What does the brain tell us about trust and distrust? evidence from a functional neuroimaging study
+q07,10.1287/isre.1060.0082,0,0,?,v1标?,2006,Information Systems Research,Impacts of License Choice and Organizational Sponsorship on User Interest and Development Activity in Open Source Software Projects
+q07,10.17705/1jais.00615,0,1,?,v1v2分歧 v1标?,2020,Journal of the Association for Information Systems,Tapestries of Innovation: Structures of Contemporary Open Source Project Engagements
+q07,10.1046/j.1365-2575.2002.00110.x,0,0,?,v1标?,2002,Information Systems Journal,"Effort, co‐operation and co‐ordination in an open source software project: GNOME"
+q07,10.1111/isj.12485,0,0,?,v1标?,2023,Information Systems Journal,An empirical investigation of social comparison and open source community health
+q08,10.1080/0960085x.2018.1512944,0,1,,v1v2分歧,2018,European Journal of Information Systems,Social media empowerment in social movements: power activation and power accrual in digital activism
+q08,10.25300/misq/2014/38.1.13,0,1,,v1v2分歧,2014,MIS Quarterly,What’s Different about Social Media Networks? A Framework and Research Agenda1
+q09,10.17705/1jais.00149,0,0,?,v1标?,2008,Journal of the Association for Information Systems,Capitalizing on Content: Information Adoption in Two Online communities
+q09,10.25300/misq/2015/39.2.06,0,1,?,v1v2分歧 v1标?,2015,MIS Quarterly,Leading Collaboration In Online Communities1
+q09,10.17705/1jais.00394,0,0,?,v1标?,2015,Journal of the Association for Information Systems,Rethinking Lurking: Invisible Leading and Following in a Knowledge Transfer Ecosystem
+q09,10.25300/misq/2014/38.3.08,0,1,,v1v2分歧,2014,MIS Quarterly,Emergence of Power Laws in Online Communities: The Role Of Social Mechanisms and Preferential Attachment1
+q10,10.2307/248694,1,0,,v1v2分歧,1989,MIS Quarterly,Managing Investment in Information Technology: Mini Case Examples and Implications
+q10,10.1080/07421222.2021.1870382,0,1,?,v1v2分歧 v1标?,2021,Journal of Management Information Systems,How Firms Make Information Technology Investment Decisions: Toward a Behavioral Agency Theory
+q11,10.1016/j.jsis.2024.101835,0,1,?,v1v2分歧 v1标?,2024,The Journal of Strategic Information Systems,Digital transformation requires digital resource primacy: Clarification and future research directions
+q11,10.1111/isj.12539,0,1,?,v1v2分歧 v1标?,2024,Information Systems Journal,"Understanding the influence of digital ecosystems on digital transformation: The OCO (orientation, cooperation, orchestration) theory"
+q12,10.5555/2017264.2017273,0,1,?,v1v2分歧 v1标?,2005,MIS Quarterly,What happens after ERP implementation
+q12,10.1080/07421222.2002.11045716,0,1,,v1v2分歧,2002,Journal of Management Information Systems,Investment in Enterprise Resource Planning: Business Impact and Productivity Measures
+q12,10.2307/25148695,0,1,?,v1v2分歧 v1标?,2005,MIS Quarterly,What Happens After ERP Implementation: Understanding the Impact of Inter Dependence and Differentiation on Plant-Level Outcomes1
+q12,10.1057/palgrave.jit.2000069,0,1,?,v1v2分歧 v1标?,2006,Journal of Information Technology,The Validity of the Improvisation Argument in the Implementation of Rigid technology: The Case of ERP systems
+q13,10.2753/mis0742-1222300305,0,1,?,v1v2分歧 v1标?,2013,Journal of Management Information Systems,Evolution of Governance: Achieving Ambidexterity in IT Outsourcing
+q13,10.1111/j.1365-2575.1991.tb00034.x,0,0,?,v1标?,1991,Information Systems Journal,Information management in service industries: towards a strategic framework
+q13,10.25300/misq/2013/37.2.13,0,1,?,v1v2分歧 v1标?,2013,MIS Quarterly,Digital Business Strategy and Value Creation: Framing the Dynamic Cycle of Control Points1
+q13,10.1057/palgrave.ejis.3000331,1,0,,v1v2分歧,1999,European Journal of Information Systems,Opportunistic strategy formulation for IS/IT planning
+q13,10.25300/misq/2013/37.2.09,0,1,?,v1v2分歧 v1标?,2013,MIS Quarterly,How a Firm’s Competitive Environment and Digital Strategic Posture Influence Digital Business Strategy1
+q13,10.1080/026839698344846,0,1,?,v1v2分歧 v1标?,1998,Journal of Information Technology,The role and impact of information technology in Australian business
+q15,10.1287/isre.2017.0736,0,1,?,v1v2分歧 v1标?,2018,Information Systems Research,The Impact of Online Product Reviews on Product Returns
+q15,10.1287/isre.2013.0512,0,1,?,v1v2分歧 v1标?,2014,Information Systems Research,“Popularity Effect” in User-Generated Content: Evidence from Online Product Reviews
+q15,10.1287/isre.2019.0852,0,1,?,v1v2分歧 v1标?,2019,Information Systems Research,Online Product Reviews-Triggered Dynamic Pricing: Theory and Evidence
+q15,10.25300/misq/2017/41.2.06,0,1,?,v1v2分歧 v1标?,2017,MIS Quarterly,On Self-Selection Biases in Online Product Reviews1
+q15,10.5555/2895238.2895240,0,1,?,v1v2分歧 v1标?,2014,Information Systems Research,“Popularity Effect” in User-Generated Content
+q16,10.1080/0960085x.2020.1860655,0,1,,v1v2分歧,2020,European Journal of Information Systems,When crowds play god: a Promethean perspective on crowdfunding
+q16,10.1287/isre.2018.0777,0,1,?,v1v2分歧 v1标?,2018,Information Systems Research,Reward-Based Crowdfunding Campaigns: Informational Value and Access to Venture Capital
+q16,10.1080/07421222.2016.1243967,0,1,?,v1v2分歧 v1标?,2016,Journal of Management Information Systems,Effects of Social Interaction Dynamics on Platforms
+q16,10.25300/misq/2019/14572,0,0,?,v1标?,2019,MIS Quarterly,A Potato Salad with a Lemon Twist: Using a Supply-Side Shock to Study the Impact of Opportunistic Behavior on Crowdfunding Platforms1
+q16,10.1111/isj.12190,0,1,?,v1v2分歧 v1标?,2018,Information Systems Journal,Sponsor's cocreation and psychological ownership in reward‐based crowdfunding
+q17,10.2753/mis0742-1222230205,0,1,?,v1v2分歧 v1标?,2006,Journal of Management Information Systems,"Network Effects and Technology Licensing with Fixed Fee, Royalty, and Hybrid Contracts"
+q17,10.1080/07421222.2015.1138368,0,1,?,v1v2分歧 v1标?,2015,Journal of Management Information Systems,Two Formulas for Success in Social Media: Learning and Network Effects
+q18,10.1287/isre.2016.0651,0,1,,v1v2分歧,2016,Information Systems Research,"Pricing Data Services: Pricing by Minutes, by Gigs, or by Megabytes per Second?"
+q18,10.1287/isre.1120.0434,0,1,,v1v2分歧,2012,Information Systems Research,Pricing of Wireless Services: Service Pricing vs. Traffic Pricing
+q18,10.1287/isre.2021.1094,0,1,?,v1v2分歧 v1标?,2022,Information Systems Research,Pay-What-You-Want Pricing in the Digital Product Marketplace: A Feasible Alternative to Piracy Prevention?
+q18,10.1287/isre.1090.0262,1,0,,v1v2分歧,2010,Information Systems Research,Timing of Adaptive Web Personalization and Its Effects on Online Consumer Behavior
+q18,10.25300/misq/2022/16301,0,0,?,v1标?,2022,MIS Quarterly,Effects of Personalized Recommendations Versus Aggregate Ratings on Post-Consumption Preference Responses
+q18,10.17705/1jais.00574,0,1,,v1v2分歧,2019,Journal of the Association for Information Systems,On the Optimal Fixed-Up-To Pricingfor Information Services
+q18,10.25300/misq/2013/37.4.07,0,0,?,v1标?,2013,MIS Quarterly,Addressing the Personalization–Privacy Paradox: An Empirical Assessment from a Field Experiment on Smartphone Users1
+q18,10.1080/07421222.2003.11045766,0,1,,v1v2分歧,2003,Journal of Management Information Systems,Contingency Pricing for Information Goods and Services Under Industrywide Performance Standard
+q19,10.1287/isre.2021.1044,0,1,?,v1v2分歧 v1标?,2021,Information Systems Research,The Societal Impact of Sharing Economy Platform Self-Regulations—An Empirical Investigation
+q19,10.25300/misq/2021/15514,0,1,,v1v2分歧,2021,MIS Quarterly,The Impact of the Sharing Economy on Household Bankruptcy
+q20,10.1111/j.1365-2575.2007.00259.x,0,1,?,v1v2分歧 v1标?,2007,Information Systems Journal,Agile requirements engineering practices and challenges: an empirical study
+q20,10.1287/isre.9.2.101,0,0,?,v1标?,1998,Information Systems Research,Enabling Software Development Team Performance During Requirements Definition: A Behavioral Versus Technical Approach
+q20,10.1287/isre.2021.0352,0,1,?,v1v2分歧 v1标?,2026,Information Systems Research,"Translating Agile Development in Different Institutional Contexts: Dynamism, Pluralism, and Ratcheting over Time"
+q20,10.1287/isre.1090.0237,0,1,?,v1v2分歧 v1标?,2009,Information Systems Research,Coevolving Systems and the Organization of Agile Software Development
+q20,10.1057/ejis.2009.26,0,1,?,v1v2分歧 v1标?,2009,European Journal of Information Systems,A framework for adapting agile development methodologies
+q20,10.1111/j.1365-2575.2011.00393.x,0,1,?,v1v2分歧 v1标?,2012,Information Systems Journal,Assimilation of agile practices in use
+q20,10.2753/mis0742-1222240210,0,0,?,v1标?,2007,Journal of Management Information Systems,Team Cognition: Development and Evolution in Software Project Teams
+q21,10.1046/j.1365-2575.1999.00048.x,0,1,?,v1v2分歧 v1标?,1999,Information Systems Journal,"Knowledge, legitimacy and progress? Requirements as inscriptions in information systems development"
+q21,10.2753/mis0742-1222280402,0,1,?,v1v2分歧 v1标?,2012,Journal of Management Information Systems,Two Rule-Based Natural Language Strategies for Requirements Discovery and Classification in Open Source Software Development Projects
+q21,10.1057/ejis.2010.51,0,1,?,v1v2分歧 v1标?,2010,European Journal of Information Systems,Requirements engineering blinders: exploring information systems developers’ black-boxing of the emergent character of requirements
+q22,10.25300/misq/2019/13980,0,1,?,v1v2分歧 v1标?,2019,MIS Quarterly,Mutual Understanding in Information Systems Development: Changes Within and Across Projects1
+q22,10.1287/isre.1090.0244,0,1,,v1v2分歧,2009,Information Systems Research,Introduction to the Special Issue—Flexible and Distributed Information Systems Development: State of the Art and Research Challenges
+q22,10.1057/jit.1995.2,0,1,?,v1v2分歧 v1标?,1995,Journal of Information Technology,Learning from abandoned information systems development projects
+q22,10.1177/026839629501000102,0,1,?,v1v2分歧 v1标?,1995,Journal of Information Technology,Learning from Abandoned Information Systems Development Projects
+q22,10.1287/isre.5.4.350,0,0,?,v1标?,1994,Information Systems Research,The Contradictory Structure of Systems Development Methodologies: Deconstructing the IS-User Relationship in Information Engineering
+q23,10.1080/0960085x.2018.1458065,0,1,?,v1v2分歧 v1标?,2018,European Journal of Information Systems,Whither design science research?
+q23,10.1080/0960085x.2017.1395545,0,1,?,v1v2分歧 v1标?,2018,European Journal of Information Systems,Aesthetics in design science research
+q23,10.1177/02683962211006429,0,1,?,v1v2分歧 v1标?,2021,Journal of Information Technology,Toward replication study types for design science research
+q23,10.2307/25148869,0,1,?,v1v2分歧 v1标?,2008,MIS Quarterly,Design Science in the Information Systems Discipline: An Introduction to the Special Issue on Design Science Research
+q23,10.1057/ejis.2008.44,0,1,,v1v2分歧,2008,European Journal of Information Systems,Design science research in Europe
+q24,10.1080/07421222.1993.11518014,0,0,?,v1标?,1993,Journal of Management Information Systems,Executive Information Systems: Their Impact on Executive Decision Making
+q24,10.1080/07421222.1989.11517865,1,0,,v1v2分歧,1989,Journal of Management Information Systems,The Impact of Parallel and Neural Computing on Managerial Decision Making
+q24,10.25300/misq/2025/18900,0,1,,v1v2分歧,2025,MIS Quarterly,Why Machine Learning Needs Theoretical Guidance to Support Future Theory Building
+q24,10.1287/isre.2023.0340,0,1,,v1v2分歧,2025,Information Systems Research,A Robust Optimization Approach to Reliable Statistical Inference with Variables Generated by Machine Learning
+q24,10.1287/isre.2024.0888,0,1,,v1v2分歧,2025,Information Systems Research,"What, Why, and How: An Empiricist’s Guide to Double/Debiased Machine Learning"
+q24,10.1080/07421222.2022.2127453,0,1,,v1v2分歧,2022,Journal of Management Information Systems,Improving Imbalanced Machine Learning with Neighborhood-Informed Synthetic Sample Placement
+q25,10.1080/0960085x.2021.1934130,0,1,?,v1v2分歧 v1标?,2021,European Journal of Information Systems,Theorising Algorithmic Justice
+q25,10.1016/j.jsis.2024.101838,0,1,,v1v2分歧,2024,The Journal of Strategic Information Systems,Fostering humanistic algorithmic management: A process of enacting human-algorithm complementarity
+q25,10.1287/isre.2020.0990,0,1,?,v1v2分歧 v1标?,2021,Information Systems Research,"Crowds, Lending, Machine, and Bias"
+q26,10.1111/j.1365-2575.2011.00378.x,0,1,?,v1v2分歧 v1标?,2011,Information Systems Journal,Information security policies in the UK healthcare sector: a critical evaluation
+q26,10.17705/1jais.00095,0,1,?,v1v2分歧 v1标?,2006,Journal of the Association for Information Systems,Six Design Theories for IS Security Policies and Guidelines
+q28,10.1287/isre.2025.editorial.v36.n4,0,1,?,v1v2分歧 v1标?,2025,Information Systems Research,Inventing with Machines: Generative AI and the Evolving Landscape of IS Research
+q28,10.25300/misq/2021/16564,0,0,?,v1标?,2021,MIS Quarterly,Is AI Ground Truth Really True? The Dangers of Training and Evaluating AI Tools Based on Experts’ Know-What
+q28,10.25300/misq/2024/18232,0,0,?,v1标?,2024,MIS Quarterly,Find the Good. Seek the Unity: A Hidden Markov Model of Human-AI Delegation Dynamics
+q28,10.1287/isre.2021.1079,0,1,?,v1v2分歧 v1标?,2021,Information Systems Research,Cognitive Challenges in Human–Artificial Intelligence Collaboration: Investigating the Path Toward Productive Delegation
+q29,10.17705/1jais.00226,0,1,?,v1v2分歧 v1标?,2010,Journal of the Association for Information Systems,Sellers’ Trust and Continued Use of Online Marketplaces
+q29,10.2753/mis0742-1222240411,0,1,?,v1v2分歧 v1标?,2008,Journal of Management Information Systems,A Research Agenda for Trust in Online Environments
+q29,10.1080/07421222.2002.11045715,0,0,?,v1标?,2002,Journal of Management Information Systems,Individual Trust in Online Firms: Scale Development and Initial Test
+q29,10.1287/isre.1050.0065,0,0,?,v1标?,2005,Information Systems Research,"Psychological Contract Violation in Online Marketplaces: Antecedents, Consequences, and Moderating Role"
+q29,10.25300/misq/2014/38.1.10,0,0,?,v1标?,2014,MIS Quarterly,Swift Guanxi in Online Marketplaces: The Role of Computer-Mediated Communication Technologies1
+q30,10.25300/misq/2015/39.1.11,0,1,?,v1v2分歧 v1标?,2015,MIS Quarterly,Bridging the Service Divide Through Digitally Enabled Service Innovations: Evidence from Indian Healthcare Service Providers1
+q30,10.1287/isre.1110.0409,0,1,?,v1v2分歧 v1标?,2012,Information Systems Research,Digital Divide Initiative Success in Developing Countries: A Longitudinal Field Study in a Village in India

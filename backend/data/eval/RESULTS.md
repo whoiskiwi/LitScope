@@ -1,0 +1,100 @@
+# LitScope 检索评测结果（10,031 语料）
+
+模型：BAAI/bge-small-en-v1.5（query 前缀 "Represent this sentence for searching relevant passages: "）
+语料：papers_classified.csv = 10,031 篇（AIS Basket-of-8）
+
+## 主结果（macro，30 查询）
+
+| 指标 | ① TF-IDF-only gold (237对) | ② +bge pooling gold (379对) |
+|------|------|------|
+| **nDCG@10** | 0.425 | **0.843** |
+| recall@10 | 0.446 | 0.667 |
+| MRR@10 | 0.615 | 0.919 |
+
+- ① 日期 2026-09-06。候选池只用 TF-IDF → 有 pooling bias，**系统性低估**（q13 假零：bge top-10 全切题却无一在 gold）。
+- ② 日期 2026-09-08。候选池加入 bge-small top-10（185 新候选，判出 142 相关并入 gold）。q13 从 0.00→0.727。
+- **⚠️ self-pooling 偏差**：② 的候选池含 bge 自己的 top-10，再用 bge 测，**对 bge 偏高**。bge-small 真实水平在 0.425 与 0.843 **之间**。
+- 旧基线 recall@10=0.583 是旧 5,451 语料 + 旧宽松 gold，**不可与本表比**。
+
+## ③ 无偏多模型池化结果（2026-09-08，最终）
+
+候选池 = TF-IDF ∪ bge-small ∪ gte-small ∪ e5-small 各 top-10，判并集。最终 gold = **458 相关对**。
+（gte/e5 又补 130 候选、79 相关；判断存 judgment_v6_pool.tsv。）
+
+| 模型 | nDCG@10 | recall@10 | MRR@10 |
+|------|---------|-----------|--------|
+| **gte-small** | **0.840** | 0.558 | 0.950 |
+| **bge-small** | 0.822 | 0.546 | 0.919 |
+| e5-small-v2 | 0.801 | 0.515 | 0.961 |
+
+- 这是**公平排名**：三模型的 top-10 都进了池、都被判过，无单一主场优势。
+- bge 从自体池化的 0.843 回落到 0.822（gold 加入 gte/e5 的相关论文，denominator 增大）——去偏生效。
+- **结论：gte-small ≈ bge-small 并列最佳（nDCG@10 0.84/0.82），远高于 TF-IDF-only 的 0.425。** 印证最初 9 模型对比（bge≈gte 并列）。
+- 残余偏差：最初 9 模型里未池化的另 6 个（SPECTER2/SciNCL 等）仍有轻微劣势，若要纳入排名需再池化它们的 top-10。
+
+## ⚠️ 生产打分加权（behavioral_boost / theory_bonus）已验证为有害，已关闭
+
+评测口径是**纯余弦相似度**；但生产 searcher.py 曾在其上加 `+0.12 behavioral_boost` 和 `+0.08 theory_bonus`。
+在无偏 gold（gte-small）上实测：
+
+| 打分 | nDCG@10 | recall@10 |
+|------|---------|-----------|
+| 纯相似度 | **0.840** | 0.558 |
+| +behavioral_boost | 0.342 | 0.164 |
+| +behavioral+theory（旧生产） | 0.336 | 0.163 |
+
++0.12 远大于相邻结果 0.01–0.05 的相似度差，把行为学论文无脑顶到前面。**2026-09-08 已将两个权重设为 0**（searcher.py）。想筛行为学论文用 `only_behavioral` 过滤器，不用加分污染默认排序。
+
+## 生产配置变更（2026-09-08）
+- SEARCH_MODEL: bge-small → **gte-small**（无前缀）；papers_embeddings.npy 换成 gte 编码（bge 版备份 papers_embeddings.bge-small.bak.npy）。
+- BEHAVIORAL_BOOST / THEORY_MATCH_BONUS: 0.12/0.08 → **0/0**。
+
+## 三版 gold 演进小结
+| 版本 | 候选池 | gold对数 | bge nDCG@10 | 性质 |
+|------|--------|---------|-------------|------|
+| ① | TF-IDF | 237 | 0.425 | 偏低（pooling bias） |
+| ② | +bge | 379 | 0.843 | 偏高（self-pooling） |
+| ③ | +bge+gte+e5 | 458 | 0.822 | 无偏（三模型公平） |
+
+## 金标准来源构成（gold_with_source.csv）
+
+- 全文裁决（v3 全文审计 30 + v4 全文攻坚 77）= 107 条
+- 双人共识（v1==v2）= 302 条
+- v1 兜底（付费墙未取到全文的分歧，17 条）
+- 敏感性检验：17 条兜底全部翻面，recall@10 仅变化 −1.1pp → 对结论无实质影响
+
+## 三人 + 全文审计判断规模
+
+| 版本 | 方法 | 相关数 | 说明 |
+|------|------|--------|------|
+| v1 | 盲判摘要（标 ?） | 233/426 | 硬案准确率 90%（对照全文） |
+| v2 | 查摘要+部分全文 | 312/426 | 偏松，硬案准确率 31% |
+| v3 | 严格全文审计 | 11/30 判过 | 仅全文可得才判 |
+| v4 | 全文攻坚（分歧100条） | 8 相关/77 判过 | 23 条付费墙 UNAVAIL |
+
+结论：**v1（严）最可靠，v2（松）最不准，全文审计是唯一仲裁**。
+
+## 已知局限 —— gold 的 pooling bias（重要）
+
+候选池由 `build_review.py` 用 **TF-IDF 关键词** 捞取（每查询 ~12 候选），人只在候选内判相关。
+bge-small 是语义检索，会找到 TF-IDF 未匹配但语义高度相关的论文，这些从未进入候选池 → 未被判 → 不在 gold → 被算作 miss。
+
+**典型：q13「IT governance aligned with business strategy」nDCG@10=0.00**
+- bge-small top-10 全是高度切题的 business-IT alignment / IT governance 论文（sim 0.79–0.83），但无一在 gold 内。
+- q13 的 10 个 gold 答案实际排在 16–203 名（sim 0.71–0.78），并不差，只是被更相关的未判论文挤出前 10。
+
+→ **当前 0.425 是被系统性低估的下界**；真实水平更高。
+
+## 建议的下一步
+
+1. **修 pooling**：候选池改为 TF-IDF ∪ bge-small ∪ (其他模型) 的 top-N 并集，重判并集，得到无偏 gold。
+2. 修完后重测，作为真正可信的基线原点。
+3. 之后再评估加权（behavioral/theory boost）、微调等改动是否真的有增益。
+
+## 相关文件
+
+- gold.csv / gold_with_source.csv — 定稿金标准（带来源）
+- judgment_v1.tsv / v2 / v3 / v4.tsv — 四份原始判断存档
+- judgment_comparison.csv — 四方对照
+- worth_attacking.csv — 100 条分歧攻坚清单
+- emb_BAAI_bge-small-en-v1.5.npy — 10,031 篇 bge-small 向量缓存
