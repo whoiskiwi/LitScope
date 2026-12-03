@@ -21,7 +21,7 @@ def fetch_openalex(journal: dict, exclude_dois: set = None, since_year: int = No
     headers = {"User-Agent": OPENALEX_USER_AGENT}
 
     # Build filter — add year lower-bound if provided (incremental fetch)
-    base_filter = f"primary_location.source.id:{journal['openalex_id']},has_abstract:true"
+    base_filter = f"primary_location.source.id:{journal['openalex_id']},has_abstract:true,type:article"
     if since_year:
         base_filter += f",publication_year:>{since_year - 1}"
         print(f"[Fetcher] {journal['short']} — incremental fetch since year {since_year}")

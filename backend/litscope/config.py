@@ -36,6 +36,41 @@ JOURNALS = [
         "platform":    "Taylor & Francis / JMIS",
         "max":         2000,
     },
+    # ── AIS "Senior Scholars' Basket of 8" expansion (added 2026-09) ──────────────
+    # JAIS is NOT here — its OpenAlex source is polluted (~29k items); it is fetched
+    # separately via Crossref clean DOIs (see scripts/fetch_jais.py).
+    {
+        "name":        "European Journal of Information Systems",
+        "short":       "EJIS",
+        "openalex_id": "S116712389",
+        "issn":        "0960-085X",
+        "platform":    "Palgrave / EJIS",
+        "max":         2000,
+    },
+    {
+        "name":        "Information Systems Journal",
+        "short":       "ISJ",
+        "openalex_id": "S92260147",
+        "issn":        "1350-1917",
+        "platform":    "Wiley / ISJ",
+        "max":         2000,
+    },
+    {
+        "name":        "Journal of Information Technology",
+        "short":       "JIT",
+        "openalex_id": "S135086714",
+        "issn":        "0268-3962",
+        "platform":    "SAGE / JIT",
+        "max":         2000,
+    },
+    {
+        "name":        "The Journal of Strategic Information Systems",
+        "short":       "JSIS",
+        "openalex_id": "S6144335",
+        "issn":        "0963-8687",
+        "platform":    "Elsevier / JSIS",
+        "max":         2000,
+    },
 ]
 
 # ── Platform mapping ─────────────────────────────────────────────────────────

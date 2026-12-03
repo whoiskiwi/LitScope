@@ -34,7 +34,7 @@ export default function DashboardPage() {
             </span>
           </p>
           <p style={{ color: '#555', lineHeight: 1.8, margin: '0 0 16px' }}>
-            LitScope indexes <strong>{stats.total.toLocaleString()} papers</strong> across top-tier IS journals — MISQ, ISR, and JMIS — and lets you search by theory, topic, or
+            LitScope indexes <strong>{stats.total.toLocaleString()} papers</strong> across the AIS Senior Scholars' Basket of 8 — MISQ, ISR, JMIS, EJIS, ISJ, JAIS, JIT, and JSIS — and lets you search by theory, topic, or
             natural language query. No more sifting through hundreds of irrelevant
             results. Find TAM studies, UTAUT papers, or privacy-calculus research
             in seconds, with semantic search that understands IS terminology.

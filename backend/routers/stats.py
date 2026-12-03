@@ -16,6 +16,7 @@ def get_stats():
     total        = len(df)
     behavioral   = int((df["is_behavioral"] == True).sum())
     unclassified = int(df["is_behavioral"].isna().sum())
+    classified   = total - unclassified   # behavioral % is meaningful only over classified papers
 
     by_platform = []
     for platform, group in df.groupby("platform", dropna=False):
@@ -96,8 +97,9 @@ def get_stats():
 
     return {
         "total":            total,
+        "classified":       classified,
         "behavioral_count": behavioral,
-        "behavioral_pct":   round(behavioral / total * 100, 1) if total else 0,
+        "behavioral_pct":   round(behavioral / classified * 100, 1) if classified else 0,
         "unclassified":     unclassified,
         "by_platform":      by_platform,
         "by_year":          by_year,

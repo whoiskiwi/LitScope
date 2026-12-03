@@ -28,3 +28,11 @@ frontend/dist/
 .vscode/
 .idea/
 hf-litscope/
+
+# Internal planning doc (not for repo)
+PLAN.md
+
+# Backups and local caches
+*.bak
+*.bak.npy
+backend/data/eval/*.npy
