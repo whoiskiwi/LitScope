@@ -5,7 +5,7 @@
 # Bump `version` whenever a definition changes, so stored labels record which
 # definitions they were produced under.
 
-version: 0.1.0   # draft for review — 2026-12-02
+version: 0.1.1   # 0.1.1 (2026-12-03): fixed two method names; descriptions for extracted facets
 
 # How each facet gets its values:
 #   metadata  copied from the source record (no model)
@@ -97,6 +97,7 @@ facets:
     name: Studied Subject
     zh: 研究对象
     assigned_by: extracted           # e.g. "physicians", "online retailers", "lithium-ion cells"
+    description: Who or what is studied — people, organizations, systems or objects (e.g. "IT professionals", "online retailers", "mobile apps").
     cardinality: multi
     scope: all
 
@@ -104,6 +105,7 @@ facets:
     name: What Was Changed / What Was Observed
     zh: 作者改变了什么、观察了什么
     assigned_by: extracted           # {changed: [...], observed: [...]} — the comparison and outcome measures
+    description: changed = what the authors manipulated, designed or compared (treatments, artifacts, conditions); observed = the outcomes they measured.
     cardinality: multi
     scope: all
 
@@ -111,6 +113,7 @@ facets:
     name: Setting, Region, Period
     zh: 场景、地区、时期
     assigned_by: extracted           # setting (hospital, e-commerce platform), country/region, study period
+    description: setting = where the study takes place (e.g. "hospital", "e-commerce platform"); region = country or region; period = the time span of the data, if stated.
     cardinality: multi
     scope: all
 
@@ -118,6 +121,7 @@ facets:
     name: Theory
     zh: 理论
     assigned_by: extracted           # only theories the paper actually uses; normalised to a canonical list later
+    description: Named theories or models the paper actually uses or tests (e.g. "technology acceptance model"), not ones merely mentioned as background.
     cardinality: multi
     scope: all
 
@@ -134,8 +138,9 @@ rules:
   - id: R1_evidence
     rule: >
       Assign a label only if the title or abstract shows the authors actually study it.
-      Every label must cite one supporting sentence copied verbatim from the title or
-      abstract. A label whose evidence sentence is not found in the text is discarded.
+      Every label must cite supporting evidence copied verbatim from the title or
+      abstract — the shortest passage that shows it. A label whose evidence is not found
+      in the text is discarded.
   - id: R2_changed_observed
     rule: >
       Decide by what the authors CHANGED (manipulated, designed, compared) and what they

@@ -1,0 +1,62 @@
+# models.yaml — Candidate labelling models on Alibaba Cloud Bailian (Beijing region).
+#
+# Prices: RMB per million tokens, list prices from the Bailian pricing page on 2026-12-03
+# (help.aliyun.com/zh/model-studio/model-pricing). cache = price of a cache-hit input
+# token. Check them again before a large run; the bill is what counts.
+#
+# thinking:
+#   off    send enable_thinking=false
+#   on     the model always thinks; thinking tokens are billed as output
+#   low    always thinks; ask for the lowest reasoning effort
+# json_mode: send response_format=json_object (some thinking models reject it)
+
+models:
+  deepseek:
+    id: deepseek-v4.1-flash
+    family: DeepSeek
+    thinking: off
+    json_mode: true
+    price: {input: 2.0, output: 8.0, cache: 0.04}
+    offpeak_price: {input: 1.0, output: 4.0, cache: 0.02}   # 22:00–08:00 Beijing time
+
+  kimi:
+    id: kimi-k3.1-pro
+    family: Moonshot
+    thinking: off
+    json_mode: true
+    price: {input: 13.0, output: 68.0, cache: 1.3}
+
+  glm:
+    id: glm-5.3
+    family: Zhipu
+    thinking: low                # at full thinking it used all 6,000 output tokens on reasoning
+    json_mode: false
+    price: {input: 8.0, output: 28.0, cache: 2.0}
+
+  glm_flash:
+    id: ZHIPU/GLM-5.3-Flash
+    family: Zhipu
+    thinking: low
+    json_mode: false
+    price: {input: 0.8, output: 2.8, cache: 0.23}
+
+  minimax:
+    id: MiniMax/MiniMax-M3.1-Flash
+    family: MiniMax
+    thinking: low                # at full thinking it used all 6,000 output tokens on reasoning
+    json_mode: false
+    price: {input: 1.0, output: 4.0, cache: 0.1}
+
+  ling:
+    id: antdigital/Ling-3.1-flash
+    family: Ant Group
+    thinking: off
+    json_mode: true
+    price: {input: 0.5, output: 1.5, cache: 0.1}            # limited-time 75% discount off 2 / 6
+
+  qwen:
+    id: qwen3.8-flash
+    family: Alibaba
+    thinking: off
+    json_mode: true
+    price: {input: 0.8, output: 2.7, cache: 0.16}           # cache price not published; 20% assumed

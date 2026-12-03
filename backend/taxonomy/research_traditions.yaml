@@ -57,7 +57,7 @@ values:
     zh: 设计科学
     question: How should a system or artifact be designed, and does it demonstrably solve the problem?
     include:
-      - Proposes and evaluates an artifact: system, algorithm, model, method, interface or design principles
+      - "Proposes and evaluates an artifact: system, algorithm, model, method, interface or design principles"
       - Evaluation shows the artifact works (experiments, benchmarks, field deployment)
     exclude:
       - Uses an existing algorithm only as an analysis tool (→ a method, not this tradition)

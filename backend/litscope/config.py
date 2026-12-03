@@ -11,6 +11,9 @@ load_dotenv()
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 # Free OpenAlex key (own $1/day allowance instead of the shared no-key $0.10); either name works.
 OPENALEX_API_KEY = os.getenv("OPEN_ALEX_API_KEY") or os.getenv("OPENALEX_API_KEY", "")
+# Alibaba Cloud Bailian (Model Studio), Beijing region — the multi-model labelling pipeline.
+ALI_API_KEY      = os.getenv("ALI_API_KEY", "")
+BAILIAN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 # ── Journal configuration ─────────────────────────────────────────────────────
 JOURNALS = [

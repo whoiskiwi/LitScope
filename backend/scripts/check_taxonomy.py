@@ -37,6 +37,10 @@ def walk(values, path):
         unknown = set(v) - KNOWN_KEYS
         if unknown:
             problems.append(f"{path}.{v['id']}: unexpected keys {sorted(unknown)} (unquoted comma?)")
+        for key in ("include", "exclude", "tags"):
+            for item in v.get(key, []):
+                if not isinstance(item, str):
+                    problems.append(f"{path}.{v['id']}.{key}: item is not text {item} (unquoted colon?)")
         yield v["id"], 1
         for cid, depth in walk(v.get("children"), f"{path}.{v['id']}"):
             yield cid, depth + 1
