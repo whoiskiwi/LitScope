@@ -18,11 +18,20 @@ import os
 import re
 import numpy as np
 import pandas as pd
-from litscope.config import CLASSIFIED_CSV, EMBEDDINGS_FILE, FINETUNED_MODEL
+from litscope.config import CLASSIFIED_CSV, EMBEDDINGS_FILE, SEARCH_MODEL, SEARCH_QUERY_PREFIX
 
 # ── Tunable weights ────────────────────────────────────────────────────────────
-BEHAVIORAL_BOOST  = 0.12   # added to score for behavioral papers (high conf)
-THEORY_MATCH_BONUS = 0.08  # added when query explicitly names a theory in the paper
+# DISABLED 2026-09-08 after evaluation on the unbiased gold (backend/data/eval/):
+# these additive boosts were never validated and are strongly HARMFUL — the +0.12
+# behavioral boost swamps the 0.01–0.05 similarity gaps between adjacent results and
+# floats all behavioral papers to the top regardless of relevance.
+#   pure similarity              nDCG@10 = 0.840
+#   + behavioral_boost           nDCG@10 = 0.342
+#   + behavioral + theory        nDCG@10 = 0.336
+# Users who want only behavioral papers should use the `only_behavioral` filter,
+# not a default additive boost. Set >0 only if re-validated against the gold set.
+BEHAVIORAL_BOOST  = 0.0
+THEORY_MATCH_BONUS = 0.0
 
 # Theory aliases for query-side detection
 # key = canonical name (must appear as substring in theories_used column)
@@ -63,7 +72,7 @@ def _load():
 
     if _model is None:
         from sentence_transformers import SentenceTransformer
-        _model = SentenceTransformer(FINETUNED_MODEL)
+        _model = SentenceTransformer(SEARCH_MODEL)
 
     if _embeddings is None or _df is None:
         if not os.path.exists(EMBEDDINGS_FILE):
@@ -150,7 +159,7 @@ def search(
     """
     _load()
 
-    query_vec = _model.encode(query, convert_to_numpy=True).astype("float32")
+    query_vec = _model.encode(SEARCH_QUERY_PREFIX + query, convert_to_numpy=True).astype("float32")
 
     # ── Cosine similarity ──────────────────────────────────────────────────────
     paper_norms = np.linalg.norm(_embeddings, axis=1, keepdims=True)

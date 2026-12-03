@@ -89,7 +89,18 @@ CLASSIFIED_CSV  = f"{DATA_DIR}/papers_classified.csv"
 BY_PLATFORM_CSV = f"{DATA_DIR}/papers_by_platform.csv"
 BY_PLATFORM_DIR = f"{DATA_DIR}/by_platform"
 EMBEDDINGS_FILE  = f"{DATA_DIR}/papers_embeddings.npy"
-FINETUNED_MODEL  = f"{DATA_DIR}/models/specter-is-finetuned"
+
+# ── Search embedding model ────────────────────────────────────────────────────
+# Chosen by evaluation against the manual gold set (backend/data/eval/, RESULTS.md).
+# On the unbiased multi-model-pooled gold (458 pairs, 10,031 corpus), gte-small and
+# bge-small are the top two and essentially tied:
+#   gte-small  nDCG@10=0.840  recall@10=0.558  MRR@10=0.950
+#   bge-small  nDCG@10=0.822  recall@10=0.546  MRR@10=0.919
+# gte-small selected (marginally best). It needs NO query/document prefix.
+# NOTE: papers_embeddings.npy MUST be encoded with the SAME model (gte-small, no
+# prefix, text = title + ". " + abstract). Keep them in sync when changing model.
+SEARCH_MODEL        = "thenlper/gte-small"
+SEARCH_QUERY_PREFIX = ""
 
 # ── CSV column order ──────────────────────────────────────────────────────────
 CSV_COLUMNS = [
