@@ -1,10 +1,13 @@
 """
 scripts/encode_corpus.py — Encode the whole corpus with the chosen search model.
 
-Encodes every paper's (title + abstract) with SEARCH_MODEL (bge-small) and saves
+Encodes every paper's (title + abstract) with SEARCH_MODEL (see config.py) and saves
 the vectors to EMBEDDINGS_FILE, aligned row-by-row with papers_classified.csv so the
-searcher can load them directly. Documents get NO prefix (bge convention); the query
-prefix is applied at search time in searcher.py.
+searcher can load them directly. Documents get no prefix; any query prefix
+(SEARCH_QUERY_PREFIX) is applied at search time in searcher.py.
+
+Re-run this whenever papers_classified.csv gains, loses or reorders rows, then run
+scripts/check_search_quality.py.
 
 Usage: PYTHONPATH=. python scripts/encode_corpus.py
 """

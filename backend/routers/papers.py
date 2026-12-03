@@ -56,7 +56,7 @@ def list_papers(
     }
 
 
-@router.get("/{doi_encoded}")
+@router.get("/{doi_encoded:path}")   # DOIs contain "/"
 def get_paper(doi_encoded: str):
     doi   = unquote(doi_encoded).lower().strip()
     df    = _load()

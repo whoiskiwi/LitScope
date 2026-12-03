@@ -73,6 +73,10 @@ JOURNALS = [
     },
 ]
 
+# Short names of every journal in the corpus — the search API's journal filter values.
+# JAIS is added by hand because it is fetched outside JOURNALS (platform "AIS / JAIS").
+JOURNAL_SHORTS = [j["short"] for j in JOURNALS] + ["JAIS"]
+
 # ── Platform mapping ─────────────────────────────────────────────────────────
 VENUE_PLATFORM_MAP = {j["name"]: j["platform"] for j in JOURNALS}
 

@@ -1,131 +1,79 @@
 """
-searcher.py — Semantic search using SPECTER embeddings.
+searcher.py — Semantic search over the paper corpus.
 
-Scoring formula:
-    final = semantic_similarity + behavioral_boost + theory_match_bonus
+Papers are ranked by pure cosine similarity between the query and each paper's
+(title + abstract) embedding, both encoded with SEARCH_MODEL. Filters (year range,
+journals, behavioral only) narrow the candidate set before ranking, so filtered
+results are exact rather than post-filtered from a fixed top-k.
 
-    behavioral_boost:
-        behavioral + high confidence   → BEHAVIORAL_BOOST
-        behavioral + medium confidence → BEHAVIORAL_BOOST * 0.5
-        non-behavioral                 → 0
-
-    theory_match_bonus:
-        query contains a theory name that appears in paper's theories_used
-        → THEORY_MATCH_BONUS per matched theory (capped at 2 theories)
+The additive score boosts this module used to apply (behavioral +0.12, theory
+match +0.08) were removed after evaluation on the unbiased gold set
+(backend/data/eval/RESULTS.md):
+    pure similarity          nDCG@10 = 0.840
+    + behavioral + theory    nDCG@10 = 0.336
+Run scripts/check_search_quality.py after any change to the ranking.
 """
 
 import os
-import re
+import threading
 import numpy as np
 import pandas as pd
 from litscope.config import CLASSIFIED_CSV, EMBEDDINGS_FILE, SEARCH_MODEL, SEARCH_QUERY_PREFIX
 
-# ── Tunable weights ────────────────────────────────────────────────────────────
-# DISABLED 2026-09-08 after evaluation on the unbiased gold (backend/data/eval/):
-# these additive boosts were never validated and are strongly HARMFUL — the +0.12
-# behavioral boost swamps the 0.01–0.05 similarity gaps between adjacent results and
-# floats all behavioral papers to the top regardless of relevance.
-#   pure similarity              nDCG@10 = 0.840
-#   + behavioral_boost           nDCG@10 = 0.342
-#   + behavioral + theory        nDCG@10 = 0.336
-# Users who want only behavioral papers should use the `only_behavioral` filter,
-# not a default additive boost. Set >0 only if re-validated against the gold set.
-BEHAVIORAL_BOOST  = 0.0
-THEORY_MATCH_BONUS = 0.0
-
-# Theory aliases for query-side detection
-# key = canonical name (must appear as substring in theories_used column)
-# values = terms to look for in the user query
-_THEORY_ALIASES: dict[str, list[str]] = {
-    "TAM":                         ["tam", "technology acceptance", "perceived usefulness", "perceived ease"],
-    "TPB":                         ["tpb", "theory of planned behavior", "planned behaviour"],
-    "TRA":                         ["tra", "theory of reasoned action", "reasoned action"],
-    "UTAUT":                       ["utaut", "unified theory of acceptance"],
-    "Prospect Theory":             ["prospect theory", "loss aversion"],
-    "Bounded Rationality":         ["bounded rationality", "satisficing"],
-    "Mental Accounting":           ["mental accounting"],
-    "Framing Effects":             ["framing effect", "framing"],
-    "Anchoring":                   ["anchoring"],
-    "Self-Determination Theory":   ["sdt", "self-determination", "intrinsic motivation", "extrinsic motivation"],
-    "Regulatory Focus Theory":     ["regulatory focus", "promotion focus", "prevention focus"],
-    "Goal-Setting Theory":         ["goal setting", "goal-setting"],
-    "Social Cognitive Theory":     ["social cognitive", "self-efficacy", "bandura"],
-    "Social Comparison Theory":    ["social comparison"],
-    "Signaling Theory":            ["signaling theory", "signalling theory"],
-    "Trust Theory":                ["trust theory", "trusting belief", "trustworthiness"],
-    "Protection Motivation Theory":["protection motivation", "pmt"],
-    "Privacy Calculus":            ["privacy calculus", "privacy concern"],
-    "Diffusion of Innovations":    ["diffusion of innovation", "rogers", "innovation adoption"],
-    "Elaboration Likelihood Model":["elm", "elaboration likelihood"],
-    "Information Systems Success": ["delone", "mclean", "is success", "system quality", "information quality"],
-    "Expectation-Confirmation":    ["expectation.confirmation", "ecm", "is continuance"],
-    "Distributive Justice":        ["distributive justice", "fairness", "equity theory"],
-}
+MAX_RESULTS = 100   # deepest rank reachable through offset + top_k
 
 _model      = None
-_embeddings = None   # shape: (N, 768)  float32
+_embeddings = None   # shape: (N, dim) float32, rows unit-normalised at load
 _df         = None   # aligned row-by-row with _embeddings
+_lock       = threading.Lock()
 
 
 def _load():
     global _model, _embeddings, _df
 
-    if _model is None:
-        from sentence_transformers import SentenceTransformer
-        _model = SentenceTransformer(SEARCH_MODEL)
+    if _model is not None and _embeddings is not None:
+        return
 
-    if _embeddings is None or _df is None:
-        if not os.path.exists(EMBEDDINGS_FILE):
-            raise FileNotFoundError(
-                f"Embeddings file not found: {EMBEDDINGS_FILE}\n"
-                "Run the Colab notebook to generate embeddings first."
-            )
-        _embeddings = np.load(EMBEDDINGS_FILE).astype("float32")
+    with _lock:   # concurrent first requests must not load the model twice
+        if _model is None:
+            from sentence_transformers import SentenceTransformer
+            _model = SentenceTransformer(SEARCH_MODEL)
 
-        df = pd.read_csv(CLASSIFIED_CSV)
-        if len(df) != _embeddings.shape[0]:
-            raise ValueError(
-                f"Row count mismatch: CSV has {len(df)} rows but "
-                f"embeddings has {_embeddings.shape[0]} vectors."
-            )
-        _df = df
+        if _embeddings is None:
+            if not os.path.exists(EMBEDDINGS_FILE):
+                raise FileNotFoundError(
+                    f"Embeddings file not found: {EMBEDDINGS_FILE}\n"
+                    "Run scripts/encode_corpus.py to generate it."
+                )
+            emb = np.load(EMBEDDINGS_FILE).astype("float32")
+            emb /= np.linalg.norm(emb, axis=1, keepdims=True) + 1e-9
 
+            df = pd.read_csv(CLASSIFIED_CSV)
+            if len(df) != emb.shape[0]:
+                raise ValueError(
+                    f"Row count mismatch: CSV has {len(df)} rows but "
+                    f"embeddings has {emb.shape[0]} vectors."
+                )
+            df["journal"] = df["platform"].str.split(" / ").str[-1]   # "AIS / MISQ" → "MISQ"
 
-def _detect_theories(query: str) -> list[str]:
-    """Return canonical theory names mentioned in the query."""
-    q = query.lower()
-    found = []
-    for canonical, aliases in _THEORY_ALIASES.items():
-        if any(re.search(alias, q) for alias in aliases):
-            found.append(canonical)
-    return found
+            _df         = df
+            _embeddings = emb   # assigned last: the fast path above checks it
 
 
-def _behavioral_boost_array() -> np.ndarray:
-    """Return per-paper behavioral boost as a numpy array."""
-    boost = np.zeros(len(_df), dtype="float32")
-    is_beh  = (_df["is_behavioral"] == True).values
-    is_high = (_df["confidence"] == "high").values
-    is_med  = (_df["confidence"] == "medium").values
-    boost[is_beh & is_high] = BEHAVIORAL_BOOST
-    boost[is_beh & is_med]  = BEHAVIORAL_BOOST * 0.5
-    return boost
+def warm_up():
+    """Load the model and corpus and run one query, so the first user search is fast."""
+    _load()
+    _model.encode("warm up", convert_to_numpy=True)
 
 
-def _theory_match_array(detected_theories: list[str]) -> np.ndarray:
-    """Return per-paper theory-match bonus based on detected theories in query."""
-    if not detected_theories:
-        return np.zeros(len(_df), dtype="float32")
-
-    bonus = np.zeros(len(_df), dtype="float32")
-    theories_col = _df["theories_used"].fillna("").str.lower().values
-
-    for theory in detected_theories:
-        keyword = theory.lower()
-        matches = np.array([keyword in t for t in theories_col], dtype="float32")
-        bonus += matches * THEORY_MATCH_BONUS
-
-    return np.clip(bonus, 0, THEORY_MATCH_BONUS * 2)  # cap at 2 matched theories
+def status() -> dict:
+    """Readiness info for the health endpoint. Never triggers a load."""
+    ready = _model is not None and _embeddings is not None
+    return {
+        "ready":  ready,
+        "model":  SEARCH_MODEL,
+        "papers": int(_embeddings.shape[0]) if ready else None,
+    }
 
 
 def _native(val):
@@ -143,69 +91,70 @@ def _native(val):
 
 def search(
     query:           str,
-    top_k:           int  = 10,
-    only_behavioral: bool = False,
-) -> list[dict]:
+    top_k:           int        = 10,
+    offset:          int        = 0,
+    only_behavioral: bool       = False,
+    year_min:        int | None = None,
+    year_max:        int | None = None,
+    journals:        list[str] | None = None,
+) -> dict:
     """
-    Encode query with SPECTER and return top_k papers by hybrid score.
+    Return papers ranked by similarity to the query, after applying filters.
 
     Args:
         query:           Natural language query from user.
-        top_k:           Number of results to return (max 50).
-        only_behavioral: If True, restrict results to behavioral papers only.
+        top_k:           Number of results to return.
+        offset:          Rank to start from, for paging. offset + top_k is capped
+                         at MAX_RESULTS.
+        only_behavioral: Restrict to papers classified as behavioral.
+        year_min/max:    Inclusive publication-year bounds.
+        journals:        Journal short names (e.g. ["MISQ", "EJIS"]); None = all.
 
     Returns:
-        List of dicts with paper fields + similarity + final_score.
+        {"total": papers matching the filters, "results": [paper dicts]}.
     """
     _load()
 
-    query_vec = _model.encode(SEARCH_QUERY_PREFIX + query, convert_to_numpy=True).astype("float32")
-
-    # ── Cosine similarity ──────────────────────────────────────────────────────
-    paper_norms = np.linalg.norm(_embeddings, axis=1, keepdims=True)
-    query_norm  = np.linalg.norm(query_vec)
-    sim_scores  = (_embeddings / (paper_norms + 1e-9)) @ (query_vec / (query_norm + 1e-9))
-
-    # ── Boost layers ───────────────────────────────────────────────────────────
-    detected        = _detect_theories(query)
-    beh_boost       = _behavioral_boost_array()
-    theory_bonus    = _theory_match_array(detected)
-    final_scores    = sim_scores + beh_boost + theory_bonus
-
-    # ── Behavioral filter ──────────────────────────────────────────────────────
+    mask = np.ones(len(_df), dtype=bool)
     if only_behavioral:
-        mask         = (_df["is_behavioral"] == True).values
-        final_scores = np.where(mask, final_scores, -1.0)
+        mask &= (_df["is_behavioral"] == True).values
+    if year_min is not None:
+        mask &= (_df["year"] >= year_min).values
+    if year_max is not None:
+        mask &= (_df["year"] <= year_max).values
+    if journals:
+        mask &= _df["journal"].isin(journals).values
 
-    top_indices = np.argsort(final_scores)[::-1][:top_k]
+    candidates = np.flatnonzero(mask)
+    end = min(offset + top_k, MAX_RESULTS, len(candidates))
+    if offset >= end:
+        return {"total": len(candidates), "results": []}
+
+    query_vec = _model.encode(SEARCH_QUERY_PREFIX + query, convert_to_numpy=True,
+                              normalize_embeddings=True).astype("float32")
+    sims = (_embeddings @ query_vec)[candidates]
+
+    top = np.argpartition(-sims, end - 1)[:end]       # unordered best `end`
+    top = top[np.argsort(-sims[top])][offset:end]     # ordered, then paged
 
     results = []
-    for idx in top_indices:
-        row   = _df.iloc[idx]
-        fscore = float(final_scores[idx])
-        sscore = float(sim_scores[idx])
-        if fscore < 0 and only_behavioral:
-            break
-
-        # matched_theories = theories detected in query AND present in this paper
-        paper_theories = str(row.get("theories_used") or "").lower()
-        matched = [t for t in detected if t.lower() in paper_theories] if detected else None
-
+    for i in top:
+        row = _df.iloc[candidates[i]]
         results.append({
-            "title":            _native(row.get("title")),
-            "abstract":         _native(row.get("abstract")),
-            "year":             _native(row.get("year")),
-            "venue":            _native(row.get("venue")),
-            "authors":          _native(row.get("authors")),
-            "doi":              _native(row.get("doi")),
-            "url":              _native(row.get("url")),
-            "platform":         _native(row.get("platform")),
-            "is_behavioral":    _native(row.get("is_behavioral")),
-            "theories_used":    _native(row.get("theories_used")),
-            "confidence":       _native(row.get("confidence")),
-            "similarity":       round(sscore, 4),
-            "score":            round(fscore, 4),
-            "matched_theories": matched if matched else None,
+            "title":         _native(row.get("title")),
+            "abstract":      _native(row.get("abstract")),
+            "year":          _native(row.get("year")),
+            "venue":         _native(row.get("venue")),
+            "journal":       _native(row.get("journal")),
+            "authors":       _native(row.get("authors")),
+            "doi":           _native(row.get("doi")),
+            "url":           _native(row.get("url")),
+            "platform":      _native(row.get("platform")),
+            "is_behavioral": _native(row.get("is_behavioral")),
+            "theories_used": _native(row.get("theories_used")),
+            "confidence":    _native(row.get("confidence")),
+            "reason":        _native(row.get("reason")),
+            "similarity":    round(float(sims[i]), 4),
         })
 
-    return results
+    return {"total": len(candidates), "results": results}
