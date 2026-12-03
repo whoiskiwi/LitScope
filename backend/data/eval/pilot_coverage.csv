@@ -1,105 +1,105 @@
 facet,value,found_by,corpus_candidates,likely_in_sample,example_title
-is_topic,adoption_user_behavior,embedding,,6,Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology
-is_topic,hci_human_ai,embedding,,9,Ethical management of human-AI interaction: Theory development review
-is_topic,strategy_governance_transformation,embedding,,7,Unpacking the Difference Between Digital Transformation and IT-Enabled Organizational Transformation
+is_topic,adoption_user_behavior,embedding,,8,Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology
+is_topic,hci_human_ai,embedding,,10,User Acceptance of Information Technology: Toward A Unified View
+is_topic,strategy_governance_transformation,embedding,,6,Unpacking the Difference Between Digital Transformation and IT-Enabled Organizational Transformation
 is_topic,digital_work_knowledge,embedding,,6,Collaborative technologies in knowledge telework: an exploratory study
-is_topic,digital_innovation_entrepreneurship,embedding,,5,Digital innovation: Review and novel perspective
-is_topic,platforms_ecommerce,embedding,,6,"The dynamics, organisation and evolution of digital platforms and ecosystems"
-is_topic,ai_analytics_decision_support,embedding,,8,Business intelligence and analytics
+is_topic,digital_innovation_entrepreneurship,embedding,,6,Digital innovation: Review and novel perspective
+is_topic,platforms_ecommerce,embedding,,7,"The dynamics, organisation and evolution of digital platforms and ecosystems"
+is_topic,ai_analytics_decision_support,embedding,,5,Business intelligence and analytics
 is_topic,is_development_implementation,embedding,,5,System Development Methods—A Comparative Investigation
-is_topic,security_privacy,embedding,,5,Organizational information security policies: a review and research framework
-is_topic,society_policy_sustainability,embedding,,5,"Big Tech’s power, political corporate social responsibility and regulation"
+is_topic,security_privacy,embedding,,7,Organizational information security policies: a review and research framework
+is_topic,society_policy_sustainability,embedding,,6,"The dynamics, organisation and evolution of digital platforms and ecosystems"
 is_topic,is_theory_methods_discipline,embedding,,6,Combining IS Research Methods: Towards a Pluralist Methodology
-application_domain,healthcare,pattern,575.0,20,"Cyberbullying Victimization, Mental Distress, and Adolescent Substance Use: The Role of Cyber Features"
-application_domain,finance,pattern,428.0,11,From Shield to Sword: How Data Privacy Can Undermine Data Security
-application_domain,education,pattern,486.0,7,How Endogenous Motivations Influence User Intentions: Beyond the Dichotomy of Extrinsic and Intrinsic User Motivations
-application_domain,government,pattern,339.0,11,"The dynamics, organisation and evolution of digital platforms and ecosystems"
-application_domain,retail,pattern,448.0,10,Platform or Wholesale? A Strategic Tool for Online Retailers to Benefit from Third-Party Information
-application_domain,manufacturing,pattern,300.0,5,Appropriate Technology for Humans and Organizations
-research_tradition,behavioral,embedding,,5,Understanding Information Technology Usage: A Test of Competing Models
+application_domain,healthcare,pattern,582.0,20,"Cyberbullying Victimization, Mental Distress, and Adolescent Substance Use: The Role of Cyber Features"
+application_domain,finance,pattern,435.0,9,"The dynamics, organisation and evolution of digital platforms and ecosystems"
+application_domain,education,pattern,507.0,12,"Cyberbullying Victimization, Mental Distress, and Adolescent Substance Use: The Role of Cyber Features"
+application_domain,government,pattern,349.0,14,Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence
+application_domain,retail,pattern,456.0,20,Organizational and Institutional Determinants of B2C Adoption under Shifting Environments
+application_domain,manufacturing,pattern,307.0,6,Platform or Wholesale? A Strategic Tool for Online Retailers to Benefit from Third-Party Information
+research_tradition,behavioral,embedding,,8,Understanding Information Technology Usage: A Test of Competing Models
 research_tradition,organizational,embedding,,6,Technology as Routine Capability
-research_tradition,economics,embedding,,6,Economic Experiments in Information Systems
-research_tradition,design_science,embedding,,7,"Design Science in Decision Support Systems Research: An Assessment using the Hevner, March, Park, and Ram Guidelines"
-research_focus,behavior_cognition,embedding,,8,Understanding Information Technology Usage: A Test of Competing Models
-research_focus,interaction_collaboration,embedding,,5,"Testing the Interactivity Model: Communication Processes, Partner Assessments, and the Quality of Collaborative Work"
-research_focus,organization_process,embedding,,5,Theorizing Process Dynamics with Directed Graphs: A Diachronic Analysis of Digital Trace Data
-research_focus,economics_markets,embedding,,7,"Segmentation, Differentiation, and Flexible Pricing: Experiences with Information Technology and Segment-Tailored Strategies"
-research_focus,technical_performance,pattern,415.0,12,Why You Should Write a Cover Letter
-research_focus,design_implementation,embedding,,6,Research Perspectives: The Anatomy of a Design Principle
-research_focus,data_information_quality,embedding,,9,Assessing Data Reliability in an Information System
-research_focus,security_privacy,embedding,,11,A Theory of Multilevel Information Privacy Management for the Digital Era
-research_focus,ethics_fairness,pattern,520.0,15,Racial Bias in Customer Service: Evidence from Twitter
-research_focus,policy_governance,embedding,,6,Policy: An Information Systems Frontier
-research_focus,natural_mechanisms_materials,pattern,27.0,5,Transformational Technologies and the Creation of New Work Practices: Making Implicit Knowledge Explicit in Task-Based Offshoring
-research_focus,health_biological_effects,pattern,220.0,7,How can governments prevent the spread of fake news? A situational cyberdeviance prevention analysis
-research_focus,environment_resources,pattern,422.0,9,Information systems absorptive capacity for environmentally driven IS‐enabled transformation
-research_focus,social_cultural_historical,pattern,858.0,20,Reforming work patterns or negotiating workloads? Exploring alternative pathways for digital productivity assistants through a problematization lens
-research_focus,formal_theory_proof,pattern,306.0,8,Stuck Online: When Online Engagement Gets in the Way of Offline Sales
-research_focus,observed_behavior,embedding,,6,Survey Instruments in Information Systems
-research_focus,cognition_perception,embedding,,8,User Response Data: The Potential for Errors and Biases
-research_focus,organization_workflow,embedding,,5,"A Program of Collaboration Engineering Research and Practice: Contributions, Insights, and Future Directions"
-research_focus,task_technology_fit,embedding,,6,Are All Fits Created Equal? A Nonlinear Perspective on Task-Technology Fit
-research_focus,economic_value_market_impact,embedding,,5,Business Value of IT: An Essay on Expanding Research Directions to Keep up with the Times
-research_focus,system_quality_performance,embedding,,5,Assessing Data Reliability in an Information System
-research_focus,hci_interface_design,embedding,,8,"Testing the Interactivity Model: Communication Processes, Partner Assessments, and the Quality of Collaborative Work"
-research_focus,social_impact_fairness,embedding,,6,To Claim or Not To Claim? Hidden Costs of Business Page Claiming
-research_focus,governance_accountability,embedding,,6,"Information Technology Governance in Information Technology Investment Decision Processes: The Impact of Investment Characteristics, External Environment, and Internal Context"
-method,lab_experiment,pattern,299.0,7,Theory-Informed Design and Evaluation of an Advanced Search and Knowledge Mapping System in Nanotechnology
-method,field_experiment,pattern,154.0,5,Addressing the Personalization–Privacy Paradox: An Empirical Assessment from a Field Experiment on Smartphone Users
-method,natural_experiment,pattern,130.0,6,To Claim or Not To Claim? Hidden Costs of Business Page Claiming
-method,survey_study,pattern,494.0,8,Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology
-method,observational_archival,pattern,294.0,5,The Return on Information Technology: Who Benefits Most?
-method,case_study,pattern,813.0,10,Enabling agile adoption practices through network organizations
-method,qualitative_field_study,pattern,541.0,13,The Map and the Territory: An Ethnographic Study of the Low Utilisation of a Global eHealth Network
-method,action_research,pattern,106.0,6,An activity theoretic analysis of the mediating role of information systems in tackling climate change adaptation
-method,design_build_evaluate,pattern,298.0,9,Smart Markets for Real-Time Allocation of Multiproduct Resources: The Case of Shared Electric Vehicles
-method,analytical_model,pattern,365.0,8,The Culture Clash of AI Adoption in Lean Quality Management. Resolving the Tensions at Siemens Electronics Works Amberg
-method,simulation,pattern,245.0,14,Reconciling the Paradoxical Findings of Choice Overload through an Analytical Lens
-method,literature_review,pattern,212.0,11,Information systems absorptive capacity for environmentally driven IS‐enabled transformation
-method,conceptual,pattern,560.0,12,Business Value of IT: An Essay on Expanding Research Directions to Keep up with the Times
-method,commentary,pattern,389.0,10,"Research Commentary: Diversity in Information Systems Research: Threat, Promise, and Responsibility"
-method,questionnaire,pattern,494.0,8,User Response Data: The Potential for Errors and Biases
-method,experimental_measures,pattern,429.0,11,Are There Neural Gender Differences in Online Trust? An fMRI Study on the Perceived Trustworthiness of eBay Offers
-method,interviews,pattern,409.0,6,"Cyberbullying Victimization, Mental Distress, and Adolescent Substance Use: The Role of Cyber Features"
-method,observation,pattern,77.0,5,Dynamic Reconfiguration in Planetary Exploration: A Sociomaterial Ethnography
-method,digital_trace,pattern,95.0,6,Reforming work patterns or negotiating workloads? Exploring alternative pathways for digital productivity assistants through a problematization lens
-method,user_generated_content,pattern,258.0,10,Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence
-method,financial_market_data,pattern,73.0,6,The Interaction between Microblog Sentiment and Stock Returns: An Empirical Examination
-method,documents_text,pattern,765.0,14,"If someone is watching, I'll do what I'm asked: mandatoriness, control, and information security"
-method,administrative_records,pattern,39.0,5,The Interplay Between Healthcare Information Technologies and Denied Claims
-method,secondary_survey,pattern,14.0,5,Quality Management in Systems Development: An Organizational System Perspective
-method,sensor_device,pattern,121.0,5,Are There Neural Gender Differences in Online Trust? An fMRI Study on the Perceived Trustworthiness of eBay Offers
+research_tradition,economics,embedding,,5,Economic Experiments in Information Systems
+research_tradition,design_science,embedding,,6,MEDS: Methodology for Evaluation in Design Science
+research_focus,behavior_cognition,embedding,,7,Model of acceptance with peer support
+research_focus,interaction_collaboration,embedding,,6,"Testing the Interactivity Model: Communication Processes, Partner Assessments, and the Quality of Collaborative Work"
+research_focus,organization_process,embedding,,7,Technology and Institutions: What Can Research on Information Technology and Research on Organizations Learn from Each Other?
+research_focus,economics_markets,embedding,,7,Economic Experiments in Information Systems
+research_focus,technical_performance,pattern,424.0,13,Personalized Privacy Preservation in Consumer Mobile Trajectories
+research_focus,design_implementation,embedding,,5,FEDS: a Framework for Evaluation in Design Science Research
+research_focus,data_information_quality,embedding,,6,A Scientometric Investigation into the Validity of IS Journal Quality Measures
+research_focus,security_privacy,embedding,,6,Information Privacy Research: an Interdisciplinary Review
+research_focus,ethics_fairness,pattern,537.0,14,Information Valuation and Confirmation Bias in Virtual Communities: Evidence from Stock Message Boards
+research_focus,policy_governance,embedding,,9,"Stakeholders’ enactment of competing logics in IT governance: polarization, compromise or synthesis?"
+research_focus,natural_mechanisms_materials,pattern,30.0,5,Demystifying beliefs about the natural sciences in information system
+research_focus,health_biological_effects,pattern,224.0,5,Understanding the role of social networking sites in the subjective well-being of users: a diary study
+research_focus,environment_resources,pattern,429.0,7,Competitive Benchmarking: An IS Research Approach to Address Wicked Problems with Big Data and Analytics
+research_focus,social_cultural_historical,pattern,887.0,28,The Sustainable Value of Open Government Data
+research_focus,formal_theory_proof,pattern,314.0,11,Bidder Support in Multi-item Multi-unit Continuous Combinatorial Auctions: A Unifying Theoretical Framework
+research_focus,observed_behavior,embedding,,7,Exploring the Dynamic Influence of Visit Behavior on Online Store Sales Performance: An Empirical Investigation
+research_focus,cognition_perception,embedding,,5,Examining the Mediating Roles of Cognitive Load and Performance Outcomes in User Satisfaction with a Website: A Field Quasi-Experiment
+research_focus,organization_workflow,embedding,,5,Coordination of joint tasks in organizational processes
+research_focus,task_technology_fit,embedding,,7,Are All Fits Created Equal? A Nonlinear Perspective on Task-Technology Fit
+research_focus,economic_value_market_impact,embedding,,7,Behavioral economics in information systems research: Critical analysis and research strategies
+research_focus,system_quality_performance,embedding,,6,Assessing Data Reliability in an Information System
+research_focus,hci_interface_design,embedding,,5,The Influence of Query Interface Design on Decision-Making Performance
+research_focus,social_impact_fairness,embedding,,5,Fairness in the Institutional Valuation of Business Journals
+research_focus,governance_accountability,embedding,,5,"Operational IT Failures, IT Value Destruction, and Board-Level IT Governance Changes"
+method,lab_experiment,pattern,314.0,9,The Effects of Virtual Reality on Consumer Learning: An Empirical Investigation
+method,field_experiment,pattern,160.0,5,Understanding Willingness-to-Pay Formation of Repeat Bidders in Sequential Online Auctions
+method,natural_experiment,pattern,133.0,8,Product Differentiation in IT Industries: The Interplay between M&As and In-House Innovation and Exploitative Innovation Orientation
+method,survey_study,pattern,514.0,14,Curbing cyberloafing: studying general and specific deterrence effects with field evidence
+method,observational_archival,pattern,313.0,9,Fit and Misfit of Plural Sourcing Strategies and IT-Enabled Process Integration Capabilities: Consequences of Firm Performance in the U.S. Electric Utility Industry
+method,case_study,pattern,827.0,14,Exploring value cocreation in relationships between an ERP vendor and its partners
+method,qualitative_field_study,pattern,556.0,12,Harambee as a decolonial digital fundraising approach
+method,action_research,pattern,112.0,6,Influencing information systems practice: The action principles approach applied to robotic process and cognitive automation
+method,design_build_evaluate,pattern,307.0,15,MEDS: Methodology for Evaluation in Design Science
+method,analytical_model,pattern,374.0,12,Chain of Values: Examining the Economic Impacts of Blockchain on the Value-Added Tax System
+method,simulation,pattern,255.0,10,Measuring Brand Favorability Using Large-Scale Social Media Data
+method,literature_review,pattern,220.0,10,Exploring value cocreation in relationships between an ERP vendor and its partners
+method,conceptual,pattern,586.0,13,Electronic Health Records and the Logics of Care: Complementarity and Conflict in the U.S. Healthcare System
+method,commentary,pattern,407.0,8,Organizational Climate and Perceived Manager Effectiveness: Influencing Perceived Usefulness of Knowledge Sharing Mechanisms
+method,questionnaire,pattern,514.0,14,Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology
+method,experimental_measures,pattern,448.0,13,The Effects of Virtual Reality on Consumer Learning: An Empirical Investigation
+method,interviews,pattern,423.0,7,Online Social Networks: Why We Disclose
+method,observation,pattern,78.0,6,Possibilities for cross-fertilization between interpretive approaches and other methods for analyzing information systems
+method,digital_trace,pattern,97.0,5,Positive Demand Spillover of Popular App Adoption: Implications for Platform Owners’ Management of Complements
+method,user_generated_content,pattern,263.0,15,Don’t Mention It? Analyzing User-Generated Content Signals for Early Adverse Event Warnings
+method,financial_market_data,pattern,73.0,6,More than just Noise? Examining the Information Content of Stock Microblogs on Financial Markets
+method,documents_text,pattern,789.0,23,Preserving User Preferences in Automated Document-Category Management: An Evolution-Based Approach
+method,administrative_records,pattern,39.0,5,Electronic Health Records and the Logics of Care: Complementarity and Conflict in the U.S. Healthcare System
+method,secondary_survey,pattern,14.0,6,Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy
+method,sensor_device,pattern,122.0,5,Effects of Work Stress and Social Support on Information Systems Managers
 method,benchmark_dataset,pattern,3.0,3,Improving Imbalanced Machine Learning with Neighborhood-Informed Synthetic Sample Placement
-method,simulated_data,pattern,60.0,7,Assessing Value in Organizational Knowledge Creation: Considerations for Knowledge Workers
-method,no_empirical_data,embedding,,6,"If the street is wet, is it raining? The fallacy of affirming the consequent and the misuse of valid statistical evidence"
-method,sem_pls,pattern,179.0,6,"Coppers Context, and Conjoints: A Reassessment of Tam"
-method,regression,pattern,291.0,5,"What, Why, and How: An Empiricist’s Guide to Double/Debiased Machine Learning"
-method,causal_identification,pattern,153.0,6,Internet’s Dirty Secret: Assessing the Impact of Online Intermediaries on HIV Transmission
-method,experimental_stats,pattern,12.0,5,Information Processing View of Organizations: An Exploratory Examination of Fit in the Context of Interorganizational Relationships
-method,qualitative_coding,pattern,247.0,7,Furthering Information Systems Action Research: A Post-Positivist Synthesis of Four Dialectics
-method,content_analysis,pattern,48.0,5,"Design Science in Decision Support Systems Research: An Assessment using the Hevner, March, Park, and Ram Guidelines"
-method,machine_learning,pattern,194.0,22,Examining the Impact of Keyword Ambiguity on Search Advertising Performance: A Topic Model Approach
-method,text_mining_nlp,pattern,84.0,5,Examining the Impact of Keyword Ambiguity on Search Advertising Performance: A Topic Model Approach
-method,network_analysis,pattern,104.0,5,Enabling agile adoption practices through network organizations
-method,optimization_derivation,pattern,170.0,6,Supporting Agile Organizations with a Decision Guidance Query Language
-method,agent_based_simulation,pattern,71.0,7,The Critical Importance of Construct Measurement Specification: A Response to Aguirre-Urreta and Marakas
-method,meta_analytic,pattern,43.0,5,Making Large-Scale Information Resources Serve Communities of Practice
-method,bibliometric,pattern,31.0,6,Twenty‐five years of the Information Systems Journal: A bibliometric and ontological overview
-level_of_analysis,individual,pattern,4504.0,90,A Theory of Multilevel Information Privacy Management for the Digital Era
-level_of_analysis,group_team,pattern,1200.0,20,Does Fit Matter? The Impact of Task-Technology Fit and Appropriation on Team Performance in Repeated Tasks
-level_of_analysis,organization,pattern,3810.0,78,Effects of Work Stress and Social Support on Information Systems Managers
-level_of_analysis,inter_organizational,pattern,861.0,16,Designing Digital Platforms for Social Justice: Empowering End Users Through the Dataswyft Platform
-level_of_analysis,industry_market,pattern,2246.0,48,Stuck Online: When Online Engagement Gets in the Way of Offline Sales
-level_of_analysis,society_country,pattern,617.0,14,Combating Infant Mortality in Rural India: Evidence from a Field Study of Ehealth Kiosk Implementations
-level_of_analysis,artifact_system,pattern,584.0,15,From Warning to Wallpaper: Why the Brain Habituates to Security Warnings and What Can Be Done About It
-level_of_analysis,text_content,pattern,385.0,16,A Citation Analysis of the Evolution and State of Information Systems within a Constellation of Reference Disciplines
-evidence_type,self_reported,pattern,1334.0,32,Are There Neural Gender Differences in Online Trust? An fMRI Study on the Perceived Trustworthiness of eBay Offers
-evidence_type,observed_records,pattern,125.0,7,Trust in Online Ride-Sharing Transactions: Impacts of Heterogeneous Order Features
-evidence_type,experimental_measurement,pattern,429.0,11,Theory-Informed Design and Evaluation of an Advanced Search and Knowledge Mapping System in Nanotechnology
-evidence_type,financial_archival,pattern,207.0,7,The Interaction between Microblog Sentiment and Stock Returns: An Empirical Examination
-evidence_type,text_evidence,pattern,385.0,16,The Effects of the FTC Policy and Affiliation Disclosures on Product Review Video Engagement: Evidence from YouTube
-evidence_type,interview_accounts,pattern,409.0,6,Information systems absorptive capacity for environmentally driven IS‐enabled transformation
-evidence_type,performance_benchmark,pattern,306.0,12,Personalized Privacy Preservation in Consumer Mobile Trajectories
-evidence_type,simulation_output,pattern,245.0,14,Sequential Pricing of Multiple Products: Leveraging Revealed Preferences of Retail Customers Online and with Auto-ID Technologies
-evidence_type,formal_proof,pattern,306.0,8,Are All Fits Created Equal? A Nonlinear Perspective on Task-Technology Fit
-evidence_type,historical_sources,pattern,34.0,5,"Segmentation, Differentiation, and Flexible Pricing: Experiences with Information Technology and Segment-Tailored Strategies"
+method,simulated_data,pattern,64.0,5,Assessing common method bias
+method,no_empirical_data,embedding,,5,"If the street is wet, is it raining? The fallacy of affirming the consequent and the misuse of valid statistical evidence"
+method,sem_pls,pattern,187.0,5,One Road to Turnover: An Examination of Work Exhaustion in Technology Professionals
+method,regression,pattern,304.0,5,"Online Gambling Behavior: The Impacts of Cumulative Outcomes, Recent Outcomes, and Prior Use"
+method,causal_identification,pattern,155.0,5,Effects of structural and trait competitiveness stimulated by points and leaderboards on user engagement and performance growth: A natural experiment with gamification in an informal learning environment
+method,experimental_stats,pattern,13.0,5,Alignment within the corporate IT unit: an analysis of software testing and development
+method,qualitative_coding,pattern,254.0,9,Combining IS Research Methods: Towards a Pluralist Methodology
+method,content_analysis,pattern,50.0,5,Leading Collaboration In Online Communities
+method,machine_learning,pattern,196.0,15,Linking Clicks to Bricks: Understanding the Effects of Email Advertising on Multichannel Sales
+method,text_mining_nlp,pattern,85.0,5,Racial Discrimination and Anti-discrimination: The COVID-19 Pandemic’s Impact on Chinese Restaurants in North America
+method,network_analysis,pattern,106.0,6,Beyond Pairwise Network Interactions: Implications for Information Centrality
+method,optimization_derivation,pattern,172.0,5,Toward Comprehensive Real-Time Bidder Support in Iterative Combinatorial Auctions
+method,agent_based_simulation,pattern,77.0,6,Assessing common method bias
+method,meta_analytic,pattern,44.0,5,Trends in the conduct of information systems research
+method,bibliometric,pattern,33.0,7,Behavioral economics in information systems research: Critical analysis and research strategies
+level_of_analysis,individual,pattern,4595.0,109,Effects of Automated and Participative Decision Support in Computer-Aided Credibility Assessment
+level_of_analysis,group_team,pattern,1238.0,31,The Effects of Group Decision Support Systems and Task Structures on Group Communication and Decision Quality
+level_of_analysis,organization,pattern,3880.0,78,Alignment within the corporate IT unit: an analysis of software testing and development
+level_of_analysis,inter_organizational,pattern,874.0,20,Who Wants Consumers to Be Informed? Facilitating Information Disclosure in a Distribution Channel
+level_of_analysis,industry_market,pattern,2279.0,60,Don’t Mention It? Analyzing User-Generated Content Signals for Early Adverse Event Warnings
+level_of_analysis,society_country,pattern,637.0,18,Modeling IT Ethics: A Study in Situational Ethics
+level_of_analysis,artifact_system,pattern,603.0,14,Grounded Design - a praxeological IS research perspective
+level_of_analysis,text_content,pattern,393.0,22,Platform or Wholesale? A Strategic Tool for Online Retailers to Benefit from Third-Party Information
+evidence_type,self_reported,pattern,1406.0,31,"Research Note—Comparing IT Workers’ Compensation Across Country Contexts: Demographic, Human Capital, and Institutional Factors"
+evidence_type,observed_records,pattern,128.0,7,Positive Demand Spillover of Popular App Adoption: Implications for Platform Owners’ Management of Complements
+evidence_type,experimental_measurement,pattern,448.0,13,Demystifying beliefs about the natural sciences in information system
+evidence_type,financial_archival,pattern,218.0,10,Product Differentiation in IT Industries: The Interplay between M&As and In-House Innovation and Exploitative Innovation Orientation
+evidence_type,text_evidence,pattern,393.0,22,Design and Evaluation of Auto-Id Enabled Shopping Assistance Artifacts in Customers’ Mobile Phones: Two Retail Store Laboratory Experiments
+evidence_type,interview_accounts,pattern,423.0,7,Online Social Networks: Why We Disclose
+evidence_type,performance_benchmark,pattern,313.0,10,Optimal Management of Virtual Infrastructures Under Flexible Cloud Service Agreements
+evidence_type,simulation_output,pattern,255.0,10,Accounting for social media effects to improve the accuracy of infection models: combatting the COVID-19 pandemic and infodemic
+evidence_type,formal_proof,pattern,314.0,11,Research on MIS Planning: Some Guidelines from Strategic Planning Research
+evidence_type,historical_sources,pattern,35.0,5,The mysterious case of the missing paradigm: a review of critical information systems research 1991–2001

@@ -9,6 +9,8 @@ Per row:
   title, abstract        cleaned (litscope/cleaning.py)
   abstract_status        ok | truncated | not_abstract | non_english | missing
   abstract_removed       which parts were cut ("label;keywords;author_bio" …)
+  abstract_source        original, or where a complete abstract was fetched from
+                         (data/abstract_fills.csv, written by scripts/fill_abstracts.py)
   work_type              article | editorial | front_matter
   duplicate_of           row of the copy kept when the same paper appears twice, else empty
   label_ready            1 if the labelling pipeline should label this row
@@ -30,14 +32,23 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from litscope.cleaning import clean_abstract, clean_title, normalize_title, work_type
 from litscope.config import CLASSIFIED_CSV, DATA_DIR
 
-OUT = os.path.join(DATA_DIR, "papers_clean.csv")
+OUT   = os.path.join(DATA_DIR, "papers_clean.csv")
+FILLS = os.path.join(DATA_DIR, "abstract_fills.csv")
 
 
 def main():
     df = pd.read_csv(CLASSIFIED_CSV)
     journal = df["platform"].astype(str).str.split(" / ").str[-1]
 
-    cleaned  = [clean_abstract(a) for a in df["abstract"]]
+    # Complete abstracts fetched for truncated / missing ones replace the original text.
+    source = pd.Series("original", index=df.index)
+    text   = df["abstract"].copy()
+    if os.path.exists(FILLS):
+        fills = pd.read_csv(FILLS).drop_duplicates("row", keep="last").set_index("row")
+        text.loc[fills.index]   = fills["abstract"]
+        source.loc[fills.index] = fills["source"]
+
+    cleaned  = [clean_abstract(a) for a in text]
     out = pd.DataFrame({
         "row":              range(len(df)),
         "journal":          journal,
@@ -47,6 +58,7 @@ def main():
         "abstract":         [c["text"] for c in cleaned],
         "abstract_status":  [c["status"] for c in cleaned],
         "abstract_removed": [";".join(c["removed"]) for c in cleaned],
+        "abstract_source":  source,
         "work_type":        df["title"].map(work_type),
         "duplicate_of":     pd.array([pd.NA] * len(df), dtype="Int64"),
     })
@@ -87,6 +99,7 @@ def main():
     print("\nparts cut from abstracts:")
     for k, v in parts[parts != ""].value_counts().items():
         print(f"  {k:<16} {v:>6}")
+    print("\nabstracts completed from:", source[source != "original"].value_counts().to_dict())
     print("\nwork type:", out["work_type"].value_counts().to_dict())
     dups = out["duplicate_of"].notna()
     print(f"duplicate copies: {dups.sum()}  (by journal: {out.loc[dups, 'journal'].value_counts().to_dict()})")

@@ -9,6 +9,8 @@ load_dotenv()
 
 # ── API Keys ──────────────────────────────────────────────────────────────────
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+# Free OpenAlex key (own $1/day allowance instead of the shared no-key $0.10); either name works.
+OPENALEX_API_KEY = os.getenv("OPEN_ALEX_API_KEY") or os.getenv("OPENALEX_API_KEY", "")
 
 # ── Journal configuration ─────────────────────────────────────────────────────
 JOURNALS = [

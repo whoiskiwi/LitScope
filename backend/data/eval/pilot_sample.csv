@@ -1,215 +1,222 @@
 row,group,picked_for,journal,year,doi,title
-15,random,,ISR,2026,10.1287/isre.2023.0566,From Shield to Sword: How Data Privacy Can Undermine Data Security
-43,random,,ISR,2025,10.1287/isre.2023.0158,The Effects of the FTC Policy and Affiliation Disclosures on Product Review Video Engagement: Evidence from YouTube
-44,category,method:regression,ISR,2025,10.1287/isre.2024.0888,"What, Why, and How: An Empiricist’s Guide to Double/Debiased Machine Learning"
-85,category,method:natural_experiment,ISR,2025,10.1287/isre.2022.0723,A Natural Disaster Reshapes Prosocial Microlending
-106,random,,ISR,2025,10.1287/isre.2021.0643,Healthcare Cost Prediction for Heterogeneous Patient Profiles Using Deep Learning Models with Administrative Claims Data
-127,category,method:natural_experiment,ISR,2025,10.1287/isre.2023.0332,Examining the Impact of Generative AI on Users’ Voluntary Knowledge Contribution: Evidence from A Natural Experiment on Stack Overflow
+18,random,,ISR,2026,10.1287/isre.2021.0620,Contribute to MY IT Service: Encouraging Technology Extra-Role Behaviors in User-Artifact Interactions from a Psychological Ownership Perspective
+53,trap_user,,ISR,2025,10.1287/isre.2022.0568,To Split or to Merge? How Partitioning Affects Consumption and Engagement with Digital Content
+135,category,method:network_analysis,ISR,2025,10.1287/isre.2024.1097,Beyond Pairwise Network Interactions: Implications for Information Centrality
 138,trap_ai,,ISR,2025,10.1287/isre.2022.0454,"Cyberbullying Victimization, Mental Distress, and Adolescent Substance Use: The Role of Cyber Features"
-142,category,method:natural_experiment,ISR,2025,10.1287/isre.2024.1305,To Claim or Not To Claim? Hidden Costs of Business Page Claiming
 227,trap_ai,,ISR,2024,10.1287/isre.2020.0557,Linking Clicks to Bricks: Understanding the Effects of Email Advertising on Multichannel Sales
+240,random,,ISR,2023,10.1287/isre.2022.1195,Fairness of Ratemaking for Catastrophe Insurance: Lessons from Machine Learning
+257,random,,ISR,2023,10.1287/isre.2020.0658,How Does Online Information Influence Offline Transactions? Insights from Digital Real Estate Platforms
 262,trap_ai,,ISR,2023,10.1287/isre.2021.0568,Racial Discrimination and Anti-discrimination: The COVID-19 Pandemic’s Impact on Chinese Restaurants in North America
 268,trap_ai,,ISR,2023,10.1287/isre.2023.1227,Personalized Privacy Preservation in Consumer Mobile Trajectories
+275,random,,ISR,2023,10.1287/isre.2021.0130,Seek and Ye Shall Find: An Empirical Examination of the Effects of Seeking Real-Time Feedback on Employee Performance Evaluations
+276,trap_ai,,ISR,2023,10.1287/isre.2021.0599,Resilience Messaging: The Effect of Governors’ Social Media Communications on Community Compliance During a Public Health Crisis
 278,trap_ai,,ISR,2023,10.1287/isre.2022.0204,Smart Markets for Real-Time Allocation of Multiproduct Resources: The Case of Shared Electric Vehicles
-316,category,research_focus:natural_mechanisms_materials,ISR,2023,10.1287/isre.2022.0128,A Computational Framework for Understanding Firm Communication During Disasters
-414,category,method:no_empirical_data,ISR,2022,10.1287/isre.2022.1104,Handling Missing Values in Information Systems Research: A Review of Methods and Assumptions
-425,random,,ISR,2022,10.1287/isre.2022.1128,"To Brush or Not to Brush: Product Rankings, Consumer Search, and Fake Orders"
+350,category,method:digital_trace,ISR,2022,10.1287/isre.2022.1164,Positive Demand Spillover of Popular App Adoption: Implications for Platform Owners’ Management of Complements
+394,random,,ISR,2022,10.1287/isre.2022.1146,Text Performance on the Vine Stage? The Effect of Incentive on Product Review Text Quality
+397,category,method:optimization_derivation,ISR,2022,10.1287/isre.2021.1068,Bidder Support in Multi-item Multi-unit Continuous Combinatorial Auctions: A Unifying Theoretical Framework
 430,trap_ai,,ISR,2022,10.1287/isre.2022.1131,Estimating Life Cycle Sales of Technology Products with Frequent Repeat Purchases: A Fractional Calculus-Based Approach
-536,trap_user,,ISR,2021,10.1287/isre.2021.1048,An Economic Analysis of Rebates Conditional on Positive Reviews
-538,trap_user,,ISR,2021,10.1287/isre.2021.1058,Racial Bias in Customer Service: Evidence from Twitter
-554,random,,ISR,2020,10.1287/isre.2020.0960,The Return on Information Technology: Who Benefits Most?
-562,category,evidence_type:historical_sources,ISR,2020,10.1287/isre.2019.0896,Unemployment and Worker Participation in the Gig Economy: Evidence from an Online Labor Market
-566,random,,ISR,2020,10.1287/isre.2019.0900,A Theory of Multilevel Information Privacy Management for the Digital Era
-617,trap_ai,,ISR,2020,10.1287/isre.2019.0916,Unemployment and Digital Public Goods Contribution
-675,category,method:administrative_records,ISR,2019,10.1287/isre.2018.0817,How Does the Implementation of Enterprise Information Systems Affect a Professional’s Mobility? An Empirical Study
-694,trap_user,,ISR,2019,10.1287/isre.2019.0866,A for Effort? Using the Crowd to Identify Moral Hazard in New York City Restaurant Hygiene Inspections
+443,random,,ISR,2022,10.1287/isre.2022.1157,Overcoming the Coordination Problem in New Marketplaces via Cryptographic Tokens
+449,category,research_focus:cognition_perception,ISR,2022,10.1287/isre.2021.1090,Do You Really Know if It’s True? How Asking Users to Rate Stories Affects Belief in Fake News on Social Media
+540,trap_user,,ISR,2021,10.1287/isre.2021.1030,Measuring Brand Favorability Using Large-Scale Social Media Data
+551,category,method:sensor_device,ISR,2020,10.1287/isre.2020.0953,Distance and Local Competition in Mobile Geofencing
+680,category,method:administrative_records,ISR,2019,10.1287/isre.2019.0875,Electronic Health Records and the Logics of Care: Complementarity and Conflict in the U.S. Healthcare System
+687,category,research_focus:natural_mechanisms_materials,ISR,2019,10.1287/isre.2019.0848,From Bricks to an Edifice: Cultivating Strong Inference in Information Systems Research
+689,random,,ISR,2019,10.1287/isre.2019.0847,Don’t Mention It? Analyzing User-Generated Content Signals for Early Adverse Event Warnings
 699,trap_ai,,ISR,2019,10.1287/isre.2019.0871,Optimal Management of Virtual Infrastructures Under Flexible Cloud Service Agreements
-812,trap_user,,ISR,2016,10.1287/isre.2016.0655,Providing a Window of Opportunity for Converting eStore Visitors
-872,random,,ISR,2015,10.1287/isre.2015.0576,Finding Similar Mobile Consumers with a Privacy-Friendly Geosocial Design
-982,trap_user,,ISR,2013,10.1287/isre.1120.0457,Status Locality on the Web: Implications for Building Focused Collections
-986,non_research,,ISR,2013,10.1287/isre.1120.0470,Introduction to the Special Issue—Social Media and Business Transformation: A Framework for Research
-1042,trap_user,,ISR,2012,10.1287/isre.1120.0440,Sequential Pricing of Multiple Products: Leveraging Revealed Preferences of Retail Customers Online and with Auto-ID Technologies
-1121,trap_user,,ISR,2010,10.1287/isre.1100.0309,Determining Optimal CRM Implementation Strategies
+710,category,method:digital_trace,ISR,2018,10.1287/isre.2018.0778,Catch Me If You Can: Effectiveness and Consequences of Online Copyright Enforcement
+721,trap_user,,ISR,2018,10.1287/isre.2017.0770,Who Wants Consumers to Be Informed? Facilitating Information Disclosure in a Distribution Channel
+764,trap_user,,ISR,2017,10.1287/isre.2017.0702,How Can We Develop Contextualized Theories of Effective Use? A Demonstration in the Context of Community-Care Electronic Health Records
+765,category,evidence_type:historical_sources,ISR,2017,10.1287/isre.2017.0709,On Buyer Selection of Service Providers in Online Outsourcing Platforms for IT Services
+771,category,method:causal_identification,ISR,2017,10.1287/isre.2017.0712,Is Tom Cruise Threatened? An Empirical Study of the Impact of Product Variety on Demand Concentration
+818,non_research,,ISR,2016,10.1287/isre.2016.0670,Editorial—On the Intellectual Structure and Evolution of ISR
+875,non_research,,ISR,2015,10.1287/isre.2015.0595,Editorial—Evolvable Systems: Through the Looking Glass of IS
+892,random,,ISR,2015,10.1287/isre.2015.0569,The Role of Extra-Role Behaviors and Social Controls in Information Security Policy Effectiveness
+905,category,method:regression,ISR,2014,10.1287/isre.2014.0517,"Online Gambling Behavior: The Impacts of Cumulative Outcomes, Recent Outcomes, and Prior Use"
+910,random,,ISR,2014,10.1287/isre.2014.0518,Selling vs. Profiling: Optimizing the Offer Set in Web-Based Personalization
+919,non_research,,ISR,2014,10.1287/isre.2014.0551,"Special Section Introduction—Information, Technology, and the Changing Nature of Work"
+920,category,method:administrative_records,ISR,2014,10.1287/isre.2014.0553,Predictive Analytics for Readmission of Patients with Congestive Heart Failure
+927,non_research,,ISR,2014,10.1287/isre.2014.0546,"Editorial—Big Data, Data Science, and Analytics: The Opportunity and Challenge for IS Research"
+993,random,,ISR,2013,10.1287/isre.2013.0492,Information Valuation and Confirmation Bias in Virtual Communities: Evidence from Stock Message Boards
+1015,random,,ISR,2012,10.1287/isre.1110.0397,Research Note—Using Real Options to Investigate the Market Value of Virtual World Businesses
+1023,trap_user,,ISR,2012,10.1287/isre.1120.0451,The Impact and Implications of On-Demand Services on Market Structure
+1070,random,,ISR,2011,10.1287/isre.1100.0336,Research Note—The Halo Effect in Multicomponent Ratings and Its Implications for Recommender Systems: The Case of Yahoo! Movies
 1187,category,method:benchmark_dataset,ISR,2009,10.1287/isre.1080.0226,An Empirical Analysis of Software Vendors' Patch Release Behavior: Impact of Vulnerability Disclosure
-1256,non_research,,ISR,2008,10.1287/isre.1080.0213,Editorial Notes
-1259,non_research,,ISR,2008,10.1287/isre.1080.0200,Editorial Overview—The Interplay Between Digital and Social Networks
-1264,category,research_focus:task_technology_fit,ISR,2008,10.1287/isre.1070.0167,Does Fit Matter? The Impact of Task-Technology Fit and Appropriation on Team Performance in Repeated Tasks
-1268,category,method:simulated_data,ISR,2008,10.1287/isre.1070.0152,The Effects of the Social Structure of Digital Networks on Viral Marketing Performance
-1299,trap_user,,ISR,2007,10.1287/isre.1070.0114,Competition Among Virtual Communities and User Valuation: The Case of Investing-Related Communities
-1328,random,,ISR,2006,10.1287/isre.1050.0072,Internet Exchanges for Used Books: An Empirical Analysis of Product Cannibalization and Welfare Impact
-1362,non_research,,ISR,2005,10.1287/isre.1050.0076,Editorial Notes
-1426,category,method:simulated_data,ISR,2002,10.1287/isre.13.4.389.74,The Security of Confidential Numerical Data in Databases
+1213,category,method:content_analysis,ISR,2009,10.1287/isre.1070.0166,An Empirical Analysis of Contract Structures in IT Outsourcing
+1231,category,method:field_experiment,ISR,2009,10.1287/isre.1080.0216,Understanding Willingness-to-Pay Formation of Repeat Bidders in Sequential Online Auctions
+1296,category,method:secondary_survey,ISR,2007,10.1287/isre.1070.0121,"Research Note—Comparing IT Workers’ Compensation Across Country Contexts: Demographic, Human Capital, and Institutional Factors"
+1348,category,method:optimization_derivation,ISR,2005,10.1287/isre.1050.0052,Toward Comprehensive Real-Time Bidder Support in Iterative Combinatorial Auctions
+1381,non_research,,ISR,2004,10.1287/isre.1040.0038,Editorial Notes
 1445,category,is_topic:is_theory_methods_discipline,ISR,2001,10.1287/isre.12.3.240.9709,Combining IS Research Methods: Towards a Pluralist Methodology
-1556,random,,ISR,1996,10.1287/isre.7.4.400,"Research Commentary: Diversity in Information Systems Research: Threat, Promise, and Responsibility"
-1569,category,method:field_experiment,ISR,1996,10.1287/isre.7.4.466,"The Relationship of Information System Training Methods and Cognitive Ability to End-User Satisfaction, Comprehension, and Skill Transfer: A Longitudinal Field Study"
+1559,category,evidence_type:historical_sources,ISR,1996,10.1287/isre.7.1.5,"The Role of IT in the Transformation of Work: A Comparison of Post-Industrial, Industrial, and Proto-Industrial Organization"
 1588,category,research_tradition:behavioral,ISR,1995,10.1287/isre.6.2.144,Understanding Information Technology Usage: A Test of Competing Models
-1607,category,research_tradition:behavioral,ISR,1994,10.1287/isre.5.1.48,User Response Data: The Potential for Errors and Biases
-1656,category,evidence_type:historical_sources,ISR,1990,10.1287/isre.1.2.115,The Adoption of Spreadsheet Software: Testing Innovation Diffusion Theory in the Context of End-User Computing
-1679,trap_ai,,MISQ,2025,10.25300/misq/2025/18502,Shapley Value-Based Feature Attribution for Data Masking
+1619,random,,ISR,1993,10.1287/isre.4.2.141,A Formal Approach for Designing Distributed Expert Problem-Solving Systems
 1684,category,is_topic:digital_innovation_entrepreneurship,MISQ,2025,10.25300/misq/2025/17972,Digital Futures and Cultivating Imagined Ecosystems: The Rise and Fall of the First Digital Pill Venture
-1685,random,,MISQ,2025,10.25300/misq/2025/17751,The Curse of Experience in Creative Crowdsourcing Contests and Contest Searches as a Remedy
-1777,trap_user,,MISQ,2024,10.25300/misq/2024/18334,Designing Digital Platforms for Social Justice: Empowering End Users Through the Dataswyft Platform
-1788,category,method:administrative_records,MISQ,2024,10.25300/misq/2024/17469,The Interplay Between Healthcare Information Technologies and Denied Claims
-1853,random,,MISQ,2023,10.25300/misq/2022/16300,The Persuasive Power of Emoticons in Electronic Word-of-Mouth Communication on Social Networking Services
-1991,category,method:content_analysis,MISQ,2022,10.25300/misq/2022/16609,An Empirical Investigation of Company Response to Data Breaches
-1995,trap_user,,MISQ,2022,10.25300/misq/2022/16369,Platform Compatibility and Developer Multihoming: A Trade-off Perspective
-2006,category,method:meta_analytic,MISQ,2021,10.25300/misq/2021/16954,Reconciling the Paradoxical Findings of Choice Overload through an Analytical Lens
-2058,category,research_tradition:organizational,MISQ,2021,10.25300/misq/2021/15360,Theorizing Process Dynamics with Directed Graphs: A Diachronic Analysis of Digital Trace Data
-2070,category,method:natural_experiment,MISQ,2021,10.25300/misq/2021/15267,Stuck Online: When Online Engagement Gets in the Way of Offline Sales
+1690,category,research_focus:natural_mechanisms_materials,MISQ,2025,10.25300/misq/2025/18531,The Fog of Warnings: How Non-Security-Related Notifications Diminish the Efficacy of Security Warnings
+1750,category,method:optimization_derivation,MISQ,2024,10.25300/misq/2023/16669,Infectious Confidence: Unraveling the Effects of Confidence Contagion on Overfunding in Equity Crowdfunding
+1913,random,,MISQ,2022,10.25300/misq/2022/15488,When Paying for Reviews Pays Off: The Case of Performance-Contingent Monetary Rewards
+1923,category,method:sensor_device,MISQ,2022,10.25300/misq/2022/16201,Empowering Patients Using Smart Mobile Health Platforms: Evidence From a Randomized Field Experiment
+2005,trap_ai,,MISQ,2021,10.25300/misq/2021/15297,Influence in Social Media: An Investigation of Tweets Spanning the 2011 Egyptian Revolution
+2071,category,method:simulated_data,MISQ,2020,10.25300/misq/2020/14494,The Evolution of Information Systems Architecture: An Agent-Based Simulation Model
 2145,category,research_tradition:organizational,MISQ,2019,10.25300/misq/2019/14653,Technology as Routine Capability
 2161,category,is_topic:platforms_ecommerce,MISQ,2019,10.25300/misq/2019/14201,"Platform-Based Function Repertoire, Reputation, and Sales Performance of E-Marketplace Sellers"
-2178,trap_user,,MISQ,2019,10.25300/misq/2019/14439,Expecting the Unexpected: Effects of Data Collection Design Choices on the Quality of Crowdsourced User-Generated Content
-2199,non_research,,MISQ,2019,10.25300/misq/2019/434e0,Editor’s Comments
-2202,random,,MISQ,2019,10.25300/misq/2019/14163,Using Eye Tracking to Expose Cognitive Processes in Understanding Conceptual Models
-2230,category,method:financial_market_data,MISQ,2018,10.25300/misq/2018/14268,The Interaction between Microblog Sentiment and Stock Returns: An Empirical Examination
+2219,non_research,,MISQ,2018,10.25300/misq/2018/424e0,Editor’s Comments
+2223,random,,MISQ,2018,10.25300/misq/2018/13577,The Role of Venture Capital in the Formation of a New Technological Ecosystem: Evidence from the Cloud
+2241,trap_user,,MISQ,2018,10.25300/misq/2018/13634,Identity Management and Tradable Reputation
 2244,category,research_tradition:economics,MISQ,2018,10.25300/misq/2018/13049,Economic Experiments in Information Systems
-2260,random,,MISQ,2018,10.25300/misq/2018/13839,How Much to Share with Third Parties? User Privacy Concerns and Website Dilemmas
 2268,trap_ai,,MISQ,2018,10.25300/misq/2018/14042,Examining the Impact of Keyword Ambiguity on Search Advertising Performance: A Topic Model Approach
-2284,non_research,,MISQ,2017,10.25300/misq/2017/41.3.e0,Editor’s Comments
+2286,trap_user,,MISQ,2017,10.5555/3177698.3177708,Sequentiality of product review information provision
 2290,category,is_topic:platforms_ecommerce,MISQ,2017,10.25300/misq/2017/41.3.05,Platform or Wholesale? A Strategic Tool for Online Retailers to Benefit from Third-Party Information
-2362,category,method:administrative_records,MISQ,2016,10.25300/misq/2016/40.3.02,Electronic Health Records: How Can IS Researchers Contribute to Transforming Healthcare?
-2384,random,,MISQ,2016,10.25300/misq/2016/40.2.04,Combating Infant Mortality in Rural India: Evidence from a Field Study of Ehealth Kiosk Implementations
-2465,category,method:natural_experiment,MISQ,2014,10.25300/misq/2014/38.4.01,Internet’s Dirty Secret: Assessing the Impact of Online Intermediaries on HIV Transmission
-2466,category,method:observation,MISQ,2014,10.25300/misq/2014/38.3.09,Dynamic Reconfiguration in Planetary Exploration: A Sociomaterial Ethnography
+2293,category,research_focus:governance_accountability,MISQ,2017,10.25300/misq/2017/41.3.04,"Operational IT Failures, IT Value Destruction, and Board-Level IT Governance Changes"
+2321,random,,MISQ,2017,10.25300/misq/2017/41.4.08,Social Media Affordances for Connective Action: An Examination of Microblogging Use During the Gulf of Mexico Oil Spill
+2322,category,research_focus:cognition_perception,MISQ,2017,10.25300/misq/2017/41.3.14,Examining the Mediating Roles of Cognitive Load and Performance Outcomes in User Satisfaction with a Website: A Field Quasi-Experiment
+2331,category,method:sensor_device,MISQ,2017,10.25300/misq/2017/41.1.05,Design and Evaluation of Auto-Id Enabled Shopping Assistance Artifacts in Customers’ Mobile Phones: Two Retail Store Laboratory Experiments
+2399,category,method:digital_trace,MISQ,2016,10.25300/misq/2016/40.4.12,Competitive Benchmarking: An IS Research Approach to Address Wicked Problems with Big Data and Analytics
+2402,trap_user,,MISQ,2016,10.25300/misq/2016/40.1.06,When Does Repository Kms Use Lift Performance? The Role of Alternative Knowledge Sources and Task Environments
+2408,category,evidence_type:historical_sources,MISQ,2015,10.25300/misq/2015/39.4.6,Fit and Misfit of Plural Sourcing Strategies and IT-Enabled Process Integration Capabilities: Consequences of Firm Performance in the U.S. Electric Utility Industry
+2425,category,research_focus:social_impact_fairness,MISQ,2015,10.25300/misq/2015/39.3.01,Fairness in the Institutional Valuation of Business Journals
+2426,trap_user,,MISQ,2015,10.25300/misq/2015/39.3.08,Competing for Attention: An Empirical Study of Online Reviewers’ Strategic Behavior
+2433,category,method:content_analysis,MISQ,2015,10.25300/misq/2015/39.2.06,Leading Collaboration In Online Communities
 2482,category,method:secondary_survey,MISQ,2014,10.25300/misq/2014/38.4.13,Beyond Being There: The Symbolic Role of Communication and Identification in Perceptions of Proximity to Geographically Dispersed Colleagues
-2536,category,method:field_experiment,MISQ,2013,10.25300/misq/2013/37.4.07,Addressing the Personalization–Privacy Paradox: An Empirical Assessment from a Field Experiment on Smartphone Users
-2539,category,method:bibliometric,MISQ,2013,10.25300/misq/2013/37.4.01,Evaluating Journal Quality and the Association for Information Systems Senior Scholars’ Journal Basket Via Bibliometric Measures: Do Expert Journal Assessments Add Value?
-2554,random,,MISQ,2013,10.25300/misq/2013/37.4.14,Assessing the Effects of Benefits and Institutional Influences on the Continued Use of Environmentally Munificent Bypass Systems in Long-Haul Trucking
 2555,category,is_topic:security_privacy,MISQ,2013,10.25300/misq/2013/37.4.09,Insiders’ Protection of Organizational Information Assets: Development of a Systematics-Based Taxonomy and Theory of Diversity for Protection-Motivated Behaviors
-2559,category,is_topic:strategy_governance_transformation,MISQ,2013,10.25300/misq/2013/37.2.08,Information Technology and Business-Level Strategy: Toward an Integrated Theoretical Perspective
 2581,category,is_topic:adoption_user_behavior,MISQ,2012,10.2307/41410412,Consumer Acceptance and Use of Information Technology: Extending the Unified Theory of Acceptance and Use of Technology
-2614,category,method:simulated_data,MISQ,2012,10.2307/41703509,A Hidden Markov Model for Collaborative Filtering
-2637,category,method:agent_based_simulation,MISQ,2012,10.2307/41410411,The Critical Importance of Construct Measurement Specification: A Response to Aguirre-Urreta and Marakas
+2612,random,,MISQ,2012,10.5555/2208955.2208973,Exploring value cocreation in relationships between an ERP vendor and its partners
+2663,trap_user,,MISQ,2012,10.2307/41703504,Business Intelligence in BLOGS: Understanding Consumer Interactions and Communities
 2669,category,is_topic:ai_analytics_decision_support,MISQ,2012,10.5555/2481674.2481683,Business intelligence and analytics
-2681,category,method:no_empirical_data,MISQ,2012,10.2307/41703490,Does PLS Have Advantages for Small Sample Size or Non-Normal Data?
-2689,random,,MISQ,2011,10.5555/2017483.2017488,Do ontological de ficiencies in modeling grammars matter
-2727,non_research,,MISQ,2011,10.2307/41409961,Editor’s Comments
-2738,random,,MISQ,2011,10.2307/23043487,A Set of Principles for Conducting Critical Research in Information Systems
-2799,random,,MISQ,2010,10.5555/2017447.2017456,The formation and value of IT-enabled resources
+2682,category,method:simulated_data,MISQ,2012,10.5555/2481655.2481673,Assessing common method bias
+2705,category,research_focus:security_privacy,MISQ,2011,10.5555/2208940.2208950,Information privacy research
+2724,category,research_focus:security_privacy,MISQ,2011,10.2307/41409970,Information Privacy Research: an Interdisciplinary Review
+2725,category,research_focus:hci_interface_design,MISQ,2011,10.2307/41409968,"Freedom of Choice, Ease of Use, and the Formation of Interface Preferences"
+2785,category,method:bibliometric,MISQ,2010,10.5555/2017496.2017497,Focus and diversity in information systems research
 2812,category,research_tradition:economics,MISQ,2010,10.2307/25750706,Price Effects in Online Product Reviews: An Analytical Model and Empirical Analysis
-2844,category,research_focus:natural_mechanisms_materials,MISQ,2010,10.2307/20721434,Are There Neural Gender Differences in Online Trust? An fMRI Study on the Perceived Trustworthiness of eBay Offers
-2904,category,method:meta_analytic,MISQ,2009,10.5555/2017424.2017433,A meta-analysis of the role of environmentbased voluntariness in information technology acceptance
-2945,category,method:content_analysis,MISQ,2008,10.2307/25148873,CyberGate: A Design Framework and System for Text Analysis of Computer-Mediated Communication
-2975,category,research_focus:natural_mechanisms_materials,MISQ,2008,10.2307/25148846,Transformational Technologies and the Creation of New Work Practices: Making Implicit Knowledge Explicit in Task-Based Offshoring
-2981,category,research_focus:policy_governance,MISQ,2008,10.2307/25148829,"Information Technology Governance in Information Technology Investment Decision Processes: The Impact of Investment Characteristics, External Environment, and Internal Context"
-3068,random,,MISQ,2006,10.5555/2017307.2017316,Review: a review of culture in information systems research
-3097,random,,MISQ,2006,10.2307/25148743,Order Lead-Time Improvement following Enterprise Information Technology Implementation: An Empirical Study
-3148,category,method:simulated_data,MISQ,2005,10.2307/25148680,Assessing Value in Organizational Knowledge Creation: Considerations for Knowledge Workers
-3154,random,,MISQ,2005,10.2307/25148703,Information Technology and the Performance of the Customer Service Process: A Resource-Based Analysis
+2833,category,method:action_research,MISQ,2010,10.2307/25750687,Circuits of Power: A Study of Mandated Compliance to an Information Systems Security De Jure Standard in a Government Organization
+2893,category,method:meta_analytic,MISQ,2009,10.2307/20650298,A Meta-Analysis of the Role of Environment-Based Voluntariness in Information Technology Acceptance
+2901,category,research_focus:behavior_cognition,MISQ,2009,10.5555/2017424.2017431,Model of acceptance with peer support
+3159,random,,MISQ,2005,10.2307/25148705,The Effects of Virtual Reality on Consumer Learning: An Empirical Investigation
+3237,category,is_topic:digital_work_knowledge,MISQ,2003,10.2307/30036531,"Virtualness and Knowledge in Teams: Managing the Love Triangle of Organizations, Individuals, and Information Technology"
 3239,category,is_topic:adoption_user_behavior,MISQ,2003,10.2307/30036540,User Acceptance of Information Technology: Toward A Unified View
-3306,category,method:secondary_survey,MISQ,2000,10.2307/3250967,Quality Management in Systems Development: An Organizational System Perspective
+3245,category,research_focus:hci_interface_design,MISQ,2003,10.2307/30036539,The Influence of Query Interface Design on Decision-Making Performance
+3259,random,,MISQ,2003,10.2307/30036520,Understanding the Service Component of Application Service Provision: An Empirical Analysis of Satisfaction with Asp Services
+3295,category,research_focus:natural_mechanisms_materials,MISQ,2001,10.2307/3250927,Technology and Institutions: What Can Research on Information Technology and Research on Organizations Learn from Each Other?
+3302,category,method:meta_analytic,MISQ,2001,10.2307/3250928,Understanding Fit and Appropriation Effects in Group Support Systems via Meta-Analysis
+3306,category,is_topic:is_development_implementation,MISQ,2000,10.2307/3250967,Quality Management in Systems Development: An Organizational System Perspective
+3317,category,method:sem_pls,MISQ,2000,10.2307/3250982,One Road to Turnover: An Examination of Work Exhaustion in Technology Professionals
 3355,category,research_focus:system_quality_performance,MISQ,1998,10.2307/249555,Survey Instruments in Information Systems
 3370,category,research_tradition:behavioral,MISQ,1998,10.2307/249677,Modeling IT Ethics: A Study in Situational Ethics
-3592,trap_user,,MISQ,1989,10.2307/248696,Assessing the Value of a Quality Assurance Certificate for Software: An Exploratory Investigation
-3593,category,method:no_empirical_data,MISQ,1989,10.2307/248704,The Problem of Statistical Power in MIS Research
+3418,trap_user,,MISQ,1995,10.2307/249628,Added Value and Pricing With Information Technology
+3428,random,,MISQ,1995,10.2307/249689,Task-Technology Fit and Individual Performance
+3541,category,method:secondary_survey,MISQ,1991,10.2307/249378,Key Information Systems Management Issues for the Public Sector
 3663,category,is_topic:is_development_implementation,MISQ,1987,10.2307/248674,System Development Methods—A Comparative Investigation
-3692,category,method:field_experiment,MISQ,1986,10.2307/248877,User Response to an Online Information System: A Field Experiment
-3761,random,,MISQ,1983,10.2307/249075,Effects of Work Stress and Social Support on Information Systems Managers
-3806,random,,MISQ,1981,10.2307/249156,Online Computer Auditing Through Continuous and Intermittent Simulation
-3819,trap_user,,MISQ,1980,10.2307/248960,Managing the Implementation of Standardized Computer Based Systems
-3839,category,evidence_type:historical_sources,MISQ,1979,10.2307/248787,The Financial Planning System at Louisiana National Bank
+3732,trap_user,,MISQ,1984,10.2307/249096,Selecting an End User Programming Language for DSS Development
+3761,category,method:sensor_device,MISQ,1983,10.2307/249075,Effects of Work Stress and Social Support on Information Systems Managers
+3844,random,,MISQ,1979,10.2307/249085,The Implementation Process: A Change Approach
 3919,trap_ai,,JMIS,2023,10.1080/07421222.2023.2172779,Trust in Online Ride-Sharing Transactions: Impacts of Heterogeneous Order Features
-3940,category,method:meta_analytic,JMIS,2022,10.1080/07421222.2022.2096549,The Impact of Trust and Recommendation Quality on Adopting Interactive and Non-Interactive Recommendation Agents: A Meta-Analysis
 3963,category,method:benchmark_dataset,JMIS,2022,10.1080/07421222.2022.2127453,Improving Imbalanced Machine Learning with Neighborhood-Informed Synthetic Sample Placement
 3996,category,method:benchmark_dataset,JMIS,2021,10.1080/07421222.2021.1990617,Fall Detection with Wearable Sensors: A Hierarchical Attention-based Convolutional Neural Network Approach
 4001,trap_ai,,JMIS,2021,10.1080/07421222.2021.1990611,Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence
 4017,trap_ai,,JMIS,2021,10.1080/07421222.2021.1912912,Chain of Values: Examining the Economic Impacts of Blockchain on the Value-Added Tax System
+4051,trap_user,,JMIS,2020,10.1080/07421222.2020.1831777,Open to Your Rival: Competition between Open Source and Proprietary Software under Indirect Network Effects
 4097,category,research_focus:interaction_collaboration,JMIS,2019,10.1080/07421222.2018.1550552,"A Program of Collaboration Engineering Research and Practice: Contributions, Insights, and Future Directions"
-4110,trap_user,,JMIS,2018,10.1080/07421222.2018.1451957,Advanced Customer Analytics: Strategic Value Through Integration of Relationship-Oriented Big Data
-4171,random,,JMIS,2017,10.1080/07421222.2017.1373007,Positivist Information Systems Action Research: Methodological Issues
-4218,category,research_focus:natural_mechanisms_materials,JMIS,2016,10.1080/07421222.2016.1243947,From Warning to Wallpaper: Why the Brain Habituates to Security Warnings and What Can Be Done About It
-4225,non_research,,JMIS,2016,10.1080/07421222.2016.1267512,Special Issue: Designing Tools to Answer Great Information Systems Research Questions
-4258,non_research,,JMIS,2015,10.1080/07421222.2015.1094955,Guest Editors’ Introduction: On the Contributions of Applied Science/Engineering Research to Information Systems
-4376,category,research_focus:task_technology_fit,JMIS,2012,10.2753/mis0742-1222280405,Theory-Informed Design and Evaluation of an Advanced Search and Knowledge Mapping System in Nanotechnology
-4406,category,method:optimization_derivation,JMIS,2012,10.2753/mis0742-1222280403,Supporting Agile Organizations with a Decision Guidance Query Language
-4523,random,,JMIS,2009,10.2753/mis0742-1222260109,A Design Approach for Collaboration Processes: A Multimethod Design Science Study in Collaboration Engineering
-4525,random,,JMIS,2009,10.2753/mis0742-1222260209,"A Transaction Cost Perspective of the ""Software as a Service"" Business Model"
-4559,random,,JMIS,2008,10.2753/mis0742-1222250110,How Endogenous Motivations Influence User Intentions: Beyond the Dichotomy of Extrinsic and Intrinsic User Motivations
-4622,category,method:observation,JMIS,2007,10.2753/mis0742-1222240105,Postimplementation Knowledge Transfers to Users and Information Technology Professionals
+4129,non_research,,JMIS,2018,10.1080/07421222.2018.1481634,"Special Section: The Transformative Value of Cloud Computing: A Decoupling, Platformization, and Recombination Theoretical Framework"
+4211,non_research,,JMIS,2016,10.1080/07421222.2016.1205920,Special Section: When Machine Meets Society: Social Impacts of Information and Information Economics
+4232,random,,JMIS,2015,10.1080/07421222.2015.1138365,Platform Desertion by App Developers
+4251,category,research_tradition:design_science,JMIS,2015,10.1080/07421222.2015.1099390,A Taxonomy of Evaluation Methods for Information Systems Artifacts
+4281,non_research,,JMIS,2015,10.1080/07421222.2014.1001253,Special Section: Cognitive Perspectives on Information Systems
+4329,category,research_focus:governance_accountability,JMIS,2013,10.2753/mis0742-1222300306,The Information Artifact in IT Governance: Toward a Theory of Information Governance
+4353,category,method:network_analysis,JMIS,2013,10.2753/mis0742-1222300207,Network Structure and Observational Learning: Evidence from a Location-Based Social Network
+4430,trap_user,,JMIS,2011,10.2753/mis0742-1222270402,Drivers of the Long Tail Phenomenon: An Empirical Analysis
+4440,category,research_focus:cognition_perception,JMIS,2011,10.2753/mis0742-1222280107,Effects of Automated and Participative Decision Support in Computer-Aided Credibility Assessment
+4443,random,,JMIS,2011,10.2753/mis0742-1222280208,Understanding Nonmalicious Security Violations in the Workplace: A Composite Behavior Model
+4528,category,method:content_analysis,JMIS,2009,10.2753/mis0742-1222250404,Preserving User Preferences in Automated Document-Category Management: An Evolution-Based Approach
+4572,category,method:simulated_data,JMIS,2008,10.2753/mis0742-1222250210,Understanding the Value of Countermeasure Portfolios in Information Systems Security
 4690,category,method:experimental_stats,JMIS,2005,10.1080/07421222.2003.11045841,Information Processing View of Organizations: An Exploratory Examination of Fit in the Context of Interorganizational Relationships
-4794,random,,JMIS,2003,10.5555/1289800.1289809,Exploring the Core Concepts of Media Richness Theory
-4830,category,method:agent_based_simulation,JMIS,2002,10.1080/07421222.2002.11045738,Newly Vulnerable Markets in an Age of Pure Information Products: An Analysis of Online Music and Online News
-4845,category,application_domain:manufacturing,JMIS,2002,10.1080/07421222.2002.11045713,Learning to Implement Enterprise Systems: An Exploratory Study of the Dialectics of Change
-4958,random,,JMIS,1999,10.1080/07421222.1999.11518244,Next-Generation Trading in Futures Markets: A Comparison of Open Outcry and Order Matching Systems
+4804,random,,JMIS,2002,10.5555/1289701.1289706,Determinants of User Acceptance of Digital Libraries
+4805,random,,JMIS,2002,10.1080/07421222.2002.11045699,Examining a Model of Information Technology Acceptance by Individual Professionals: An Exploratory Study
+4829,trap_user,,JMIS,2002,10.1080/07421222.2002.11045735,Market Segmentation and Information Development Costs in a Two-Tiered Fee-Based and Sponsorship-Based Web Site
+4843,category,method:financial_market_data,JMIS,2002,10.1080/07421222.2002.11045716,Investment in Enterprise Resource Planning: Business Impact and Productivity Measures
 4960,category,research_focus:interaction_collaboration,JMIS,1999,10.1080/07421222.1999.11518255,"Testing the Interactivity Model: Communication Processes, Partner Assessments, and the Quality of Collaborative Work"
 5026,category,method:experimental_stats,JMIS,1997,10.1080/07421222.1997.11518148,The Effects of Group Decision Support Systems and Task Structures on Group Communication and Decision Quality
-5052,category,method:action_research,JMIS,1997,10.1080/07421222.1997.11518178,Collaborative Business Engineering with Animated Electronic Meetings
-5103,category,method:meta_analytic,JMIS,1995,10.1080/07421222.1995.11518060,Making Large-Scale Information Resources Serve Communities of Practice
-5106,random,,JMIS,1995,10.1080/07421222.1995.11518095,Invoking Social Comparison to Improve Electronic Brainstorming: Beyond Anonymity
-5136,category,evidence_type:historical_sources,JMIS,1994,10.1080/07421222.1994.11518038,"Segmentation, Differentiation, and Flexible Pricing: Experiences with Information Technology and Segment-Tailored Strategies"
-5215,random,,JMIS,1992,10.1080/07421222.1992.11517952,Knowledge-Based Support for Combining Qualitative and Quantitative Judgments in Resource Allocation Decisions
+5073,random,,JMIS,1996,10.1080/07421222.1996.11518114,Participation on Electronic Bulletin Board Systems: An Empirical Analysis of Work Value Congruency
+5200,non_research,,JMIS,1993,10.1080/07421222.1993.11517987,Special Section: Realizing Value from Information Technology Investment
 5288,category,is_topic:is_development_implementation,JMIS,1990,10.1080/07421222.1990.11517898,Systems Development in Information Systems Research
-5351,trap_user,,JMIS,1988,10.1080/07421222.1988.11517813,Knowledge-Based Systems Support for Information Centers
-5353,category,research_focus:system_quality_performance,JMIS,1987,10.1080/07421222.1987.11517792,Assessing Data Reliability in an Information System
-5393,category,research_focus:economic_value_market_impact,JMIS,1986,10.1080/07421222.1986.11517760,Financial Impact of Information Processing
-5465,random,,EJIS,2026,10.1080/0960085x.2026.2665141,How can governments prevent the spread of fake news? A situational cyberdeviance prevention analysis
+5298,random,,JMIS,1989,10.1080/07421222.1989.11517848,"The Effects of Task Differences on the Work Satisfaction, Job Characteristics, and Role Perceptions of Programmer/Analysts"
+5347,category,method:meta_analytic,JMIS,1988,10.1080/07421222.1988.11517835,The Effects of Modes of Information Presentation on Decision-Making: A Review and Meta-Analysis
+5353,category,research_focus:data_information_quality,JMIS,1987,10.1080/07421222.1987.11517792,Assessing Data Reliability in an Information System
+5414,category,method:optimization_derivation,JMIS,1985,10.1080/07421222.1985.11517737,Research on MIS Planning: Some Guidelines from Strategic Planning Research
+5476,category,research_tradition:design_science,EJIS,2026,10.1080/0960085x.2026.2627280,MEDS: Methodology for Evaluation in Design Science
 5511,trap_ai,,EJIS,2025,10.1080/0960085x.2025.2475956,Image-based brand communications: an information richness approach on Instagram
-5577,category,method:simulated_data,EJIS,2023,10.1080/0960085x.2023.2174050,Lawfulness by design – development and evaluation of lawful design patterns to consider legal requirements
-5585,category,research_focus:natural_mechanisms_materials,EJIS,2023,10.1080/0960085x.2023.2165978,Digital transformation of professional healthcare practices: fitness seeking across a rugged value landscape
-5698,random,,EJIS,2020,10.1080/0960085x.2020.1850185,Substitution and complementarity in the use of health information exchange and electronic medical records
-5750,category,method:observation,EJIS,2020,10.1080/0960085x.2020.1718007,Digital transformation and the new logics of business process management
+5589,random,,EJIS,2022,10.1080/0960085x.2022.2102713,Digital-Enabled Strategic Agility: The Next Frontier
+5629,category,method:secondary_survey,EJIS,2022,10.1080/0960085x.2022.2039564,Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy
+5668,random,,EJIS,2021,10.1080/0960085x.2021.1927213,The dark sides of people analytics: reviewing the perils for organisations and employees
+5681,category,method:simulated_data,EJIS,2021,10.1080/0960085x.2021.1890530,Accounting for social media effects to improve the accuracy of infection models: combatting the COVID-19 pandemic and infodemic
+5708,category,method:causal_identification,EJIS,2020,10.1080/0960085x.2020.1808540,Effects of structural and trait competitiveness stimulated by points and leaderboards on user engagement and performance growth: A natural experiment with gamification in an informal learning environment
+5740,category,method:experimental_stats,EJIS,2020,10.1080/0960085x.2020.1756701,Curbing cyberloafing: studying general and specific deterrence effects with field evidence
 5758,category,is_topic:ai_analytics_decision_support,EJIS,2020,10.1080/0960085x.2020.1721947,Artificial intelligence as digital agency
 5771,category,is_topic:ai_analytics_decision_support,EJIS,2019,10.1080/0960085x.2019.1598609,How long can this party last? What the rise and fall of OR/MS can teach us about the future of business analytics
+5790,random,,EJIS,2018,10.1080/0960085x.2018.1496883,Understanding the role of social networking sites in the subjective well-being of users: a diary study
+5829,category,research_focus:governance_accountability,EJIS,2017,10.1057/s41303-017-0055-0,"Stakeholders’ enactment of competing logics in IT governance: polarization, compromise or synthesis?"
 5835,category,is_topic:security_privacy,EJIS,2017,10.1057/s41303-017-0059-9,Organizational information security policies: a review and research framework
-5845,category,evidence_type:historical_sources,EJIS,2017,10.1057/s41303-017-0042-5,Once upon a time: Crafting allegories to analyze and share the cultural complexity of strategic alignment
-5852,random,,EJIS,2017,10.1057/s41303-016-0032-z,The concept of mindfulness in information systems research: a multi-dimensional analysis
-5895,category,method:content_analysis,EJIS,2015,10.1057/ejis.2015.4,Representing small business web presence content: the web presence pyramid model
-5971,random,,EJIS,2013,10.1057/ejis.2013.6,Embracing diversity through mixed methods research
-5983,category,method:financial_market_data,EJIS,2013,10.1057/ejis.2012.54,Shareholder reaction to firm investments in the capability maturity model: an event study
-6017,category,method:experimental_stats,EJIS,2012,10.1057/ejis.2012.17,"The effect of colors of e-commerce websites on consumer mood, memorization and buying intention"
+5885,random,,EJIS,2015,10.1057/ejis.2015.12,Achieving dynamic capabilities with cloud computing: an empirical investigation
+5906,category,research_tradition:design_science,EJIS,2014,10.1057/ejis.2014.36,FEDS: a Framework for Evaluation in Design Science Research
+5910,category,method:observation,EJIS,2014,10.1057/ejis.2014.5,The realignment of offshoring frame disputes (OFD): an ethnographic ‘cultural’ analysis
+5967,category,method:administrative_records,EJIS,2013,10.1057/ejis.2013.12,Associating consumer perceived value with business models for digital services
+6022,category,is_topic:adoption_user_behavior,EJIS,2012,10.1057/ejis.2012.15,Toward a better understanding of behavioral intention and system usage constructs
 6026,category,is_topic:is_development_implementation,EJIS,2012,10.1057/ejis.2012.12,An empirical study of IS architectures in French SMEs: integration approaches
 6046,category,is_topic:is_theory_methods_discipline,EJIS,2011,10.1057/ejis.2011.46,Some considerations for articles introducing new and/or novel quantitative methods to IS researchers
-6102,category,method:bibliometric,EJIS,2010,10.1057/ejis.2010.61,Latent Semantic Analysis: five methodological recommendations
-6146,category,research_focus:policy_governance,EJIS,2010,10.1057/ejis.2010.16,Influencing the effectiveness of IT governance practices through steering committees and communication policies
-6179,category,method:financial_market_data,EJIS,2009,10.1057/ejis.2009.38,Business Process Outsourcing: an event study on the nature of processes and firm valuation
-6201,random,,EJIS,2009,10.1057/ejis.2009.8,"If someone is watching, I'll do what I'm asked: mandatoriness, control, and information security"
-6381,category,method:network_analysis,EJIS,2006,10.1057/palgrave.ejis.3000606,Enabling agile adoption practices through network organizations
-6453,random,,EJIS,2005,10.1057/palgrave.ejis.3000516,Designing consumer interfaces for experiential tasks: an empirical investigation
-6548,random,,EJIS,2002,10.1057/palgrave.ejis.3000410,Patterns of software quality management in TickIT certified firms
-6768,category,method:secondary_survey,EJIS,1995,10.1057/ejis.1995.11,External information source and channel effectiveness and the diffusion of CASE innovations: an empirical study
-6867,random,,EJIS,1991,10.1057/ejis.1991.46,Retrieving information from hypertext: issues and problems
-6945,category,application_domain:manufacturing,ISJ,2025,10.1111/isj.70006,The Culture Clash of AI Adoption in Lean Quality Management. Resolving the Tensions at Siemens Electronics Works Amberg
+6108,category,method:experimental_stats,EJIS,2010,10.1057/ejis.2010.52,Alignment within the corporate IT unit: an analysis of software testing and development
+6125,random,,EJIS,2010,10.1057/ejis.2010.33,"Same technology, different outcome? Reinterpreting Barley's Technology as an Occasion for Structuring"
+6182,random,,EJIS,2009,10.1057/ejis.2009.25,Assessing the relative contribution of the facets of agility to distributed systems development success: an Analytic Hierarchy Process approach
+6310,random,,EJIS,2007,10.1057/palgrave.ejis.3000692,Managing strategic contradictions in hybrid teams
+6476,category,method:observation,EJIS,2004,10.1057/palgrave.ejis.3000499,Possibilities for cross-fertilization between interpretive approaches and other methods for analyzing information systems
+6710,random,,EJIS,1997,10.1057/palgrave.ejis.3000283,Use of methodologies: an empirical analysis of their impact on the economics of the development process
+6737,random,,EJIS,1996,10.1057/ejis.1996.29,An experimental investigation into the process of knowledge-based systems development
+6950,category,method:secondary_survey,ISJ,2025,10.1111/isj.70007,Nurturing Digital Government Reform: Nuggets of Wisdom From a Global Frontrunner
 6971,trap_ai,,ISJ,2025,10.1111/isj.12590,Why You Should Write a Cover Letter
-6987,category,method:observation,ISJ,2024,10.1111/isj.12566,Decolonizing IS through tecnologia social: Fostering epistemic plurality in the design of solidarity cryptocurrency in Latin America
+6989,random,,ISJ,2024,10.1111/isj.12559,Harambee as a decolonial digital fundraising approach
 6996,category,is_topic:digital_innovation_entrepreneurship,ISJ,2024,10.1111/isj.12548,"The dynamics, organisation and evolution of digital platforms and ecosystems"
-7111,category,method:experimental_stats,ISJ,2022,10.1111/isj.12407,Responses to ambivalence toward social networking sites: A typological perspective
-7154,non_research,,ISJ,2021,10.1111/isj.12354,Special issue: Indigenous theory
-7207,random,,ISJ,2020,10.1111/isj.12280,Combining social media affordances for organising collective action
-7226,category,method:bibliometric,ISJ,2019,10.1111/isj.12260,Twenty‐five years of the Information Systems Journal: A bibliometric and ontological overview
-7267,category,method:bibliometric,ISJ,2018,10.1111/isj.12193,Digital innovation: A review and synthesis
-7346,category,method:secondary_survey,ISJ,2016,10.1111/isj.12109,Information systems absorptive capacity for environmentally driven IS‐enabled transformation
-7351,category,method:action_research,ISJ,2016,10.1111/isj.12104,An activity theoretic analysis of the mediating role of information systems in tackling climate change adaptation
-7489,random,,ISJ,2009,10.1111/j.1365-2575.2009.00334.x,"Effects of culture, social presence, and group composition on trust in technology‐supported decision‐making groups"
 7548,category,is_topic:digital_work_knowledge,ISJ,2007,10.1111/j.1365-2575.2007.00252.x,Collaborative technologies in knowledge telework: an exploratory study
+7562,category,evidence_type:historical_sources,ISJ,2007,10.1111/j.1365-2575.2007.00230.x,The mysterious case of the missing paradigm: a review of critical information systems research 1991–2001
+7599,category,evidence_type:historical_sources,ISJ,2005,10.1111/j.1365-2575.2005.00187.x,Doing critical research in information systems: a case of theory and practice not informing each other
+7634,random,,ISJ,2003,10.1046/j.1365-2575.2003.00149.x,Information sharing as enabler for the virtual team: an experimental approach to assessing the role of electronic mail in disintermediation
+7698,random,,ISJ,1999,10.1046/j.1365-2575.1999.00053.x,Interfirm collaboration through interfirm networks
+7787,category,method:action_research,ISJ,1994,10.1111/j.1365-2575.1994.tb00041.x,Organizational information management strategies
 7848,category,method:no_empirical_data,JIT,2025,10.1177/02683962251365285,"If the street is wet, is it raining? The fallacy of affirming the consequent and the misuse of valid statistical evidence"
 7862,category,is_topic:strategy_governance_transformation,JIT,2024,10.1177/02683962241299822,Digital transformation: The geopolitical-organizational nexus
-7896,category,method:digital_trace,JIT,2023,10.1177/02683962231181602,Reforming work patterns or negotiating workloads? Exploring alternative pathways for digital productivity assistants through a problematization lens
-7923,category,is_topic:society_policy_sustainability,JIT,2022,10.1177/02683962221113596,"Big Tech’s power, political corporate social responsibility and regulation"
-8008,random,,JIT,2018,10.1057/s41265-018-0053-2,Institutional ontology for Conceptual Modeling
-8051,category,method:observation,JIT,2016,10.1057/jit.2016.3,The Map and the Territory: An Ethnographic Study of the Low Utilisation of a Global eHealth Network
-8073,random,,JIT,2015,10.1057/jit.2015.12,Beyond being Systematic in Literature Reviews in IS
-8126,random,,JIT,2013,10.1057/jit.2013.15,Institutionalizing Operational Risk Management: An Empirical Study
-8216,random,,JIT,2009,10.1057/jit.2009.12,Conceptions of Control and it Artefacts: An Institutional Account of the Amazon Rainforest Monitoring System
-8229,random,,JIT,2009,10.1057/jit.2008.36,"Coppers Context, and Conjoints: A Reassessment of Tam"
-8684,random,,JIT,1996,10.1080/026839696345333,Computer decision support for capital budgeting: some empirical findings of practice
-8749,category,method:financial_market_data,JIT,1995,10.1057/jit.1995.4,Predicting bankruptcy via induction
-8854,category,method:secondary_survey,JIT,1993,10.1057/jit.1993.7,Reaping the benefits of a responsive IT department
-9043,category,application_domain:manufacturing,JIT,1988,10.1057/jit.1988.29,Appropriate Technology for Humans and Organizations
-9141,category,is_topic:strategy_governance_transformation,JSIS,2024,10.1016/j.jsis.2024.101835,Digital transformation requires digital resource primacy: Clarification and future research directions
-9149,category,is_topic:hci_human_ai,JSIS,2023,10.1016/j.jsis.2023.101772,Ethical management of human-AI interaction: Theory development review
+7894,random,,JIT,2023,10.1177/02683962231183455,Reconceptualizing users: The roles and activities of people as they engage with digital technologies
+7948,category,method:bibliometric,JIT,2021,10.1177/02683962211016000,Behavioral economics in information systems research: Critical analysis and research strategies
+7954,category,method:action_research,JIT,2021,10.1177/0268396221990778,Influencing information systems practice: The action principles approach applied to robotic process and cognitive automation
+7967,category,research_focus:natural_mechanisms_materials,JIT,2020,10.1177/0268396220901535,Demystifying beliefs about the natural sciences in information system
+7988,category,method:meta_analytic,JIT,2019,10.1177/0268396219834122,Trends in the conduct of information systems research
+8016,category,method:financial_market_data,JIT,2017,10.1057/s41265-016-0030-6,High-Frequency Trading and its Role in Fragmented Markets
+8026,category,method:financial_market_data,JIT,2017,10.1057/s41265-016-0034-2,More than just Noise? Examining the Information Content of Stock Microblogs on Financial Markets
+8048,category,method:observation,JIT,2016,10.1057/jit.2016.5,Grounded Design - a praxeological IS research perspective
+8162,random,,JIT,2011,10.1057/jit.2011.29,Information Technology Project Risk Management: Bridging the Gap between Research and Practice
+8179,random,,JIT,2011,10.1057/jit.2010.28,IT Alignment and the Boundaries of the IT Function
+8201,random,,JIT,2010,10.1057/jit.2010.6,Online Social Networks: Why We Disclose
+8244,random,,JIT,2008,10.1057/jit.2008.22,Organizational and Institutional Determinants of B2C Adoption under Shifting Environments
+8351,category,research_focus:natural_mechanisms_materials,JIT,2004,10.1007/3-540-26694-1_8,Information Flow Structure in Large-Scale Product Development Organizational Networks
+8559,category,method:observation,JIT,1998,10.1057/jit.1998.3,Paper ‘work’ and electronic files: defending professional practice
+8827,category,research_focus:organization_workflow,JIT,1993,10.1057/jit.1993.20,Coordination of joint tasks in organizational processes
 9161,category,is_topic:digital_innovation_entrepreneurship,JSIS,2021,10.1016/j.jsis.2021.101695,Digital innovation: Review and novel perspective
-9195,category,method:content_analysis,JAIS,2012,10.17705/1jais.00315,"Design Science in Decision Support Systems Research: An Assessment using the Hevner, March, Park, and Ram Guidelines"
-9198,category,method:action_research,JAIS,2008,10.17705/1jais.00150,Furthering Information Systems Action Research: A Post-Positivist Synthesis of Four Dialectics
-9274,random,,JAIS,2022,10.17705/1jais.00763,Workgroup Embeddedness and Professionalism among IT Professionals: Impacts on Work-Life Conflict and Organizational Citizenship
-9286,category,research_focus:economic_value_market_impact,JAIS,2008,10.17705/1jais.00147,Business Value of IT: An Essay on Expanding Research Directions to Keep up with the Times
+9201,category,research_focus:data_information_quality,JAIS,2007,10.17705/1jais.00145,A Scientometric Investigation into the Validity of IS Journal Quality Measures
+9210,category,method:bibliometric,JAIS,2006,10.17705/1jais.00087,About Reference Disciplines and Reference Differences: A Critique of Wade et al.
+9251,random,,JAIS,2013,10.17705/1jais.00326,Organizational Climate and Perceived Manager Effectiveness: Influencing Perceived Usefulness of Knowledge Sharing Mechanisms
+9254,category,method:bibliometric,JAIS,2019,10.17705/1jais.00561,"""An Analysis of the Evolving Intellectual Structure of Health Information Systems Research in the Information Systems Discipline"""
+9284,category,research_focus:observed_behavior,JAIS,2022,10.17705/1jais.00787,Why and How Online Experiments Can Benefit Information Systems Research
+9309,random,,JAIS,2014,10.17705/1jais.00384,Advocating for Action Design Research on IT Value Creation in Healthcare
+9330,random,,JAIS,2024,10.17705/1jais.00871,Extending the Foresight of Phillip Ein-Dor: Causal Knowledge Analytics
+9334,random,,JAIS,2020,10.17705/1jais.00620,Enacting Accountability in IS Research after the Sociomaterial Turn(ing)
+9347,category,research_focus:behavior_cognition,JAIS,2009,10.17705/1jais.00181,Sequential Adoption Theory: A Theory for Understanding Herding Behavior in Early Adoption of Novel Technologies
 9362,category,research_focus:task_technology_fit,JAIS,2013,10.17705/1jais.00349,Are All Fits Created Equal? A Nonlinear Perspective on Task-Technology Fit
 9364,category,method:action_research,JAIS,2021,10.17705/1jais.00682,Research Perspectives: Improving Action Research by Integrating Methods
-9390,category,method:bibliometric,JAIS,2006,10.17705/1jais.00089,A Citation Analysis of the Evolution and State of Information Systems within a Constellation of Reference Disciplines
-9521,random,,JAIS,2008,10.17705/1jais.00154,Combining Information Seeking Services into a Meta Supply Chain of Facts
-9531,category,research_focus:design_implementation,JAIS,2020,10.17705/1jais.00649,Research Perspectives: The Anatomy of a Design Principle
+9390,random,,JAIS,2006,10.17705/1jais.00089,A Citation Analysis of the Evolution and State of Information Systems within a Constellation of Reference Disciplines
+9463,category,method:meta_analytic,JAIS,2023,10.17705/1jais.00772,"Assessing the Connections among Top Management Support, IT Assimilation, and the Business Value of IT: A Meta-Analysis"
+9477,category,research_focus:social_impact_fairness,JAIS,2005,10.17705/1jais.00074,The Digital Divide: Current and Future Research Directions
+9582,category,method:administrative_records,JAIS,2019,10.17705/1jais.00549,The Sustainable Value of Open Government Data
+9599,random,,JAIS,2018,10.17705/1jais.00516,Digital Probes as Opening Possibilities of Generativity
+9617,category,research_focus:observed_behavior,JAIS,2020,10.17705/1jais.00614,Exploring the Dynamic Influence of Visit Behavior on Online Store Sales Performance: An Empirical Investigation
 9672,category,is_topic:strategy_governance_transformation,JAIS,2021,10.17705/1jais.00655,Unpacking the Difference Between Digital Transformation and IT-Enabled Organizational Transformation
-9702,category,method:experimental_stats,JAIS,2018,10.17705/1jais.00489,Online Comment Moderation Policies for Deliberative Discussion–Seed Comments and Identifiability
-9734,category,method:meta_analytic,JAIS,2022,10.17705/1jais.00723,A Test of Protection Motivation Theory in the Information Security Literature: A Meta-Analytic Structural Equation Modeling Approach in Search Advertising
-9773,random,,JAIS,2004,10.17705/1jais.00051,Nothing At The Center?: Academic Legitimacy in the Information Systems Field
+9799,category,method:observation,JAIS,2018,10.17705/1jais.00503,Demystifying the Influential IS Legends of Positivism
 9802,category,is_topic:strategy_governance_transformation,JAIS,2023,10.17705/1jais.00833,"Organizations as Digital Enactment Systems: A Theory of Replacement of Humans by Digital Technologies in Organizational Scanning, Interpretation, and Learning"
-10006,category,research_focus:policy_governance,JAIS,2019,10.17705/1jais.00553,Policy: An Information Systems Frontier
+9822,category,method:experimental_stats,JAIS,2018,10.17705/1jais.00496,"Emotional Attachment, Performance, and Viability in Teams Collaborating with Embodied Physical Action (EPA) Robots"
+9824,category,is_topic:platforms_ecommerce,JAIS,2019,10.17705/1jais.00577,"""Platform Leadership: Managing Boundaries for the Network Growth of Digital Platforms"""
+9864,category,method:financial_market_data,JAIS,2023,10.17705/1jais.00828,Product Differentiation in IT Industries: The Interplay between M&As and In-House Innovation and Exploitative Innovation Orientation

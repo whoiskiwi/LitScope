@@ -6,7 +6,7 @@ abstracts. Writes one row per journal to data/inventory/<list>.csv — the "one 
 source" record the project plan asks for before any fetching. Costs ~2 OpenAlex
 requests per journal.
 
-Set OPENALEX_API_KEY in backend/.env to use your own daily budget instead of the
+Set OPEN_ALEX_API_KEY (or OPENALEX_API_KEY) in backend/.env to use your own daily budget instead of the
 shared anonymous one.
 
 Usage (from backend/): PYTHONPATH=. python scripts/inventory_sources.py
@@ -17,11 +17,11 @@ import os
 import time
 
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
+from litscope.config import OPENALEX_API_KEY
+
 API     = "https://api.openalex.org"
-API_KEY = os.getenv("OPENALEX_API_KEY", "")
+API_KEY = OPENALEX_API_KEY
 OUT_DIR = "data/inventory"
 
 # First expansion batch: UTD24 business journals + the top-5 economics journals.
