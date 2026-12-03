@@ -12,6 +12,11 @@ app_port: 7860
 
 FastAPI backend for LitScope — IS Literature Explorer.
 
-Provides semantic search over 5,451 IS research papers using SPECTER embeddings.
+Semantic search over 10,031 papers from the AIS Senior Scholars' Basket of 8
+(MISQ, ISR, JMIS, EJIS, ISJ, JAIS, JIT, JSIS), using `thenlper/gte-small` embeddings.
 
-**Frontend:** deployed on Vercel
+- `GET /api/search?q=...` — optional `journals=MISQ,EJIS`, `year_min`, `year_max`, `only_behavioral`, `top_k`, `offset`
+- `GET /api/stats` — corpus statistics
+- `GET /api/health` — readiness
+
+**Frontend:** deployed on Vercel. Source: https://github.com/whoiskiwi/LitScope
