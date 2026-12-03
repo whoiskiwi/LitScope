@@ -11,7 +11,7 @@
  *     "Uncovering the Intellectual Core of the Information Systems Discipline,"
  *     MIS Quarterly 32(3), 467–482.
  * That study used latent semantic analysis over ISR, MISQ, and JMIS (1985–2006) —
- * the same three journals LitScope covers — and found five stable research areas:
+ * three of the eight journals LitScope covers — and found five stable research areas:
  * IT & Individuals, IT & Groups, IT & Organizations, IT & Markets, and IS Development.
  *
  * The sixth group, "Emerging Areas," covers contemporary topics that postdate the 2008
@@ -24,10 +24,10 @@
  *   is here, and shows a domain switcher automatically when more than one domain exists.
  *
  * Guidelines for writing a good `query`:
- *   - Describe the RESEARCH ANGLE in a full natural-language sentence (SPECTER embeds
- *     meaning, so richer phrasing beats a bare keyword).
- *   - If a canonical theory name fits the angle, include it — the backend gives a
- *     theory-match bonus (see backend/litscope/searcher.py _THEORY_ALIASES).
+ *   - Describe the RESEARCH ANGLE in a full natural-language sentence (the search model
+ *     embeds meaning, so richer phrasing beats a bare keyword).
+ *   - If a canonical theory name fits the angle, include it — it is part of the meaning
+ *     the embedding matches on.
  */
 
 export const DOMAINS = [

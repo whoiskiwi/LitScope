@@ -1,0 +1,82 @@
+/*
+ * overrides.css — adjustments on top of the Editorial template (public/assets/css/main.css).
+ *
+ * The template styles every <button> as a tall, uppercase, red-ringed control with
+ * `color: ... !important`, which inline styles cannot override. Buttons that should
+ * look different opt out with .btn-plain and then add a variant class.
+ */
+
+.btn-plain {
+  appearance: none;
+  height: auto;
+  line-height: 1.5;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit !important;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-plain:hover { background: none; }
+.btn-plain:disabled { cursor: default; opacity: 0.55; }
+
+/* Solid primary button (Search) */
+.btn-primary {
+  padding: 0 22px;
+  border-radius: 6px;
+  background: #1a6a8a;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: #155870; }
+
+/* Outlined secondary button (Load more) */
+.btn-outline {
+  padding: 8px 20px;
+  border: 1px solid #1a6a8a;
+  border-radius: 6px;
+  color: #1a6a8a !important;
+  font-size: 14px;
+}
+.btn-outline:hover:not(:disabled) { background: #eef6f9; }
+
+/* Small rounded toggle chip (research angles, journal filter) */
+.chip {
+  padding: 3px 11px;
+  border: 1px solid #d6d9db;
+  border-radius: 14px;
+  background: #fff;
+  color: #3d4449 !important;
+  font-size: 12px;
+}
+.chip:hover { border-color: #f56a6a; background: #fff5f5; }
+.chip.active,
+.chip.active:hover { border-color: #1a6a8a; background: #1a6a8a; color: #fff !important; }
+
+/* Clickable cards and rows are links/buttons for keyboard users, without link styling */
+.card-link {
+  display: block;
+  border-bottom: 0;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+}
+.card-link:hover { color: inherit !important; }
+
+/* On wide screens keep the sidebar menu in view while the results scroll
+   (replaces the template's jQuery scroll lock). */
+@media screen and (min-width: 1281px) {
+  #sidebar > .inner {
+    position: sticky;
+    top: 0;
+  }
+}

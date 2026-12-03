@@ -1,28 +1,17 @@
 import { useState } from 'react'
 import { DOMAINS } from '../data/researchAngles'
 
-// The site template forces heavy styling on every <button> (tall height, uppercase,
-// bold, thick ring). These resets neutralise that so chips render small and light.
-const CHIP_RESET = {
-  fontFamily:    'inherit',
-  fontWeight:    500,
-  textTransform: 'none',
-  letterSpacing: 'normal',
-  height:        'auto',
-  lineHeight:    1.5,
-  boxShadow:     'none',
-  whiteSpace:    'nowrap',
-}
-
 /**
  * ResearchAngles — a collapsible panel of curated research angles.
  *
  * Clicking an angle fires onSelect(query), which the Search page routes into the
- * existing semantic search. Purely data-driven: it renders whatever DOMAINS contains,
- * and shows a domain switcher automatically once there is more than one domain.
+ * existing semantic search, and collapses the panel so the results come into view.
+ * The angle whose query is the current search (activeQuery) is highlighted.
+ * Purely data-driven: it renders whatever DOMAINS contains, and shows a domain
+ * switcher automatically once there is more than one domain.
  */
-export default function ResearchAngles({ onSelect }) {
-  const [open,     setOpen]     = useState(true)
+export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = true }) {
+  const [open,     setOpen]     = useState(defaultOpen)
   const [domainId, setDomainId] = useState(DOMAINS[0]?.id)
 
   const domain = DOMAINS.find(d => d.id === domainId) || DOMAINS[0]
@@ -37,18 +26,20 @@ export default function ResearchAngles({ onSelect }) {
       overflow: 'hidden',
     }}>
       {/* Header */}
-      <div
+      <button
+        className="btn-plain"
         onClick={() => setOpen(v => !v)}
+        aria-expanded={open}
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '12px 16px', cursor: 'pointer', userSelect: 'none',
+          width: '100%', padding: '12px 16px', userSelect: 'none',
         }}
       >
         <span style={{ fontSize: 14, fontWeight: 600, color: '#333' }}>
           Browse by research angle
         </span>
         <span style={{ fontSize: 12, color: '#888' }}>{open ? '▾ hide' : '▸ show'}</span>
-      </div>
+      </button>
 
       {open && (
         <div style={{ padding: '0 16px 16px' }}>
@@ -59,13 +50,9 @@ export default function ResearchAngles({ onSelect }) {
                 <button
                   key={d.id}
                   onClick={() => setDomainId(d.id)}
-                  style={{
-                    ...CHIP_RESET,
-                    padding: '3px 12px', borderRadius: 6, fontSize: 12, cursor: 'pointer',
-                    border: d.id === domainId ? '1px solid #1a6a8a' : '1px solid #ccc',
-                    background: d.id === domainId ? '#1a6a8a' : '#fff',
-                    color: d.id === domainId ? '#fff' : '#444',
-                  }}
+                  className={`btn-plain chip${d.id === domainId ? ' active' : ''}`}
+                  aria-pressed={d.id === domainId}
+                  style={{ borderRadius: 6 }}
                 >
                   {d.label}
                 </button>
@@ -87,14 +74,9 @@ export default function ResearchAngles({ onSelect }) {
                   <button
                     key={angle.label}
                     title={angle.query}
-                    onClick={() => onSelect(angle.query)}
-                    style={{
-                      ...CHIP_RESET,
-                      padding: '3px 11px', borderRadius: 14, border: '1px solid #e3b1b1',
-                      background: '#fff', cursor: 'pointer', fontSize: 12,
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#f56a6a'; e.currentTarget.style.background = '#fff5f5' }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = '#e3b1b1'; e.currentTarget.style.background = '#fff' }}
+                    onClick={() => { setOpen(false); onSelect(angle.query) }}
+                    className={`btn-plain chip${angle.query === activeQuery ? ' active' : ''}`}
+                    aria-pressed={angle.query === activeQuery}
                   >
                     {angle.label}
                   </button>

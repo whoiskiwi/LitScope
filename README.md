@@ -1,34 +1,36 @@
 # LitScope — IS Literature Explorer
 
-A semantic search and classification tool for Information Systems academic literature.
+A semantic search tool for Information Systems academic literature.
 Users describe what they're looking for in natural language, and LitScope finds relevant papers by meaning — not just keywords.
 
 ---
 
 ## What It Does
 
-- **Classifies** 5,451 papers from ISR, MISQ, and JMIS — 1,510 identified as behavioral IS research (27.7%)
-- **Semantic search** powered by SPECTER embeddings — finds papers by concept, not exact wording
-- **Theory-aware ranking** — boosts papers that match the theoretical framework mentioned in the query
-- **Dashboard** with publication trends, platform distribution, and top theories
+- **Semantic search** over 10,031 papers from the AIS Senior Scholars' Basket of 8 — MISQ, ISR, JMIS, EJIS, ISJ, JAIS, JIT, JSIS
+- **Filters** by journal, publication year, and behavioral-theory usage; results page up to the top 100
+- **Shareable searches** — every query and filter lives in the URL (`/search?q=…&j=MISQ,EJIS&from=2015`)
+- **Research-angle browsing** — one-click searches organised by the IS discipline's intellectual core (Sidorova et al., 2008)
+- **Behavioral classification** — each paper labelled by whether it builds on a behavioral/psychological theory (currently MISQ, ISR and JMIS: 1,510 of 5,451, 27.7%)
+- **Dashboard** with papers per journal and year, and the most-used theories
 
 ---
 
 ## Architecture
 
 ```
-OpenAlex API
+OpenAlex API  (+ Crossref for JAIS, whose OpenAlex source is polluted)
     ↓
-papers_raw.csv  (title, abstract, year, DOI, venue)
+papers_classified.csv  (title, abstract, year, DOI, venue, authors, + labels)
+    ↓                                   ↓
+gte-small embeddings (384-dim)      DeepSeek classification
+papers_embeddings.npy               (is_behavioral, theories_used, confidence, reason)
     ↓
-SPECTER Embeddings  (768-dim semantic vectors, allenai-specter)
-    ↓
-LLM Classification  (DeepSeek + GPT-OSS-120B + Llama-3.3-70B, majority vote)
-    ↓
-papers_classified.csv  (is_behavioral, theories_used, confidence, reason)
-    ↓
-FastAPI backend  +  React frontend
+FastAPI backend (Hugging Face Space)  +  React frontend (Vercel)
 ```
+
+`papers_embeddings.npy` is aligned row-by-row with `papers_classified.csv`: never reorder or
+add rows without re-running `scripts/encode_corpus.py`.
 
 ---
 
@@ -36,12 +38,36 @@ FastAPI backend  +  React frontend
 
 | Layer | Technology |
 |-------|-----------|
-| Data source | OpenAlex API (free, no key required) |
-| Embeddings | SPECTER (`allenai-specter`) via sentence-transformers |
-| Classification | DeepSeek API (primary), OpenRouter, Groq |
+| Data source | OpenAlex API, Crossref (JAIS) |
+| Embeddings | `thenlper/gte-small` via sentence-transformers, chosen by evaluation (below) |
+| Classification | DeepSeek API (`deepseek-chat`) |
 | Backend | FastAPI + Python |
-| Frontend | React 18 + Vite + Recharts |
-| Journals covered | ISR (INFORMS), MISQ (AIS), JMIS (Taylor & Francis) |
+| Frontend | React 18 + Vite + Recharts, Editorial template by HTML5 UP |
+
+---
+
+## Search Quality
+
+Ranking is **pure cosine similarity** between the query and each paper's title + abstract.
+It was chosen against a hand-judged gold set — 30 queries, 458 relevant query–paper pairs,
+pooled from four retrieval systems to avoid favouring any one model (`backend/data/eval/RESULTS.md`):
+
+| Model | nDCG@10 | recall@10 | MRR@10 |
+|-------|---------|-----------|--------|
+| **gte-small (used)** | **0.840** | 0.558 | 0.950 |
+| bge-small | 0.822 | 0.546 | 0.919 |
+| e5-small | 0.801 | 0.515 | 0.961 |
+
+Earlier versions added a +0.12 "behavioral boost" and a +0.08 "theory match" bonus to the score.
+On the gold set they cut nDCG@10 from 0.840 to 0.336, so they were removed; use the
+behavioral filter instead.
+
+After any change to the searcher, embeddings or model, run the regression check — it runs the
+production search path against the gold set and fails if the scores move:
+
+```bash
+cd backend && PYTHONPATH=. python scripts/check_search_quality.py
+```
 
 ---
 
@@ -50,35 +76,28 @@ FastAPI backend  +  React frontend
 ```
 LitScope/
 ├── backend/
-│   ├── main.py                  # FastAPI app entry point
+│   ├── main.py                    # FastAPI app: routers, CORS, health, startup warm-up
 │   ├── requirements.txt
-│   ├── data/                    # CSV data files (git-ignored)
-│   │   ├── papers_classified.csv
-│   │   ├── papers_embeddings.npy
-│   │   └── by_platform/
+│   ├── data/
+│   │   ├── papers_classified.csv  # the corpus + labels
+│   │   ├── papers_embeddings.npy  # gte-small vectors, row-aligned with the CSV
+│   │   └── eval/                  # gold set, judgments, model comparison (RESULTS.md)
 │   ├── litscope/
-│   │   ├── config.py            # Paths, API keys, journal definitions
-│   │   ├── fetcher.py           # OpenAlex API client
-│   │   ├── classifier.py        # LLM classification logic
-│   │   ├── searcher.py          # SPECTER semantic search
-│   │   ├── organizer.py         # Data merging and sorting
-│   │   └── storage.py           # CSV read/write
-│   ├── routers/
-│   │   ├── papers.py            # GET /api/papers
-│   │   ├── search.py            # GET/POST /api/search
-│   │   ├── stats.py             # GET /api/stats
-│   │   └── jobs.py              # POST /api/jobs/*
-│   └── services/
-│       └── job_runner.py        # Background job execution
+│   │   ├── config.py              # paths, journals, search model
+│   │   ├── searcher.py            # semantic search + filters
+│   │   ├── classifier.py          # DeepSeek behavioral classification of one paper
+│   │   ├── fetcher.py             # OpenAlex client
+│   │   ├── organizer.py, storage.py
+│   ├── routers/                   # search.py, stats.py, papers.py
+│   └── scripts/                   # offline pipeline (fetch, merge, encode, classify, check)
 ├── frontend/
 │   └── src/
-│       ├── App.jsx
-│       ├── api.js               # All API calls
-│       ├── components/          # FilterBar, PaperTable, PaperDetail, charts
-│       └── pages/               # Dashboard, Search, Browse, Jobs
-└── colab/
-    ├── 01_fetch_papers.ipynb    # Fetch from OpenAlex
-    └── 02_classify_papers.ipynb # SPECTER + LLM classification pipeline
+│       ├── App.jsx, router.js     # layout, sidebar, URL routing
+│       ├── api.js                 # all API calls
+│       ├── pages/                 # DashboardPage, SearchPage
+│       ├── components/            # PaperDetail, ResearchAngles, charts
+│       └── data/                  # journals.js, researchAngles.js
+└── colab/                         # original fetch / classify notebooks
 ```
 
 ---
@@ -90,23 +109,11 @@ LitScope/
 ```bash
 cd backend
 pip install -r requirements.txt
-```
-
-Create a `.env` file in `backend/`:
-```
-DEEPSEEK_API_KEY=your_key_here
-```
-
-Place your data files in `backend/data/`:
-- `papers_classified.csv`
-- `papers_embeddings.npy`
-
-Start the server:
-```bash
 PYTHONPATH=. uvicorn main:app --reload
 ```
 
-API available at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
+API at `http://localhost:8000`, interactive docs at `http://localhost:8000/docs`.
+The model and embeddings load in the background at startup; `/api/health` reports `"status": "ok"` once ready.
 
 ### 2. Frontend
 
@@ -116,7 +123,7 @@ npm install
 npm run dev
 ```
 
-App available at `http://localhost:5173`.
+App at `http://localhost:5173` (it proxies `/api` to port 8000).
 
 ---
 
@@ -124,55 +131,58 @@ App available at `http://localhost:5173`.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/search?q=...&top_k=10&only_behavioral=false` | Semantic search |
+| GET | `/api/search?q=…` | Semantic search. Optional: `top_k` (1–50), `offset`, `journals=MISQ,EJIS`, `year_min`, `year_max`, `only_behavioral` |
+| POST | `/api/search` | Same, with a JSON body (`query`, `journals` as a list, …) |
+| GET | `/api/stats` | Totals, per-journal and per-year counts, top theories |
 | GET | `/api/papers` | List papers with filters |
-| GET | `/api/papers/{doi}` | Get paper by DOI |
-| GET | `/api/stats` | Aggregate statistics |
-| POST | `/api/jobs/fetch` | Fetch new papers from OpenAlex |
-| POST | `/api/jobs/classify` | Run LLM classification |
-| POST | `/api/jobs/sort` | Sort and split by platform |
+| GET | `/api/papers/{doi}` | One paper by DOI |
+| GET | `/api/health` | Readiness: `ok`, `starting`, or `error` |
 
 ---
 
-## Classification Pipeline (Colab)
+## Data Pipeline
 
-The classification pipeline runs in Google Colab. SPECTER encoding benefits from a GPU but also runs on CPU (slower):
+The pipeline runs locally from `backend/` (`PYTHONPATH=.`); it is deliberately not exposed over HTTP.
 
-1. **`01_fetch_papers.ipynb`** — Pulls papers from OpenAlex, saves to `papers_raw.csv`
-2. **`02_classify_papers.ipynb`** — Encodes with SPECTER, classifies with LLMs, validates results
+| Step | Script |
+|------|--------|
+| Fetch the four OpenAlex journals | `scripts/fetch_basket.py` |
+| Fetch JAIS via Crossref DOIs + OpenAlex abstracts | `scripts/fetch_jais.py` |
+| Clean (HTML, DOI dedup) and merge | `scripts/clean_merge.py` |
+| Encode the corpus | `scripts/encode_corpus.py` |
+| Classify unlabelled papers (needs `DEEPSEEK_API_KEY` in `backend/.env`) | `scripts/classify_missing.py` |
+| Check search quality | `scripts/check_search_quality.py` |
 
-Required Colab secrets:
-- `DEEPSEEK_API_KEY`
-- `OPENROUTER_API_KEY` (for validation with GPT-OSS-120B)
-- `GROQ_API_KEY` (for validation with Llama-3.3-70B)
+`classify_missing.py` only touches papers without a label, checkpoints as it goes, and can be
+re-run to resume. Try it on a sample first with `--limit 20`.
 
 ---
 
-## Search Scoring
+## Deployment
 
-Semantic search uses a hybrid scoring formula:
-
-```
-final_score = cosine_similarity + behavioral_boost + theory_match_bonus
-```
-
-- **`behavioral_boost`**: +0.12 for high-confidence behavioral papers, +0.06 for medium
-- **`theory_match_bonus`**: +0.08 per theory name found in both query and paper (capped at 2)
-
-This ensures behavioral papers and theory-specific papers rank above equally similar non-behavioral papers.
+- **Backend**: Docker on a Hugging Face Space (`Dockerfile`, Space README in `HF_README.md`).
+- **Frontend**: Vercel, project root `frontend/`. `VITE_API_URL` (in `frontend/.env.production`)
+  points at the backend; `vercel.json` rewrites all paths to `index.html` so `/search?…` URLs load directly.
 
 ---
 
 ## Data
 
-All data is sourced from [OpenAlex](https://openalex.org) (open access, no registration required).
+All papers are sourced from [OpenAlex](https://openalex.org); JAIS DOIs come from Crossref.
 
 | Journal | Papers | Behavioral |
 |---------|--------|-----------|
-| Information Systems Research (ISR) | 1,672 | 424 (25.4%) |
 | MIS Quarterly (MISQ) | 2,195 | 645 (29.4%) |
-| Journal of MIS (JMIS) | 1,584 | 441 (27.8%) |
-| **Total** | **5,451** | **1,510 (27.7%)** |
+| Information Systems Research (ISR) | 1,672 | 424 (25.4%) |
+| Journal of Management Information Systems (JMIS) | 1,584 | 441 (27.8%) |
+| European Journal of Information Systems (EJIS) | 1,462 | not yet classified |
+| Journal of Information Technology (JIT) | 1,267 | not yet classified |
+| Information Systems Journal (ISJ) | 924 | not yet classified |
+| Journal of the AIS (JAIS) | 842 | not yet classified |
+| Journal of Strategic Information Systems (JSIS) | 85 | not yet classified |
+| **Total** | **10,031** | |
+
+JSIS is small because OpenAlex has abstracts for very few of its articles.
 
 ---
 

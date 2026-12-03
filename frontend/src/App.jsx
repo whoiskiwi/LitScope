@@ -1,38 +1,73 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DashboardPage from './pages/DashboardPage'
 import SearchPage    from './pages/SearchPage'
+import { useLocation, linkHandler } from './router'
 
 const NAV = [
-  { key: 'dashboard', label: 'Dashboard', icon: 'fa-chart-bar' },
-  { key: 'search',    label: 'Search',    icon: 'fa-search' },
+  { path: '/',       label: 'Dashboard', icon: 'fa-chart-bar' },
+  { path: '/search', label: 'Search',    icon: 'fa-search' },
 ]
 
+// Below this width the template shows the sidebar as an overlay (main.css "large").
+const narrowMedia = window.matchMedia('(max-width: 1280px)')
+
+/**
+ * Sidebar open/closed state. Replaces the template's jQuery main.js, which ran
+ * before React rendered and so never attached to #sidebar: open by default on
+ * wide screens, collapsed by default on narrow ones.
+ */
+function useSidebar() {
+  const [narrow, setNarrow] = useState(narrowMedia.matches)
+  const [open,   setOpen]   = useState(!narrowMedia.matches)
+
+  useEffect(() => {
+    const onChange = e => { setNarrow(e.matches); setOpen(!e.matches) }
+    narrowMedia.addEventListener('change', onChange)
+    return () => narrowMedia.removeEventListener('change', onChange)
+  }, [])
+
+  // The template keeps transitions off until this class is removed after load.
+  useEffect(() => {
+    const t = setTimeout(() => document.body.classList.remove('is-preload'), 100)
+    return () => clearTimeout(t)
+  }, [])
+
+  return { narrow, open, setOpen }
+}
+
 export default function App() {
-  const [page, setPage] = useState('dashboard')
+  const { path } = useLocation()
+  const page = path.startsWith('/search') ? '/search' : '/'
+  const sidebar = useSidebar()
+  const closeIfNarrow = () => { if (sidebar.narrow) sidebar.setOpen(false) }
+
+  useEffect(() => {
+    document.title = page === '/search' ? 'Search — LitScope' : 'LitScope — IS Literature Search'
+  }, [page])
 
   return (
     <div id="wrapper">
 
-      {/* Main Content */}
-      <div id="main">
+      {/* Main Content — tapping it dismisses the overlay sidebar on narrow screens */}
+      <div id="main" onClick={sidebar.open ? closeIfNarrow : undefined}>
         <div className="inner">
 
           {/* Header */}
           <header id="header">
-            <a href="#" className="logo">
+            <a href="/" className="logo" onClick={linkHandler('/')}>
               <strong>LitScope</strong> — IS Literature Explorer
             </a>
           </header>
 
           {/* Page Content */}
-          {page === 'dashboard' && <DashboardPage />}
-          {page === 'search'    && <SearchPage />}
+          {page === '/'       && <DashboardPage />}
+          {page === '/search' && <SearchPage />}
 
         </div>
       </div>
 
       {/* Sidebar */}
-      <div id="sidebar">
+      <div id="sidebar" className={sidebar.open ? '' : 'inactive'}>
         <div className="inner">
 
           {/* Navigation */}
@@ -42,11 +77,12 @@ export default function App() {
             </header>
             <ul>
               {NAV.map(n => (
-                <li key={n.key}>
+                <li key={n.path}>
                   <a
-                    href="#"
-                    onClick={e => { e.preventDefault(); setPage(n.key) }}
-                    style={{ fontWeight: page === n.key ? 700 : 'normal' }}
+                    href={n.path}
+                    onClick={linkHandler(n.path, closeIfNarrow)}
+                    aria-current={page === n.path ? 'page' : undefined}
+                    style={{ fontWeight: page === n.path ? 700 : 'normal' }}
                   >
                     <span className={`icon solid ${n.icon}`} style={{ marginRight: 8 }} />
                     {n.label}
@@ -57,6 +93,15 @@ export default function App() {
           </nav>
 
         </div>
+        <a
+          href="#sidebar"
+          className="toggle"
+          aria-label={sidebar.open ? 'Hide menu' : 'Show menu'}
+          aria-expanded={sidebar.open}
+          onClick={e => { e.preventDefault(); sidebar.setOpen(v => !v) }}
+        >
+          Toggle
+        </a>
       </div>
 
     </div>

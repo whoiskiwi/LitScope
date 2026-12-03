@@ -22,9 +22,12 @@ def get_stats():
     for platform, group in df.groupby("platform", dropna=False):
         by_platform.append({
             "platform":   platform,
+            "journal":    str(platform).split(" / ")[-1],   # "AIS / MISQ" → "MISQ"
             "total":      len(group),
+            "classified": int(group["is_behavioral"].notna().sum()),
             "behavioral": int((group["is_behavioral"] == True).sum()),
         })
+    by_platform.sort(key=lambda p: -p["total"])
 
     year_counts = (
         df["year"].dropna().astype(int)

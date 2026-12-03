@@ -5,29 +5,19 @@
 const BASE = import.meta.env.VITE_API_URL || ''
 
 async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, options)
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, options)
+  } catch (e) {
+    if (e.name === 'AbortError') throw e
+    // Network failure: server unreachable, or still booting after sleeping.
+    throw new Error("Can't reach the LitScope server. It may be starting up — please try again in a moment.")
+  }
   if (!res.ok) {
     const err = await res.json().catch(() => ({}))
-    throw new Error(err.detail || `HTTP ${res.status}`)
+    throw new Error(err.detail || `The server returned an error (HTTP ${res.status}).`)
   }
   return res.json()
-}
-
-// ── Papers ─────────────────────────────────────────────────────────────────
-export function fetchPapers({ platform, yearMin, yearMax, isBehavioral, keyword, page = 1, pageSize = 50 } = {}) {
-  const params = new URLSearchParams()
-  if (platform      != null) params.set('platform',      platform)
-  if (yearMin       != null) params.set('year_min',       yearMin)
-  if (yearMax       != null) params.set('year_max',       yearMax)
-  if (isBehavioral  != null) params.set('is_behavioral',  isBehavioral)
-  if (keyword             ) params.set('keyword',        keyword)
-  params.set('page',      page)
-  params.set('page_size', pageSize)
-  return request(`/api/papers?${params}`)
-}
-
-export function fetchPaperByDoi(doi) {
-  return request(`/api/papers/${encodeURIComponent(doi)}`)
 }
 
 // ── Stats ──────────────────────────────────────────────────────────────────
@@ -35,36 +25,18 @@ export function fetchStats() {
   return request('/api/stats')
 }
 
-// ── Jobs ───────────────────────────────────────────────────────────────────
-export function triggerFetch(journals = null) {
-  return request('/api/jobs/fetch', {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify({ journals }),
-  })
-}
-
-export function triggerClassify() {
-  return request('/api/jobs/classify', { method: 'POST' })
-}
-
-export function triggerSort() {
-  return request('/api/jobs/sort', { method: 'POST' })
-}
-
-export function fetchAllJobs() {
-  return request('/api/jobs')
-}
-
-export function pollJob(jobType) {
-  return request(`/api/jobs/${jobType}`)
-}
-
 // ── Search ─────────────────────────────────────────────────────────────────
-export function searchPapers({ query, topK = 10, onlyBehavioral = false } = {}) {
+export function searchPapers({
+  query, topK = 20, offset = 0, onlyBehavioral = false,
+  yearMin = null, yearMax = null, journals = [], signal,
+} = {}) {
   const params = new URLSearchParams()
-  params.set('q',               query)
-  params.set('top_k',           topK)
-  params.set('only_behavioral', onlyBehavioral)
-  return request(`/api/search?${params}`)
+  params.set('q',      query)
+  params.set('top_k',  topK)
+  params.set('offset', offset)
+  if (onlyBehavioral)   params.set('only_behavioral', 'true')
+  if (yearMin != null)  params.set('year_min', yearMin)
+  if (yearMax != null)  params.set('year_max', yearMax)
+  if (journals.length)  params.set('journals', journals.join(','))
+  return request(`/api/search?${params}`, { signal })
 }
