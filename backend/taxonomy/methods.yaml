@@ -40,7 +40,20 @@ data_source:     # 取数方式 — where the evidence comes from
   - { id: financial_market_data, name: Financial / Market Data,          zh: 财务或市场数据,
       note: "Stock prices, filings, accounting databases" }
   - { id: documents_text,       name: Documents / Text Corpora,          zh: 文档或文本语料 }
-  - { id: administrative_records, name: Administrative / Government Records, zh: 行政或政府记录 }
+  - id: government_records
+    name: Government / Public-Agency Administrative Records
+    zh: 政府或公共机构行政记录
+    question: Were the records kept by a government agency or public body?
+    examples:
+      positive: Census, tax, court or public health-insurance claims data
+      negative: A retailer's own purchase records (→ firm_records)
+  - id: firm_records
+    name: Company Business Records
+    zh: 企业经营记录
+    question: Are these a company's own operational records — sales, orders, customer accounts, ERP or CRM data?
+    examples:
+      positive: Item-level purchase records from a retailer's stores and website
+      negative: Government statistics on firm counts (→ government_records); platform clickstreams alone (→ digital_trace)
   - { id: secondary_survey,     name: Secondary Survey / Panel Data,     zh: 二手调查或面板数据 }
   - { id: sensor_device,        name: Sensor / Device Data,              zh: 传感器或设备数据 }
   - { id: benchmark_dataset,    name: Benchmark Datasets,                zh: 基准数据集 }

@@ -3,8 +3,9 @@ litscope/labeling/codebook.py — Turn the codebook in backend/taxonomy/ into th
 prompt, and expose the allowed ids per facet for validation.
 
 The system prompt is identical for every paper (Bailian caches it); only the user message
-carries the paper. Its hash is stored with every result so runs under different prompt
-versions are never mixed.
+carries the paper, with its title and abstract sentences numbered ([T], [S1] …) so that
+models cite evidence by number. The prompt hash is stored with every result so runs under
+different prompt versions are never mixed.
 """
 
 import hashlib
@@ -14,13 +15,19 @@ from dataclasses import dataclass, field
 
 import yaml
 
+from litscope.labeling.sentences import number
+
 TAXONOMY = os.path.join(os.path.dirname(__file__), "..", "..", "taxonomy")
 MAX_ABSTRACT_CHARS = 4000     # ISJ editorials stored as full text are cut here
 
 # Extracted (free-text) facets that are split into named parts in the output.
 EXTRACTED_PARTS = {
-    "manipulated_observed": ["changed", "observed"],
+    "manipulated_observed": ["changed", "measured"],
     "setting":              ["setting", "region", "period"],
+}
+# Single-choice fields inside an extracted facet.
+EXTRACTED_CHOICES = {
+    "manipulated_observed": {"manipulation": ["yes", "no", "unclear"]},
 }
 
 
@@ -40,7 +47,7 @@ class Codebook:
     version: str
     rules: list
     controlled: dict          # key -> ControlledFacet
-    extracted: dict           # facet id -> description
+    extracted: dict           # facet id -> its facets.yaml entry
 
 
 def _load_yaml(name):
@@ -53,7 +60,7 @@ def load() -> Codebook:
     controlled, extracted = {}, {}
     for f in registry["facets"]:
         if f["assigned_by"] == "extracted":
-            extracted[f["id"]] = f.get("description", f["name"])
+            extracted[f["id"]] = f
         if f["assigned_by"] != "model" or not f.get("file"):
             continue
         data = _load_yaml(f["file"])
@@ -85,20 +92,25 @@ def _describe(v) -> str:
     if v.get("note"):
         parts.append("Note: " + v["note"])
     if v.get("example"):
-        parts.append(f"Example: {v['example']}")
+        parts.append(f"Example: {v['example']}.")
     if isinstance(v.get("examples"), dict):
         ex = v["examples"]
         if ex.get("positive"):
-            parts.append(f"Example: {ex['positive']}")
+            parts.append(f"[Yes] {ex['positive']}.")
         if ex.get("negative"):
-            parts.append(f"Not this: {ex['negative']}")
+            parts.append(f"[No] {ex['negative']}.")
     return " ".join(parts)
 
 
 def _output_template(cb: Codebook) -> dict:
-    label = [{"id": "<id>", "evidence": "<verbatim quote>"}]
-    item  = [{"text": "<short phrase>", "evidence": "<verbatim quote>"}]
-    out = {"is_topic": {"primary": {"id": "<id>", "evidence": "<verbatim quote>"}, "related": label}}
+    one   = {"id": "<id>", "sentences": ["S2"], "why": "<how that sentence shows it, max 10 words>"}
+    label = [one]
+    item  = [{"text": "<short phrase>", "sentences": ["S3"]}]
+    out = {
+        "research_question": "<what the authors want to find out, your words, max 25 words>",
+        "approach":          "<how they answer it, your words, max 20 words>",
+        "is_topic":          {"primary": one, "related": label},
+    }
     for key in cb.controlled:
         if key == "is_topic":
             continue
@@ -108,7 +120,12 @@ def _output_template(cb: Codebook) -> dict:
         else:
             out[top] = label
     for facet in cb.extracted:
-        out[facet] = {p: item for p in EXTRACTED_PARTS[facet]} if facet in EXTRACTED_PARTS else item
+        if facet in EXTRACTED_PARTS:
+            node = {k: "|".join(v) for k, v in EXTRACTED_CHOICES.get(facet, {}).items()}
+            node.update({p: item for p in EXTRACTED_PARTS[facet]})
+            out[facet] = node
+        else:
+            out[facet] = item
     out["pending"] = ["<facet key you cannot decide from the text>"]
     return out
 
@@ -126,15 +143,23 @@ def system_prompt(cb: Codebook) -> str:
     lines += [
         "",
         "HOW TO FILL THE JSON",
-        "- Use only the ids listed under FACETS. A paper usually has several labels per facet; give every one that applies.",
-        "- evidence: copy the SHORTEST span (5-25 words) from the TITLE or ABSTRACT that shows the label applies, "
-        "character for character. No paraphrase, no ellipses, no joining two passages. A label without such a span "
-        "must be left out.",
-        "- is_topic: exactly one primary topic and at most 2 related topics.",
+        "- The paper's title is numbered [T] and its abstract sentences [S1], [S2], ...",
+        "- First write research_question (what the authors want to find out) and approach (how they answer it), "
+        "in your own words. Topics and focus come from the research question; methods and data come from the "
+        "approach. A technique that only appears in the approach is never a topic.",
+        "- Use only the ids listed under FACETS. A paper usually has several labels per facet; give every one that "
+        "applies. Where a label has a question, answer it from the text before assigning the label.",
+        "- sentences: the numbers of the sentences that show the label applies — as few as possible, usually one. "
+        "Do not cite sentences that only describe prior work, background or motivation. A label you cannot tie to "
+        "a sentence must be left out.",
+        "- why: at most 10 words on how the cited sentence supports the label.",
+        "- is_topic: exactly one primary topic and at most 2 related topics. Related topics are optional: add one "
+        "only if the research question itself is also about that topic, never for a method or data source.",
         "- research_focus: level-2 ids (indented) may be used and imply their level-1 parent.",
         "- An empty list means nothing in that facet applies. If the text is too thin to decide a facet, put its key "
         "(e.g. \"method.analysis\") in \"pending\" and leave the facet empty; for is_topic use \"primary\": null.",
-        "- Extracted facets (subject, manipulated_observed, setting, theory): short lower-case phrases, each with evidence.",
+        "- Extracted facets (subject, manipulated_observed, setting, theory): short lower-case phrases, each with "
+        "its sentence numbers. manipulated_observed.manipulation is exactly one of yes / no / unclear.",
         "",
         "OUTPUT FORMAT",
         "{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}"
@@ -150,17 +175,28 @@ def system_prompt(cb: Codebook) -> str:
             for child in v.get("children", []):
                 lines.append(f"  - {child['id']} (level 2 under {v['id']}): {_describe(child)}")
     lines.append("\n## Extracted facets (free text)")
-    for facet, desc in cb.extracted.items():
-        lines.append(f"- {facet}: {desc}")
+    for facet, f in cb.extracted.items():
+        text = " ".join(str(f.get("description", f["name"])).split())
+        if f.get("question"):
+            text += " " + f["question"]
+        ex = f.get("examples") or {}
+        if ex.get("positive"):
+            text += f" [Yes] {ex['positive']}."
+        if ex.get("negative"):
+            text += f" [No] {ex['negative']}."
+        lines.append(f"- {facet}: {text}")
     lines += ["", "Return only the JSON object."]
     return "\n".join(lines)
 
 
-def user_message(title: str, abstract: str) -> str:
-    abstract = abstract or ""
+def user_message(title: str, abstract) -> tuple[str, dict]:
+    """The numbered paper text for the model, and {"T": …, "S1": …} for the validator."""
+    abstract = abstract if isinstance(abstract, str) else ""
     if len(abstract) > MAX_ABSTRACT_CHARS:
-        abstract = abstract[:MAX_ABSTRACT_CHARS].rsplit(" ", 1)[0] + " [cut]"
-    return f"TITLE: {title}\n\nABSTRACT: {abstract}"
+        abstract = abstract[:MAX_ABSTRACT_CHARS].rsplit(" ", 1)[0]
+    sentences = number(title, abstract)
+    text = "\n".join(f"[{k}] {v}" for k, v in sentences.items())
+    return text, sentences
 
 
 def prompt_hash(prompt: str) -> str:

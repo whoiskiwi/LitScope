@@ -80,6 +80,29 @@ def main():
             print(f"  {facet['id']:<22} {facet['assigned_by']:<10} {f}:{key:<22} "
                   f"{top} values" + (f" (+{len(ids) - top} level-2)" if len(ids) > top else ""))
 
+    # The judgements that models got wrong in the smoke test must keep a decision question
+    # and a positive + negative example (so a rule fix cannot silently disappear).
+    def entry(file, key, vid):
+        stack = list(load(file)[key])
+        while stack:
+            v = stack.pop()
+            if v["id"] == vid:
+                return v
+            stack.extend(v.get("children", []))
+    guarded = [entry("is_topics.yaml", "values", "ai_analytics_decision_support"),
+               entry("is_topics.yaml", "values", "adoption_user_behavior"),
+               entry("methods.yaml", "data_source", "government_records"),
+               entry("methods.yaml", "data_source", "firm_records")]
+    guarded += [f for f in registry["facets"] if f["id"] in ("manipulated_observed", "theory")]
+    for v in guarded:
+        if v is None:
+            problems.append("a guarded entry is missing (renamed?)")
+            continue
+        ex = v.get("examples") or {}
+        if not (v.get("question") and ex.get("positive") and ex.get("negative")):
+            problems.append(f"{v['id']}: needs question + examples.positive + examples.negative")
+    print(f"\n  guarded judgements with question + examples: {sum(1 for v in guarded if v)}")
+
     # The OpenAlex → OECD mapping must only reference defined OECD fields.
     disciplines = load("disciplines.yaml")
     oecd_ids = {v["id"] for v in disciplines["oecd_fields"]}

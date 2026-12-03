@@ -1,24 +1,31 @@
 """
 litscope/labeling/validate.py — Check one model answer against the codebook and the text.
 
-A label survives only if its id is in the facet's list and its evidence appears verbatim
-in the title or abstract (after normalising case, whitespace, quotes and dashes).
-Everything removed is counted, so the pilot report can compare models on it.
+Models cite evidence by sentence number ([T] title, [S1] … abstract sentences). A label
+survives only if its id belongs to that facet and it cites at least one sentence that
+exists; the program then attaches the original sentence text itself. Everything removed
+is counted so the pilot report can compare models on it.
 """
 
 import json
 import re
 
-from litscope.labeling.codebook import EXTRACTED_PARTS, Codebook
+from litscope.labeling.codebook import EXTRACTED_CHOICES, EXTRACTED_PARTS, Codebook
 
-_QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "`": "'",
-                         "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-"})
+
+# The model's own "why" says the label does not apply ("ML is only an estimation tool, not the topic").
+_WHY_DENIES = re.compile(r"\bnot (?:the |a |an )?(?:topic|focus|subject|studied|what is studied)\b|"
+                         r"\bonly (?:used )?(?:as )?(?:an? |the )?(?:estimation |analysis |analytic(?:al)? |empirical )?"
+                         r"(?:tool|method|technique)\b", re.I)
+# Words a research question about AI / analytics would use.
+_AI_TERMS = re.compile(r"\b(?:AI|artificial intelligence|machine learning|ML|deep learning|neural|algorithm\w*|"
+                       r"analytics|data[- ]driven|big data|predict\w*|forecast\w*|decision (?:support|aid)\w*|"
+                       r"recommend\w*|automat\w*|chatbots?|bots?|LLMs?|language models?|generative|"
+                       r"expert systems?|knowledge-based|intelligent)\b", re.I)
 
 
 def normalize(text: str) -> str:
-    t = str(text).translate(_QUOTES).lower()
-    t = re.sub(r"\s*-\s*", "-", t)
-    return re.sub(r"\s+", " ", t).strip()
+    return re.sub(r"\s+", " ", str(text).lower()).strip()
 
 
 def parse_json(content: str):
@@ -34,21 +41,22 @@ def parse_json(content: str):
     return obj if isinstance(obj, dict) else None
 
 
-def _evidence_ok(evidence, source: str) -> tuple[bool, str]:
-    if not isinstance(evidence, str) or not evidence.strip():
-        return False, "missing"
-    if "..." in evidence or "…" in evidence:
-        return False, "ellipsis"
-    quote = normalize(evidence).strip(" .,;:\"'")
-    if len(quote.split()) < 3:
-        return False, "too_short"
-    return (quote in source), ("ok" if quote in source else "not_in_text")
+def _sentence_ids(cited, sentences: dict) -> tuple[list, list]:
+    """(valid ids, invalid ids). Accepts "S3", "[S3]", "s3", 3 and "T"."""
+    if isinstance(cited, (str, int)):
+        cited = [cited]
+    if not isinstance(cited, list):
+        return [], []
+    valid, invalid = [], []
+    for c in cited:
+        key = f"S{c}" if isinstance(c, int) else str(c).strip().strip("[]").upper()
+        key = f"S{key}" if key.isdigit() else key
+        (valid if key in sentences else invalid).append(key)
+    return list(dict.fromkeys(valid)), invalid
 
 
 def _items(value):
     """A facet value as a list of dicts (models sometimes return one dict instead of a list)."""
-    if value is None:
-        return []
     if isinstance(value, dict):
         return [value]
     if isinstance(value, list):
@@ -56,13 +64,13 @@ def _items(value):
     return []
 
 
-def validate(answer: dict, cb: Codebook, title: str, abstract: str) -> dict:
+def validate(answer: dict, cb: Codebook, sentences: dict) -> dict:
     """
-    Returns {"labels": [...accepted...], "rejected": [...], "pending": [...], "problems": [...],
-             "counts": {...}}. Each label: {facet, value, role, evidence}.
+    Returns {"facts", "labels", "rejected", "pending", "problems", "counts"}.
+    Each label: {facet, value, role, sentences, why}.
     """
-    source = normalize(f"{title} {abstract or ''}")
     labels, rejected, problems = [], [], []
+    all_ids = {key: cf.ids for key, cf in cb.controlled.items()}
 
     def check(facet, item, role=None, controlled=True):
         key   = "id" if controlled else "text"
@@ -71,18 +79,25 @@ def validate(answer: dict, cb: Codebook, title: str, abstract: str) -> dict:
             problems.append(f"{facet}: item without {key}")
             return
         value = value.strip() if controlled else normalize(value)
-        if controlled and value not in cb.controlled[facet].ids:
-            rejected.append({"facet": facet, "value": value, "role": role, "reason": "unknown_id",
-                             "evidence": item.get("evidence")})
+        record = {"facet": facet, "value": value, "role": role, "why": item.get("why")}
+        if controlled:
+            if "." in value:                                  # "parent.child" written out
+                parent, _, child = value.partition(".")
+                if cb.controlled[facet].parent.get(child) == parent:
+                    record["value"] = value = child
+            if value not in cb.controlled[facet].ids:
+                other = next((k for k, ids in all_ids.items() if value in ids), None)
+                rejected.append({**record, "reason": f"id_from_{other}" if other else "unknown_id"})
+                return
+        valid, invalid = _sentence_ids(item.get("sentences"), sentences)
+        record["sentences"] = valid
+        if not valid:
+            rejected.append({**record, "reason": "no_valid_sentence", "cited": invalid})
             return
-        ok, why = _evidence_ok(item.get("evidence"), source)
-        record = {"facet": facet, "value": value, "role": role, "evidence": item.get("evidence")}
-        if ok:
-            labels.append(record)
-        else:
-            rejected.append({**record, "reason": f"evidence_{why}"})
+        if invalid:
+            problems.append(f"{facet}:{value} cites missing sentences {invalid}")
+        labels.append(record)
 
-    # is_topic: one primary + up to 2 related
     topic = answer.get("is_topic")
     if isinstance(topic, dict):
         if isinstance(topic.get("primary"), dict):
@@ -95,7 +110,6 @@ def validate(answer: dict, cb: Codebook, title: str, abstract: str) -> dict:
     elif topic is not None:
         problems.append("is_topic: not an object")
 
-    # other controlled facets; "method.design" lives at answer["method"]["design"]
     for key in cb.controlled:
         if key == "is_topic":
             continue
@@ -105,14 +119,20 @@ def validate(answer: dict, cb: Codebook, title: str, abstract: str) -> dict:
         for item in _items(node):
             check(key, item)
 
-    # extracted facets
     for facet in cb.extracted:
         node = answer.get(facet)
         if facet in EXTRACTED_PARTS:
+            node = node if isinstance(node, dict) else {}
             for part in EXTRACTED_PARTS[facet]:
-                part_items = _items(node.get(part)) if isinstance(node, dict) else []
-                for item in part_items:
+                for item in _items(node.get(part)):
                     check(f"{facet}.{part}", item, controlled=False)
+            for field, allowed in EXTRACTED_CHOICES.get(facet, {}).items():
+                choice = node.get(field)
+                if isinstance(choice, str) and choice.strip().lower() in allowed:
+                    labels.append({"facet": f"{facet}.{field}", "value": choice.strip().lower(),
+                                   "role": None, "why": None, "sentences": []})
+                elif choice is not None:
+                    problems.append(f"{facet}.{field}: {choice!r} is not one of {allowed}")
         else:
             for item in _items(node):
                 check(facet, item, controlled=False)
@@ -122,21 +142,35 @@ def validate(answer: dict, cb: Codebook, title: str, abstract: str) -> dict:
     have    = {l["value"] for l in labels if l["facet"] == "research_focus"}
     for l in list(labels):
         if l["facet"] == "research_focus" and l["value"] in parents and parents[l["value"]] not in have:
-            labels.append({"facet": "research_focus", "value": parents[l["value"]], "role": "implied",
-                           "evidence": l["evidence"]})
+            labels.append({**l, "value": parents[l["value"]], "role": "implied"})
             have.add(parents[l["value"]])
 
-    pending = [p for p in (answer.get("pending") or []) if isinstance(p, str)]
-    given   = sum(l["role"] != "implied" for l in labels) + len(rejected)
+    # Topic labels that contradict the model's own reasoning.
+    question = str(answer.get("research_question") or "")
+    for l in list(labels):
+        if l["facet"] != "is_topic":
+            continue
+        reason = None
+        if l.get("why") and _WHY_DENIES.search(str(l["why"])):
+            reason = "why_contradicts"
+        elif l["value"] == "ai_analytics_decision_support" and not _AI_TERMS.search(question):
+            reason = "not_in_research_question"
+        if reason:
+            labels.remove(l)
+            rejected.append({**l, "reason": reason})
+
+    proposed = [l for l in labels if l["role"] != "implied" and l["sentences"]]
     return {
+        "facts":    {k: answer.get(k) for k in ("research_question", "approach")},
         "labels":   labels,
         "rejected": rejected,
-        "pending":  pending,
+        "pending":  [p for p in (answer.get("pending") or []) if isinstance(p, str)],
         "problems": problems,
         "counts": {
-            "given":           given,                       # labels the model proposed
-            "accepted":        sum(l["role"] != "implied" for l in labels),
-            "unknown_id":      sum(r["reason"] == "unknown_id" for r in rejected),
-            "evidence_failed": sum(r["reason"].startswith("evidence_") for r in rejected),
+            "given":           len(proposed) + len(rejected),
+            "accepted":        len(proposed),
+            "unknown_id":      sum(r["reason"] == "unknown_id" or r["reason"].startswith("id_from_") for r in rejected),
+            "evidence_failed": sum(r["reason"] == "no_valid_sentence" for r in rejected),
+            "inconsistent":    sum(r["reason"] in ("why_contradicts", "not_in_research_question") for r in rejected),
         },
     }

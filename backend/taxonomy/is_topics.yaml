@@ -22,6 +22,10 @@ values:
     name: Technology Adoption & User Behavior
     zh: 技术采纳与用户行为
     tags: [technology acceptance, continued use, user engagement, resistance to use, technology diffusion]
+    question: Which technology or information system do people adopt, use, keep using or resist? If you cannot name it, this topic does not apply.
+    examples:
+      positive: Why employees resist a mandatory enterprise system (survey, status quo bias)
+      negative: IT professionals' intention to quit their jobs (turnover) — behavioral research, but no technology is adopted or resisted
 
   - id: hci_human_ai
     name: Human–Computer Interaction & Human–AI Collaboration
@@ -51,8 +55,12 @@ values:
   - id: ai_analytics_decision_support
     name: AI, Data Analytics & Decision Support
     zh: 人工智能、数据分析与决策支持
-    tags: [evaluating AI systems, data quality and governance, business analytics, forecasting, decision support systems]
+    tags: [evaluating AI systems, data quality and governance, organizations' use of business analytics, forecasting, decision support systems]
     note: Only when AI/analytics is what the paper studies or builds — not when it is merely the analysis tool.
+    question: Is AI, analytics or a decision aid the thing the paper studies or builds — its design, performance, use or effects? Applies to primary and related topics alike; your research_question should then mention it.
+    examples:
+      positive: A deep learning method for detecting fake reviews, evaluated on three datasets; how physicians respond to AI diagnostic advice
+      negative: Machine learning is used to estimate the causal effect of email advertising on sales — label method.analysis machine_learning; the topic is advertising and retail
 
   - id: is_development_implementation
     name: IS Design, Development & Implementation

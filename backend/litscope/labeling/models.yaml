@@ -9,10 +9,12 @@
 #   on     the model always thinks; thinking tokens are billed as output
 #   low    always thinks; ask for the lowest reasoning effort
 # json_mode: send response_format=json_object (some thinking models reject it)
+# max_tokens: output cap per call; also what the runner reserves against --max-cost
 
 models:
   deepseek:
     id: deepseek-v4.1-flash
+    max_tokens: 3000
     family: DeepSeek
     thinking: off
     json_mode: true
@@ -21,6 +23,7 @@ models:
 
   kimi:
     id: kimi-k3.1-pro
+    max_tokens: 3000
     family: Moonshot
     thinking: off
     json_mode: true
@@ -28,6 +31,7 @@ models:
 
   glm:
     id: glm-5.3
+    max_tokens: 6000
     family: Zhipu
     thinking: low                # at full thinking it used all 6,000 output tokens on reasoning
     json_mode: false
@@ -35,6 +39,7 @@ models:
 
   glm_flash:
     id: ZHIPU/GLM-5.3-Flash
+    max_tokens: 6000
     family: Zhipu
     thinking: low
     json_mode: false
@@ -42,6 +47,7 @@ models:
 
   minimax:
     id: MiniMax/MiniMax-M3.1-Flash
+    max_tokens: 6000
     family: MiniMax
     thinking: low                # at full thinking it used all 6,000 output tokens on reasoning
     json_mode: false
@@ -49,6 +55,7 @@ models:
 
   ling:
     id: antdigital/Ling-3.1-flash
+    max_tokens: 3000
     family: Ant Group
     thinking: off
     json_mode: true
@@ -56,6 +63,7 @@ models:
 
   qwen:
     id: qwen3.8-flash
+    max_tokens: 3000
     family: Alibaba
     thinking: off
     json_mode: true

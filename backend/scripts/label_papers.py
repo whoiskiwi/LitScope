@@ -2,9 +2,11 @@
 scripts/label_papers.py — Label papers with several models against the codebook.
 
 Each (paper, model) call is appended to data/labels/runs.jsonl with the raw reply, the
-validated labels, token usage and cost. Re-running skips (row, model, tag) already done,
-so an interrupted run resumes without paying twice. --max-cost stops new calls once the
-running total (RMB) passes it.
+validated labels, token usage and cost. Re-running skips (row, model, tag, prompt hash)
+already done, so an interrupted run resumes without paying twice and results from a
+changed prompt are never taken for current ones. --max-cost is a hard cap in RMB: before
+each call the worst case it could cost (full max_tokens of output) is reserved, and a
+call that would not fit next to the calls still running waits or is skipped.
 
 Text comes from data/papers_clean.csv (scripts/clean_corpus.py); rows it does not mark
 label_ready are skipped.
@@ -42,7 +44,7 @@ def done_keys() -> set:
         for line in f:
             r = json.loads(line)
             if r["status"] == "ok":
-                keys.add((r["row"], r["model"], r["tag"]))
+                keys.add((r["row"], r["model"], r["tag"], r["prompt_hash"]))
     return keys
 
 
@@ -82,12 +84,12 @@ def main():
 
     if args.dry_run:
         print(system)
-        print("\n" + "=" * 80 + "\n" + codebook.user_message(clean.at[rows[0], "title"], clean.at[rows[0], "abstract"]))
+        print("\n" + "=" * 80 + "\n" + codebook.user_message(clean.at[rows[0], "title"], clean.at[rows[0], "abstract"])[0])
         print(f"\nsystem prompt ≈ {len(system) // 4} tokens, hash {phash}; {len(rows)} papers × {len(names)} models")
         return
 
     skip = done_keys()
-    jobs = [(r, n) for r in rows for n in names if (r, n, args.tag) not in skip]
+    jobs = [(r, n) for r in rows for n in names if (r, n, args.tag, phash) not in skip]
     print(f"codebook {cb.version}, prompt {phash}: {len(jobs)} calls to make "
           f"({len(rows) * len(names) - len(jobs)} already done), budget ¥{args.max_cost}")
     if not jobs:
@@ -95,21 +97,38 @@ def main():
 
     os.makedirs(os.path.dirname(RUNS), exist_ok=True)
     lock       = threading.Lock()
+    budget     = threading.Condition(lock)
     spent      = [0.0]
+    reserved   = [0.0]
     semaphores = {n: threading.Semaphore(PER_MODEL_CONCURRENCY) for n in names}
+
+    def worst_case(cfg, user):
+        """Most this call can cost: all input uncached (≈3 chars/token) plus full max_tokens output."""
+        p = cfg["price"] if "offpeak_price" not in cfg else {
+            k: max(cfg["price"][k], cfg["offpeak_price"][k]) for k in cfg["price"]}
+        return ((len(system) + len(user)) / 3 * p["input"] + cfg["max_tokens"] * p["output"]) / 1e6
 
     def run(job):
         row, name = job
         with semaphores[name]:
-            with lock:
-                if spent[0] >= args.max_cost:
-                    return "budget"
             cfg      = all_models[name]
             title    = clean.at[row, "title"]
             abstract = clean.at[row, "abstract"]
-            reply    = llm.chat(cfg, system, codebook.user_message(title, abstract))
+            user, sentences = codebook.user_message(title, abstract)
+            hold = worst_case(cfg, user)
+            with budget:
+                while spent[0] + reserved[0] + hold > args.max_cost:
+                    if reserved[0] == 0:                  # nothing running that could free room
+                        return "budget"
+                    budget.wait()
+                reserved[0] += hold
+            reply = llm.chat(cfg, system, user, max_tokens=cfg["max_tokens"])   # reports errors, never raises
+            with budget:
+                reserved[0] -= hold
+                spent[0] += reply["cost_yuan"]
+                budget.notify_all()
             parsed   = validate.parse_json(reply["content"]) if reply["ok"] else None
-            checked  = validate.validate(parsed, cb, title, abstract) if parsed else None
+            checked  = validate.validate(parsed, cb, sentences) if parsed else None
             status   = "ok" if parsed else ("parse_error" if reply["ok"] else "api_error")
             record = {
                 "ts":               datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -133,7 +152,6 @@ def main():
                 "latency_s":        reply["latency_s"],
             }
             with lock:
-                spent[0] += reply["cost_yuan"]
                 with open(RUNS, "a", encoding="utf-8") as f:
                     f.write(json.dumps(record, ensure_ascii=False) + "\n")
                 c = checked["counts"] if checked else {}

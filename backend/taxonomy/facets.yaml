@@ -5,7 +5,7 @@
 # Bump `version` whenever a definition changes, so stored labels record which
 # definitions they were produced under.
 
-version: 0.1.1   # 0.1.1 (2026-12-03): fixed two method names; descriptions for extracted facets
+version: 0.2.1   # 0.2.1 (2026-12-03): related topics optional; AI topic must be in the research question. 0.2.0: decision questions + examples; government/firm records; manipulation / changed / measured
 
 # How each facet gets its values:
 #   metadata  copied from the source record (no model)
@@ -102,10 +102,20 @@ facets:
     scope: all
 
   - id: manipulated_observed
-    name: What Was Changed / What Was Observed
-    zh: 作者改变了什么、观察了什么
-    assigned_by: extracted           # {changed: [...], observed: [...]} — the comparison and outcome measures
-    description: changed = what the authors manipulated, designed or compared (treatments, artifacts, conditions); observed = the outcomes they measured.
+    name: What Was Changed / What Was Measured
+    zh: 研究者主动改变的条件、测量的变量
+    assigned_by: extracted           # {manipulation: yes|no|unclear, changed: [...], measured: [...]}
+    description: >-
+      manipulation = "yes" if the researchers themselves assigned different conditions to
+      different participants or units (experiments, A/B tests, built artifacts compared in
+      a study), "no" if the abstract makes clear it is observational (survey, archival data,
+      interviews), "unclear" if it does not say. changed = only those assigned conditions.
+      measured = the variables and outcomes measured, including constructs measured by
+      questionnaire (e.g. "work exhaustion", "trust").
+    question: What different conditions did the researchers actually give to different participants or units?
+    examples:
+      positive: Participants were randomly shown one of two interface versions — changed = interface version
+      negative: A survey measures burnout and turnover intention — manipulation = no, both go to measured, changed stays empty
     cardinality: multi
     scope: all
 
@@ -121,7 +131,16 @@ facets:
     name: Theory
     zh: 理论
     assigned_by: extracted           # only theories the paper actually uses; normalised to a canonical list later
-    description: Named theories or models the paper actually uses or tests (e.g. "technology acceptance model"), not ones merely mentioned as background.
+    description: >-
+      Named theoretical frameworks the authors use to derive hypotheses, explain the
+      phenomenon or guide a design (e.g. "protection motivation theory", "technology
+      acceptance model"). Constructs and variables ("work exhaustion", "trust") are not
+      theories — they go to manipulated_observed.measured. Leave empty unless the abstract
+      says a framework is used.
+    question: Which named framework do the authors use to form hypotheses, explain the phenomenon or guide the design?
+    examples:
+      positive: '"Drawing on protection motivation theory, we hypothesize…" → protection motivation theory'
+      negative: '"Work exhaustion (job burnout) mediates…" → a construct, not a theory'
     cardinality: multi
     scope: all
 
@@ -150,9 +169,11 @@ rules:
       Cognition & Perception instead.
   - id: R3_tool_not_focus
     rule: >
-      A technique used only as an analysis tool is a method, not a focus. "Machine
-      learning is used to code interviews" → method only. "Compares the accuracy of
-      algorithms" → Technical Performance.
+      A technique used only as an analysis tool is a method, not a focus or a topic.
+      "Machine learning is used to code interviews" → method only. "Compares the
+      accuracy of algorithms" → Technical Performance. First state what the authors want
+      to find out (research_question) and how (approach); the topic comes from the
+      first, the methods from the second.
   - id: R4_background_not_label
     rule: >
       Topics mentioned only as background or motivation ("AI is transforming work…")
@@ -169,6 +190,9 @@ rules:
       title only where the title alone is decisive; otherwise pending.
   - id: R7_known_errors
     rule: >
-      Watch for the two known error patterns: (a) the word "user" or "consumer" does not
-      by itself make a paper behavioral; (b) mentioning AI does not by itself make AI the
-      topic.
+      Known error patterns: (a) the word "user" or "consumer" does not by itself make a
+      paper behavioral, and people's behavior is "technology adoption" only if a named
+      technology is adopted, used or resisted; (b) mentioning or using AI does not by
+      itself make AI the topic; (c) a company's own records are not government records;
+      (d) variables measured in a survey were not "changed" by the researchers; (e) a
+      construct is not a theory. Each has a decision question and examples in its facet.

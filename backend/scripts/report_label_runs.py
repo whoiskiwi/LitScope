@@ -5,7 +5,7 @@ scripts/report_label_runs.py — Summarise one labelling run from data/labels/ru
      failures, tokens (cached input, thinking), cost, latency
   2. per paper: for every facet, which models gave which label
 
-Usage (from backend/): python scripts/report_label_runs.py --tag smoke [--rejected]
+Usage (from backend/): python scripts/report_label_runs.py --tag smoke [--rejected] [--facts]
 """
 
 import argparse
@@ -24,7 +24,8 @@ CLEAN = os.path.join(DATA_DIR, "papers_clean.csv")
 SHORT = {"deepseek": "DS", "kimi": "KM", "glm": "GL", "glm_flash": "GF", "minimax": "MM", "ling": "LI", "qwen": "QW"}
 FACET_ORDER = ["is_topic", "research_tradition", "research_focus", "method.design", "method.data_source",
                "method.analysis", "level_of_analysis", "evidence_type", "application_domain",
-               "subject", "manipulated_observed.changed", "manipulated_observed.observed",
+               "subject", "manipulated_observed.manipulation", "manipulated_observed.changed",
+               "manipulated_observed.measured", "manipulated_observed.observed",
                "setting.setting", "setting.region", "setting.period", "theory"]
 
 
@@ -32,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
     ap.add_argument("--rejected", action="store_true", help="also list every rejected label")
+    ap.add_argument("--facts", action="store_true", help="also show each model's research_question / approach")
     args = ap.parse_args()
 
     latest, spent_all = {}, 0.0
@@ -103,11 +105,18 @@ def main():
             print(f"  {facet:<30} {text}")
         if pending:
             print(f"  {'pending':<30} " + "; ".join(f"{p} [{','.join(ms)}]" for p, ms in pending.items()))
+        if args.facts:
+            for m in models:
+                r = latest.get((row, m))
+                facts = (r or {}).get("validation", {}).get("facts") if r and r["status"] == "ok" else None
+                if facts:
+                    print(f"    {SHORT[m]} question: {facts.get('research_question')}\n       approach: {facts.get('approach')}")
         if args.rejected:
             for m in models:
                 r = latest.get((row, m))
                 for x in (r or {}).get("validation", {}).get("rejected", []) if r and r["status"] == "ok" else []:
-                    print(f"    ✗ {SHORT[m]} {x['facet']}:{x['value']} {x['reason']}  evidence={str(x['evidence'])[:90]!r}")
+                    cited = x.get("evidence") or x.get("cited") or ""
+                    print(f"    ✗ {SHORT[m]} {x['facet']}:{x['value']} {x['reason']}  {str(cited)[:90]!r}")
     print("\n(* = chosen as primary IS topic)")
 
 
