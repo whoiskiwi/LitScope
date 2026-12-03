@@ -1,0 +1,30 @@
+row,ai_topic,tech_adoption,gov_records,firm_records,manipulation,theory,theory_names,note
+9330,yes,no,no,no,no,no,,Commentary proposing analytics and AI to transform scholarship: AI/analytics is the subject.
+699,unclear,no,no,no,yes,no,,Builds stochastic optimisation models for cloud provisioning; ML is one of several methods — whether a decision model counts as decision support is ambiguous. Computational experiments compare policies.
+18,yes,yes,no,no,unclear,yes,ownership|extended self,Continuance use of algorithm-empowered services and AI adoption; psychological ownership perspective; study design not stated.
+3996,yes,no,no,no,yes,unclear,,Builds and evaluates a deep-learning fall-detection model; 'design science paradigm' is a research paradigm rather than a theory.
+138,no,no,unclear,no,yes,no,,AI appears only in the implications; methods include experiments; source of the survey responses not named.
+268,unclear,no,no,no,yes,no,,Builds a privacy-preserving data framework evaluated with ML against baselines; primary topic is privacy; whether a data-governance artifact is 'analytics' is ambiguous.
+5511,no,no,no,no,no,yes,information richness,ML only measures image information richness; topic is brand communication on social media.
+4017,no,yes,no,no,no,unclear,,Game model of firms' blockchain adoption; ML appears only in a stray reference citation (cleaning error); game theory is a modelling method more than a theory.
+2005,no,no,no,no,no,yes,social movement,ML plus human coding is the method; social movement theory frames the study.
+892,no,no,no,no,no,yes,social control,Survey of security behaviours; social control theory used to hypothesise; no technology adopted.
+1296,no,no,yes,no,no,unclear,,"BLS Current Population Survey data (government-kept; also a secondary survey); draws on labour-economics research, no named theory."
+4232,no,unclear,no,no,no,no,,Developers deserting a platform: technology discontinuance or platform governance — ambiguous.
+993,no,no,no,no,yes,no,,"Field experiment with investors; confirmation bias is the phenomenon studied, not a named framework."
+9284,no,no,no,no,no,no,,Editorial about online experiments — no experiment is run.
+3159,no,no,no,no,yes,yes,cognitive fit,Laboratory experiment comparing VR interfaces; theory of cognitive fit.
+3919,no,no,no,yes,no,no,,Ride-sharing order (transaction) records; ML only predicts trust.
+430,yes,unclear,no,yes,yes,no,,Builds a sales-forecasting model compared with benchmarks on sales data; diffusion of adoptions is part of the model — adoption topic ambiguous.
+710,no,no,no,no,no,no,,"Clickstream data (digital trace, not firm records); the shutdown is a natural experiment, not assigned by the researchers."
+818,no,no,no,no,no,no,,"'A census of citation data' means a full count, not a government census; editorial."
+920,yes,no,unclear,unclear,yes,no,,Builds a predictive-analytics model compared with existing models; hospital clinical/administrative data — public or private holder not stated.
+9864,no,no,unclear,no,no,yes,product differentiation,Product differentiation theory; 10-K filings (regulator-held disclosures) ambiguous as government records; M&A transaction database.
+9347,no,yes,no,no,unclear,yes,observational learning|sequential adoption,Technology adoption via observational learning; simulation of a model.
+9251,no,unclear,no,no,no,no,,"Survey on perceived usefulness of knowledge-sharing mechanisms (partly technological); constructs only, no theory named."
+5298,no,no,no,no,no,no,,Questionnaire of programmer/analysts; job characteristics are measured constructs.
+2244,no,no,no,no,no,no,,Commentary on economic experiments — none run.
+3355,no,no,no,no,no,no,,Announcement of a survey-instrument collection.
+737,no,no,yes,no,no,yes,transaction cost,Medicare spending panel data; transaction cost economics used to theorise; observational.
+562,no,unclear,yes,unclear,no,no,,Bureau of Labor Statistics archival data; the labour platform's own records could be firm records or digital trace.
+2365,yes,no,no,yes,unclear,no,,Builds a big-data analytics model for marketing decisions; transaction data from a Fortune 500 retailer.
