@@ -1,0 +1,21 @@
+row,stratum,in_pilot,journal,year,title
+167,model_benchmark,0,ISR,2024,KETCH: A Knowledge-Enhanced Transformer-Based Approach to Suicidal Ideation Detection from Social Media Content
+547,model_benchmark,0,ISR,2021,The Phishing Funnel Model: A Design Artifact to Predict User Susceptibility to Phishing Websites
+191,model_benchmark,0,ISR,2024,Probing Digital Footprints and Reaching for Inherent Preferences: A Cause-Disentanglement Approach to Personalized Recommendations
+1231,assigned,1,ISR,2009,Understanding Willingness-to-Pay Formation of Repeat Bidders in Sequential Online Auctions
+2286,assigned,1,MISQ,2017,Sequentiality of product review information provision
+1923,assigned,1,MISQ,2022,Empowering Patients Using Smart Mobile Health Platforms: Evidence From a Randomized Field Experiment
+5708,natural_exp,1,EJIS,2020,Effects of structural and trait competitiveness stimulated by points and leaderboards on user engagement and performance growth: A natural experiment with gamification in an informal learning environment
+4430,transactions,1,JMIS,2011,Drivers of the Long Tail Phenomenon: An Empirical Analysis
+3476,transactions,0,MISQ,1993,‘How Did They Get My Name?”: An Exploratory Investigation of Consumer Attitudes Toward Secondary Information Use
+1182,transactions,0,ISR,2010,Using Transaction Prices to Re-Examine Price Dispersion in Electronic Markets
+2268,clickstream,1,MISQ,2018,Examining the Impact of Keyword Ambiguity on Search Advertising Performance: A Topic Model Approach
+551,clickstream,1,ISR,2020,Distance and Local Competition in Mobile Geofencing
+92,vague_platform,0,ISR,2025,Learning When Reading: Evidence from an Online Mobile Reading Platform
+1070,ai_studied,1,ISR,2011,Research Note—The Halo Effect in Multicomponent Ratings and Its Implications for Recommender Systems: The Case of Yahoo! Movies
+5653,ai_studied,0,EJIS,2021,Algorithmic decision-making and system destructiveness: A case of automatic debt recovery
+343,ai_studied,0,ISR,2023,"The Anchoring Effect, Algorithmic Fairness, and the Limits of Information Transparency for Emotion Artificial Intelligence"
+6971,ml_tool,1,ISJ,2025,Why You Should Write a Cover Letter
+4001,ml_tool,1,JMIS,2021,Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence
+2071,theory_used,1,MISQ,2020,The Evolution of Information Systems Architecture: An Agent-Based Simulation Model
+4443,construct_only,1,JMIS,2011,Understanding Nonmalicious Security Violations in the Workplace: A Composite Behavior Model
