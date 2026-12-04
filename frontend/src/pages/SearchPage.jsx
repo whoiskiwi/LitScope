@@ -217,6 +217,10 @@ export default function SearchPage() {
   const state = parseSearch(search)
   const key   = toUrl(state)   // canonical form of the current search
 
+  // Two ways in, shown as tabs: ask a question (semantic search) or pick exact labels (filter).
+  // Both feed the same result list and share the journal/year filters. A labels-only URL opens
+  // on the filter tab; anything with a query opens on search.
+  const [tab,         setTab]         = useState(state.labels.length && !state.q ? 'filter' : 'search')
   const [draft,       setDraft]       = useState(state.q)
   const [results,     setResults]     = useState(null)   // { key, query, total, items }
   const [loading,     setLoading]     = useState(false)
@@ -316,43 +320,82 @@ export default function SearchPage() {
 
   return (
     <div>
-      <h2 style={{ marginTop: 0 }}>Semantic Search</h2>
-      <p style={{ color: '#666', marginTop: -8, marginBottom: 24 }}>
-        Describe what you're looking for in natural language. LitScope finds papers by meaning, not just keywords.
-      </p>
+      <h2 style={{ marginTop: 0, marginBottom: 14 }}>Search</h2>
 
-      {/* Search box */}
-      <form
-        role="search"
-        onSubmit={e => { e.preventDefault(); submit() }}
-        style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'stretch' }}
-      >
-        <input
-          type="text"
-          value={draft}
-          onChange={e => setDraft(e.target.value)}
-          aria-label="Search query"
-          placeholder="e.g. How does trust affect technology adoption behavior?"
-          style={{ flex: 1, padding: '10px 14px', fontSize: 15, borderRadius: 6, border: '1px solid #ccc', height: 'auto', lineHeight: 1.4 }}
-        />
-        <button type="submit" className="btn-plain btn-primary" disabled={!draft.trim()}>
-          Search
-        </button>
-      </form>
+      {/* Two ways in: a semantic question, or an exact-label filter */}
+      <div role="tablist" style={{ display: 'flex', gap: 2, borderBottom: '1px solid #e0e0e0', marginBottom: 20 }}>
+        {[
+          { id: 'search', label: 'Semantic search' },
+          { id: 'filter', label: 'Filter papers' },
+        ].map(t => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            className="btn-plain"
+            onClick={() => setTab(t.id)}
+            style={{
+              padding: '8px 16px', fontSize: 14, fontWeight: 600, borderRadius: 0, marginBottom: -1,
+              color: tab === t.id ? '#1a6a8a' : '#888',
+              borderBottom: `2px solid ${tab === t.id ? '#1a6a8a' : 'transparent'}`,
+            }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-      <Filters state={state} onChange={changes => update(changes)} />
+      {tab === 'search' ? (
+        <>
+          <p style={{ color: '#666', marginTop: 0, marginBottom: 20 }}>
+            Ask in natural language — e.g. “When do doctors accept an AI's recommendation?” — or pick a
+            prepared topic below. LitScope ranks papers by how closely they match your meaning, not just keywords.
+          </p>
 
-      {/* Research angles (click-to-search) and the AI label filters, combinable */}
-      <ResearchAngles
-        key={!state.q || state.labels.length ? 'open' : 'collapsed'}
-        defaultOpen={!state.q || state.labels.length > 0}
-        keepOpen={state.labels.length > 0}
-        activeQuery={state.q}
-        onSelect={q => { scrollOnResult.current = true; update({ q }, { replace: false }) }}
-      >
-        <LabelFilters facets={facets} selected={state.labels} onToggle={toggleLabel}
-                      onClear={() => update({ labels: [] }, { replace: false })} />
-      </ResearchAngles>
+          {/* Search box */}
+          <form
+            role="search"
+            onSubmit={e => { e.preventDefault(); submit() }}
+            style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'stretch' }}
+          >
+            <input
+              type="text"
+              value={draft}
+              onChange={e => setDraft(e.target.value)}
+              aria-label="Search query"
+              placeholder="e.g. How does trust affect technology adoption behavior?"
+              style={{ flex: 1, padding: '10px 14px', fontSize: 15, borderRadius: 6, border: '1px solid #ccc', height: 'auto', lineHeight: 1.4 }}
+            />
+            <button type="submit" className="btn-plain btn-primary" disabled={!draft.trim()}>
+              Search
+            </button>
+          </form>
+
+          <Filters state={state} onChange={changes => update(changes)} />
+
+          {/* Prepared topics — each runs a semantic search */}
+          <ResearchAngles
+            defaultOpen
+            activeQuery={state.q}
+            onSelect={q => { scrollOnResult.current = true; update({ q }, { replace: false }) }}
+          />
+        </>
+      ) : (
+        <>
+          <p style={{ color: '#666', marginTop: 0, marginBottom: 20 }}>
+            Tick the exact labels you want — e.g. <em>AI &amp; Decision Support</em> + <em>Healthcare</em> +{' '}
+            <em>Lab / Online Experiment</em> — to list every paper that carries all of them, newest first.
+          </p>
+
+          <Filters state={state} onChange={changes => update(changes)} />
+
+          <div style={{ border: '1px solid #e0e0e0', borderRadius: 8, background: '#fafafa',
+                        padding: '16px', marginBottom: 28 }}>
+            <LabelFilters facets={facets} selected={state.labels} onToggle={toggleLabel}
+                          onClear={() => update({ labels: [] }, { replace: false })} />
+          </div>
+        </>
+      )}
 
       {/* Loading */}
       {loading && (
