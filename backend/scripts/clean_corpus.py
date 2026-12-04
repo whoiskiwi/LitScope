@@ -7,7 +7,8 @@ embeddings stay aligned). The original file is not touched.
 
 Per row:
   title, abstract        cleaned (litscope/cleaning.py)
-  abstract_status        ok | truncated | not_abstract | non_english | missing
+  abstract_status        ok | truncated | not_abstract | non_english | missing |
+                         shared (the same abstract sits on a different paper — one is wrong)
   abstract_removed       which parts were cut ("label;keywords;author_bio" …)
   abstract_source        original, or where a complete abstract was fetched from
                          (data/abstract_fills.csv, written by scripts/fill_abstracts.py)
@@ -15,8 +16,9 @@ Per row:
   duplicate_of           row of the copy kept when the same paper appears twice, else empty
   label_ready            1 if the labelling pipeline should label this row
 
-Duplicates: same journal + same normalised title + publication years at most 1 apart.
-Editorials and front matter never merge (generic titles like "Editorial" repeat).
+Duplicates: same journal + publication years at most 1 apart + either the same normalised
+title or (articles with a usable abstract of 200+ characters) the same first 300 characters
+of cleaned abstract. Editorials and front matter never merge (generic titles repeat).
 The copy kept is the one with a usable abstract, then a real DOI (not 10.5555), then an
 existing label, then the longer abstract.
 
@@ -34,6 +36,12 @@ from litscope.config import CLASSIFIED_CSV, DATA_DIR
 
 OUT   = os.path.join(DATA_DIR, "papers_clean.csv")
 FILLS = os.path.join(DATA_DIR, "abstract_fills.csv")
+
+
+def _same_title_words(a, b) -> bool:
+    """Most words of the shorter title appear in the other ("Trust and TAM in online shopping")."""
+    wa, wb = set(normalize_title(a).split()), set(normalize_title(b).split())
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
 
 
 def main():
@@ -77,7 +85,27 @@ def main():
         for i, r in g.iloc[1:].iterrows():
             if abs(r["year"] - keep["year"]) <= 1:
                 out.at[i, "duplicate_of"] = keep["row"]
-    out = out.drop(columns=["_key", "_rank"])
+    # MISQ papers listed by both JSTOR (10.2307) and the ACM library (10.5555) often differ
+    # in title ("Information privacy research" vs "…: an Interdisciplinary Review") but
+    # share the abstract, so copies are also matched on the start of the cleaned abstract.
+    out["_abs"] = journal + "|" + out["abstract"].fillna("").str.lower() \
+        .str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip().str[:300]
+    wrong_abstract = []                  # same abstract, different papers: one record has the wrong one
+    left = out[(out["work_type"] == "article") & out["duplicate_of"].isna() & usable
+               & (out["abstract"].fillna("").str.len() >= 200)]
+    for _, g in left.groupby("_abs"):
+        if len(g) < 2:
+            continue
+        g = g.sort_values("_rank")
+        keep = g.iloc[0]
+        for i, r in g.iloc[1:].iterrows():
+            if abs(r["year"] - keep["year"]) <= 1 and _same_title_words(r["title"], keep["title"]):
+                out.at[i, "duplicate_of"] = keep["row"]
+            elif abs(r["year"] - keep["year"]) <= 1:
+                wrong_abstract.append((int(keep["row"]), int(r["row"])))
+    out = out.drop(columns=["_key", "_rank", "_abs"])
+    for pair in wrong_abstract:
+        out.loc[out["row"].isin(pair), "abstract_status"] = "shared"
 
     out["label_ready"] = (
         (out["work_type"] != "front_matter")
@@ -103,6 +131,7 @@ def main():
     print("\nwork type:", out["work_type"].value_counts().to_dict())
     dups = out["duplicate_of"].notna()
     print(f"duplicate copies: {dups.sum()}  (by journal: {out.loc[dups, 'journal'].value_counts().to_dict()})")
+    print(f"different papers sharing one abstract (held back): {wrong_abstract}")
     print(f"\nready for labelling: {out['label_ready'].sum()} of {n}")
     held = out[out["label_ready"] == 0]
     why = (held["work_type"].eq("front_matter").map({True: "front matter", False: None})

@@ -45,7 +45,8 @@ def verdicts(ref, shown, parents):
             if v in parents and parents[v] in yes | ok and v not in yes | ok:
                 ok.add(v)
         out.append((f, v, "right" if v in yes else "debatable" if v in ok else "wrong"))
-    for name in shown["theories"]:
+    for t in shown["theories"]:
+        name = t["name"] if isinstance(t, dict) else t
         k = theory_key(name)
         hit = lambda names: any(same_theory(k, theory_key(n)) for n in names)
         out.append(("theory", name, "right" if hit(ref["theories"]["yes"])
