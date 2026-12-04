@@ -12,7 +12,7 @@ level counts as debatable.
 Compares display rules: each model alone, 2 of 3 and 3 of 3.
 
 Usage (from backend/):
-  python scripts/score_display.py --tag pilot [--set pilot_check] [--wrong]
+  python scripts/score_display.py --tag pilot [--set pilot_check,pilot_rest] [--wrong]
 """
 
 import argparse
@@ -56,14 +56,15 @@ def verdicts(ref, shown, parents):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--set", default="pilot_check")
+    ap.add_argument("--set", default="pilot_check", help="reference file(s), comma-separated")
     ap.add_argument("--models", default="minimax,deepseek,qwen")
     ap.add_argument("--wrong", action="store_true", help="list every wrong label under the strictest rule")
     args = ap.parse_args()
 
     cb      = codebook.load()
     parents = cb.controlled["research_focus"].parent
-    refs    = {r["row"]: r for r in json.load(open(os.path.join(EVAL, f"{args.set}_reference.json")))}
+    refs    = {r["row"]: r for name in args.set.split(",")
+               for r in json.load(open(os.path.join(EVAL, f"{name}_reference.json")))}
     runs    = {k: r for k, r in load_runs(args.tag, cb.version).items() if k[0] in refs}
     models  = args.models.split(",")
     rules   = [(m, [m], 1) for m in models] + [(f"2 of {len(models)}", models, 2), (f"{len(models)} of {len(models)}", models, len(models))]
