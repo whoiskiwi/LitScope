@@ -1,0 +1,4140 @@
+[
+ {
+  "row": 262,
+  "research_question": "How did COVID-19-related racial discrimination affect patronage of Chinese versus non-Chinese restaurants, and did users take antidiscrimination actions on online platforms?",
+  "approach": "Large-scale Yelp and SafeGraph data compared across pandemic phases, with text mining and machine learning of user content.",
+  "is_topic": {
+   "yes": [
+    "society_policy_sustainability",
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "retail",
+    "healthcare"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "economics"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "ethics_fairness",
+    "social_impact_fairness",
+    "behavior_cognition",
+    "observed_behavior"
+   ],
+   "acceptable": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "health_biological_effects"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": [
+    "natural_experiment"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "user_generated_content",
+    "digital_trace"
+   ],
+   "acceptable": [
+    "sensor_device"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "text_mining_nlp",
+    "machine_learning"
+   ],
+   "acceptable": [
+    "regression",
+    "causal_identification"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "individual",
+    "text_content",
+    "industry_market"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records",
+    "text_evidence"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Machine learning and text mining are analysis tools only, so AI is not a topic. Restaurants are not strictly retail/e-commerce and COVID is the context rather than a healthcare domain, so both are only acceptable. SafeGraph foot-traffic data could be read as device data; the pandemic comparison may be read as a quasi-experiment."
+ },
+ {
+  "row": 275,
+  "research_question": "How does seeking and rating feedback through real-time feedback applications affect the evaluations (scores, comment length and subjectivity) employees receive?",
+  "approach": "Analysis of about 11,000 feedback instances from employees at four organizations' feedback application records.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "adoption_user_behavior"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "observed_behavior",
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "organization_process"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "digital_trace"
+   ],
+   "acceptable": [
+    "user_generated_content"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "regression",
+    "text_mining_nlp"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": [
+    "group_team",
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The feedback app is mostly the setting and data source; the research question is about feedback-seeking and evaluations at work, so technology adoption is only arguable via 'engagement'. Feedback instances are not transaction records, so firm_records is wrong. The analysis technique is not stated."
+ },
+ {
+  "row": 278,
+  "research_question": "How can shared electric vehicles be allocated in real time between the rental market and the electricity market through smart markets?",
+  "approach": "Designs a decision support system with analytics and machine-learning-based bidding, and demonstrates its efficacy for shared EV fleets.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support"
+   ],
+   "acceptable": [
+    "society_policy_sustainability",
+    "platforms_ecommerce",
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "design_science"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "design_implementation"
+   ],
+   "acceptable": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "environment_resources",
+    "technical_performance"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "design_build_evaluate"
+   ],
+   "acceptable": [
+    "simulation",
+    "analytical_model"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "simulated_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "machine_learning"
+   ],
+   "acceptable": [
+    "optimization_derivation",
+    "agent_based_simulation"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "artifact_system"
+   ],
+   "acceptable": [
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "performance_benchmark",
+    "simulation_output"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The paper builds a decision support system, so the AI/analytics topic is primary. Renewable integration and fleet profitability are stated benefits, so sustainability and economics are only acceptable. The evaluation data are not described, and transport/energy has no matching application domain."
+ },
+ {
+  "row": 350,
+  "research_question": "How does adoption of a popular app on a mobile platform change end users' usage of other complements, and how can platform owners benefit from the spillover?",
+  "approach": "Empirical analysis of individual user-level app usage data on a mobile communication platform.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": [
+    "adoption_user_behavior",
+    "digital_innovation_entrepreneurship"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact"
+   ],
+   "acceptable": [
+    "behavior_cognition",
+    "observed_behavior",
+    "policy_governance",
+    "governance_accountability"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": [
+    "natural_experiment"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "digital_trace"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "regression",
+    "causal_identification"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual",
+    "industry_market"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The core outcome is platform demand structure (economics), measured through user-level app usage, so observed_behavior and adoption are arguable but secondary. Platform owners' management of complements could count as platform governance. Usage logs are digital_trace, not firm_records."
+ },
+ {
+  "row": 687,
+  "research_question": "How can MIS research become more theoretically cumulative by shifting from weak to strong inference?",
+  "approach": "Develops two philosophy-of-science ideas (nomological rubberbanding, retroduction) and illustrates them with the IT-outsourcing literature.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "conceptual"
+   ],
+   "acceptable": [
+    "literature_review",
+    "commentary"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": [
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "strong inference"
+   ]
+  },
+  "note": "IT outsourcing is only an illustration, so it is not a topic (no strategy_governance_transformation). Nomological rubberbanding and retroduction are reasoning techniques, not theories."
+ },
+ {
+  "row": 721,
+  "research_question": "When do a retailer and a supplier want to facilitate consumers' learning of their true product valuation under agency versus wholesale pricing contracts?",
+  "approach": "A game-theoretic analytical model of a distribution channel comparing agency and wholesale pricing under different demand forms.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": [
+    "manufacturing"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "formal_theory_proof"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "analytical_model"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "optimization_derivation"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "inter_organizational"
+   ],
+   "acceptable": [
+    "organization",
+    "industry_market"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "formal_proof"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "'Information disclosure' here means consumers learning product value, not privacy, so security_privacy does not apply. The abstract never says 'online', but agency pricing is platform pricing, so platforms_ecommerce is the closest topic. Double marginalization is a phenomenon, not a theory."
+ },
+ {
+  "row": 771,
+  "research_question": "Does expanding product variety increase or decrease demand concentration (the long tail effect) in movie rentals?",
+  "approach": "Econometric analysis of large movie-rental datasets using several long tail metrics and instrumental variables.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "firm_records"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "regression",
+    "causal_identification"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "industry_market"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": [
+    "financial_archival"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "long tail theory"
+   ]
+  },
+  "note": "DVD rental counts are real rental transactions summed into market shares, so firm_records applies. The long tail effect is the phenomenon tested, but the authors explicitly call it a 'theory' that makes a prediction, so it is only acceptable. The online channel is implied rather than stated, but platforms_ecommerce is the only fitting topic."
+ },
+ {
+  "row": 905,
+  "research_question": "How do cumulative outcomes, recent outcomes, and prior use shape people's continued online gambling behavior?",
+  "approach": "Multilevel panel analysis of eight months of longitudinal data on 22,304 users of a gambling website.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior"
+   ],
+   "acceptable": [
+    "platforms_ecommerce"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "observed_behavior"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "digital_trace"
+   ],
+   "acceptable": [
+    "firm_records"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "regression"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "gambling theory"
+   ],
+   "acceptable": [
+    "availability heuristic",
+    "repeated behavior (habit) perspective"
+   ]
+  },
+  "note": "Adoption applies because the paper explains continued and routine use (prior, regular and extended use) of an online gambling website, not just behavior seen in its logs. Wagers with net gains and losses are near-payments, so firm_records is arguable but not stated. Because behavior is logged, not self-reported, cognition_perception is wrong. The availability heuristic is used as an explanatory perspective, so it is acceptable rather than counted as the phenomenon."
+ },
+ {
+  "row": 910,
+  "research_question": "What proportion of a web personalization offer set should a profit-maximizing firm devote to immediate sales versus learning the customer's preferences?",
+  "approach": "Optimal control model solved analytically, with illustrations across engagement patterns and offer-set size.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": [
+    "ai_analytics_decision_support"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "formal_theory_proof"
+   ],
+   "acceptable": [
+    "design_implementation"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "analytical_model"
+   ],
+   "acceptable": [
+    "simulation"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": [
+    "simulated_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "optimization_derivation"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "formal_proof"
+   ],
+   "acceptable": [
+    "simulation_output"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Optimal control is a mathematical technique, not a theory. Personalization/recommendation as an AI/decision-support topic is arguable but the core is the firm's profit-optimal offer decision; the numerical illustrations make simulation-type labels debatable."
+ },
+ {
+  "row": 919,
+  "research_question": "Introduces a special section on how information and technology are changing the nature of work and why the topic needs renewed study.",
+  "approach": "Editorial introduction to a journal special section; no empirical study.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "strategy_governance_transformation",
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "organization_process",
+    "organization_workflow"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "commentary"
+   ],
+   "acceptable": [
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "organization",
+    "individual",
+    "society_country"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Pure editorial; the topic is work and technology. Tradition, focus and level are thin, so they are only acceptable or empty."
+ },
+ {
+  "row": 1445,
+  "research_question": "Why and how should IS research routinely combine research methods from different paradigms (pluralist, multimethod research)?",
+  "approach": "Conceptual argument on the desirability and feasibility of multimethod research; two design frameworks illustrated by critically evaluating three empirical studies.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "conceptual"
+   ],
+   "acceptable": [
+    "literature_review",
+    "commentary"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": [
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "A methodological position paper. The three example studies are illustrations, so a document-based review is only acceptable."
+ },
+ {
+  "row": 1588,
+  "research_question": "Which of the Technology Acceptance Model, the Theory of Planned Behavior, or the decomposed TPB best explains IT usage?",
+  "approach": "Belief and intention data from 786 students plus 12 weeks of monitored resource-center visits, compared with weighted least squares model fit.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "education"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception",
+    "observed_behavior"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": [
+    "observational_archival"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "questionnaire"
+   ],
+   "acceptable": [
+    "digital_trace",
+    "observation"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "sem_pls"
+   ],
+   "acceptable": [
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported",
+    "observed_records"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "technology acceptance model",
+    "theory of planned behavior",
+    "decomposed theory of planned behavior"
+   ],
+   "acceptable": []
+  },
+  "note": "The abstract does not say how the 3,780 visits were monitored (sign-in logs or observation), so digital_trace and observation are both arguable. Comparing competing models makes the theory/methods topic a defensible related topic. Students are the sample, not an education focus."
+ },
+ {
+  "row": 1684,
+  "research_question": "How does a digital venture enact a digital innovation ecosystem de novo before established ecosystem structures exist?",
+  "approach": "Three-year inductive field study of an ingestible-biosensor (digital pill) venture, building a process model.",
+  "is_topic": {
+   "yes": [
+    "digital_innovation_entrepreneurship"
+   ],
+   "acceptable": [
+    "platforms_ecommerce"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "healthcare"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "organization_process",
+    "interaction_collaboration",
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "qualitative_field_study"
+   ],
+   "acceptable": [
+    "case_study",
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "interviews",
+    "observation",
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "inter_organizational"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "interview_accounts"
+   ],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Healthcare is the domain via the digital pill/ingestible biosensor product. No focus id fits the venturing/future-making mechanisms cleanly; the 'imagined ecosystem' concept is the authors' output, not a theory used."
+ },
+ {
+  "row": 2145,
+  "research_question": "How can technology be conceptualized as routine capability linking devices to routines, and how does technological change occur within and among practices?",
+  "approach": "Conceptual theory development drawing on Schatzki's practice theory, identifying four modes of change.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": [
+    "digital_innovation_entrepreneurship",
+    "strategy_governance_transformation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "organization_process",
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "conceptual"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "organization",
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "practice theory (Schatzki)"
+   ],
+   "acceptable": []
+  },
+  "note": "Diffusion is one conceptual mode of change, not the adoption of a named technology, so adoption_user_behavior does not apply."
+ },
+ {
+  "row": 2241,
+  "research_question": "Can online reputations remain reliable signals of seller type when reputations are tradable, and how do auditing and reputation-system design shape equilibria?",
+  "approach": "Infinitely repeated game model of a reputation market with consumer feedback and random product audits; equilibrium analysis.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": [
+    "security_privacy"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "formal_theory_proof"
+   ],
+   "acceptable": [
+    "economic_value_market_impact",
+    "policy_governance",
+    "governance_accountability",
+    "data_information_quality"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "analytical_model"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "optimization_derivation"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "industry_market"
+   ],
+   "acceptable": [
+    "individual",
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "formal_proof"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Game theory is the mathematical technique, not a theory (R7e). Security_privacy is acceptable only because the title says 'Identity Management'. Retail is the e-commerce marketplace setting."
+ },
+ {
+  "row": 2322,
+  "research_question": "Through which mediating mechanisms (cognitive load, efficiency and accuracy) do website navigation structure and user familiarity affect user satisfaction?",
+  "approach": "Hypothesis testing with data from a field quasi-experiment in which 238 participants used two websites.",
+  "is_topic": {
+   "yes": [
+    "hci_human_ai"
+   ],
+   "acceptable": [
+    "adoption_user_behavior"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception",
+    "hci_interface_design"
+   ],
+   "acceptable": [
+    "observed_behavior",
+    "design_implementation"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "natural_experiment"
+   ],
+   "acceptable": [
+    "field_experiment",
+    "lab_experiment",
+    "survey_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "experimental_measures"
+   ],
+   "acceptable": [
+    "questionnaire"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "experimental_stats",
+    "sem_pls",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "experimental_measurement"
+   ],
+   "acceptable": [
+    "self_reported"
+   ]
+  },
+  "manipulation": "unclear",
+  "theories": {
+   "yes": [
+    "cognitive load theory",
+    "cognitive cost-benefit framework"
+   ],
+   "acceptable": []
+  },
+  "note": "A 'field quasi-experiment' with two websites: unclear whether researchers assigned participants to websites (navigation structure) or used existing groups; familiarity is clearly not assigned. Satisfaction with a website is close to but not squarely adoption/use, so adoption_user_behavior is only acceptable."
+ },
+ {
+  "row": 2425,
+  "research_question": "Are journals in eight business disciplines valued evenly by institutions (recognition fairness and inclusion fairness) relative to market expectations?",
+  "approach": "Empirical comparison of journal quality data from multiple sources across eight business disciplines.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": [
+    "society_policy_sustainability"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "education"
+   ]
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "organizational",
+    "economics"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "ethics_fairness",
+    "social_impact_fairness"
+   ],
+   "acceptable": [
+    "policy_governance",
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "documents_text",
+    "secondary_survey"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "bibliometric",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "organization",
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "financial_archival",
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "social construction"
+   ]
+  },
+  "note": "The paper concerns academic evaluation across business disciplines, which fits the IS-discipline topic. No research tradition fits cleanly, and the abstract never says what 'journal quality data' are (rankings lists, survey-based ratings) or how they were analysed, so data source, analysis, level and evidence are all thin."
+ },
+ {
+  "row": 2482,
+  "research_question": "How do communication and shared identity create perceived proximity, and does perceived rather than physical distance shape relationship quality among dispersed colleagues?",
+  "approach": "Mixed methods: develops and validates perceived-proximity measures, runs an international survey of 600+ people and 1,300 dyads, and codes open-ended comments into themes.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception",
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": [
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "questionnaire"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "qualitative_coding"
+   ],
+   "acceptable": [
+    "content_analysis",
+    "sem_pls",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual",
+    "group_team"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": [
+    "text_evidence",
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The qualitative data are open-ended survey comments, not interviews, so interviews and qualitative_field_study are excluded. The mediation-analysis technique is not stated, so SEM and regression are only acceptable."
+ },
+ {
+  "row": 2555,
+  "research_question": "What is the full range of insiders' protection-motivated behaviors for safeguarding organizational information, and how do insiders classify them into a taxonomy and theory of diversity?",
+  "approach": "A six-step systematics-based methodology combining qualitative steps with multidimensional scaling, property fitting and cluster analysis of insiders' classifications of 67 behaviors.",
+  "is_topic": {
+   "yes": [
+    "security_privacy"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "security_privacy"
+   ],
+   "acceptable": [
+    "behavior_cognition",
+    "cognition_perception"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "survey_study",
+    "conceptual",
+    "qualitative_field_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "questionnaire",
+    "interviews"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "machine_learning",
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": [
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "self_reported",
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "systematics",
+    "theory of diversity"
+   ]
+  },
+  "note": "The abstract names analysis techniques (MDS, ProFit, cluster analysis) that map poorly onto the analysis ids, and never states the data collection instrument. 'Protection-motivated behaviors' is a construct, not protection motivation theory; systematics is a classification science and the theory of diversity is the output, so both are only acceptable as theories."
+ },
+ {
+  "row": 2581,
+  "research_question": "Can UTAUT be extended with hedonic motivation, price value and habit (moderated by age, gender, experience) to explain consumers' technology acceptance and use?",
+  "approach": "Two-stage online survey of 1,512 mobile Internet consumers with use measured four months later.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception"
+   ],
+   "acceptable": [
+    "observed_behavior"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "questionnaire"
+   ],
+   "acceptable": [
+    "digital_trace"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "sem_pls",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": [
+    "observed_records"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "unified theory of acceptance and use of technology (UTAUT)"
+   ],
+   "acceptable": [
+    "UTAUT2"
+   ]
+  },
+  "note": "Mobile Internet is the named technology adopted. The abstract does not say whether the later 'technology use data' were self-reported or logged, so observed-behavior labels are only acceptable; the analysis technique is not named."
+ },
+ {
+  "row": 2724,
+  "research_question": "What has interdisciplinary information privacy research covered, where are the gaps, and how can the threads be integrated?",
+  "approach": "Review and classification of 320 articles and 128 books by ethics-based nomenclature and level of analysis.",
+  "is_topic": {
+   "yes": [
+    "security_privacy",
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "security_privacy"
+   ],
+   "acceptable": [
+    "ethics_fairness"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review"
+   ],
+   "acceptable": [
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "documents_text"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "content_analysis",
+    "qualitative_coding",
+    "bibliometric"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "APCO macro model"
+   ]
+  },
+  "note": "The levels individual/group/organization/society are the review's classification scheme, not the paper's own level of analysis. APCO is a model the authors propose, not a theory they draw on, so it is at most acceptable; meta_analytic is wrong because there is no quantitative synthesis."
+ },
+ {
+  "row": 2725,
+  "research_question": "How does users' freedom of choice (or lack of it) affect their interface preferences: skill-based lock-in versus psychological reactance?",
+  "approach": "Experiment with consequential interface choices testing a research model that pits the two perspectives against each other.",
+  "is_topic": {
+   "yes": [
+    "hci_human_ai"
+   ],
+   "acceptable": [
+    "adoption_user_behavior"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition"
+   ],
+   "acceptable": [
+    "cognition_perception",
+    "observed_behavior",
+    "hci_interface_design",
+    "design_implementation"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "lab_experiment"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "experimental_measures"
+   ],
+   "acceptable": [
+    "questionnaire"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "experimental_stats",
+    "sem_pls",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "experimental_measurement"
+   ],
+   "acceptable": [
+    "self_reported",
+    "observed_records"
+   ]
+  },
+  "manipulation": "yes",
+  "theories": {
+   "yes": [
+    "theory of psychological reactance"
+   ],
+   "acceptable": [
+    "skill-specific lock-in / switching-cost perspective"
+   ]
+  },
+  "note": "The experiment presumably assigns freedom of choice, though the abstract does not detail conditions. Preferences could be measured as choices or self-reports, so cognition vs observed behavior is debatable; switching interfaces makes adoption arguable but no named technology is adopted."
+ },
+ {
+  "row": 2785,
+  "research_question": "Does the IS discipline show both focus and diversity in its research, and how has its intellectual structure evolved from 1986 to 2005?",
+  "approach": "A sociology-of-science argument supported by a longitudinal author co-citation analysis across journals publishing IS research.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "observational_archival",
+    "literature_review",
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "documents_text"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "bibliometric"
+   ],
+   "acceptable": [
+    "network_analysis"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "text_evidence"
+   ],
+   "acceptable": [
+    "historical_sources"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "sociology of science"
+   ]
+  },
+  "note": "None of the four research traditions fits a bibliometric study of the discipline. 'Sociology of science foundations' is a theoretical perspective rather than a single named theory, hence only acceptable."
+ },
+ {
+  "row": 2812,
+  "research_question": "How do price-influenced consumer reviews bias ratings as quality signals, and how does this affect firms' optimal pricing and consumer welfare?",
+  "approach": "An analytical model plus empirical estimation using market prices and online consumer ratings for digital cameras.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "formal_theory_proof",
+    "data_information_quality"
+   ],
+   "acceptable": [
+    "behavior_cognition",
+    "cognition_perception",
+    "hci_interface_design"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "analytical_model",
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "user_generated_content"
+   ],
+   "acceptable": [
+    "financial_market_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "optimization_derivation"
+   ],
+   "acceptable": [
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "industry_market",
+    "text_content",
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "formal_proof"
+   ],
+   "acceptable": [
+    "text_evidence",
+    "observed_records",
+    "financial_archival"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Product market prices are not transaction records (firm_records would violate R7f); financial_market_data is a loose fit for them. Bias in ratings as a quality signal is treated as information quality."
+ },
+ {
+  "row": 2901,
+  "research_question": "Does an employee's embeddedness in the organizational unit's social network (get-help and give-help ties) predict use of a new information system beyond individual-level adoption predictors?",
+  "approach": "Proposes the MAPS model and tests it in a 3-month study of 87 employees in one business unit, using network measures.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline",
+    "digital_work_knowledge",
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition"
+   ],
+   "acceptable": [
+    "observed_behavior",
+    "cognition_perception",
+    "interaction_collaboration"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "survey_study",
+    "observational_archival",
+    "case_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "questionnaire",
+    "digital_trace"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "network_analysis"
+   ],
+   "acceptable": [
+    "regression",
+    "sem_pls"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": [
+    "group_team",
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "self_reported",
+    "observed_records"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "social network theory",
+    "model of acceptance with peer support (MAPS)"
+   ]
+  },
+  "note": "The named technology is a new complex information system being implemented, so adoption applies. The study design and data collection (survey vs system logs) are not stated; network density/centrality are constructs from 'prior social network research' rather than an explicitly named theory, and MAPS is the authors' own model."
+ },
+ {
+  "row": 3237,
+  "research_question": "How do IT and virtual work change the development, distribution and transfer of knowledge among individuals, teams and the organization?",
+  "approach": "Illustrates knowledge dynamics in more and less virtual teams to advance theory and inform practice; method not described.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "interaction_collaboration",
+    "organization_process",
+    "organization_workflow"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "conceptual",
+    "case_study",
+    "qualitative_field_study",
+    "commentary"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "no_empirical_data",
+    "interviews",
+    "observation"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "group_team"
+   ],
+   "acceptable": [
+    "organization",
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The abstract is too thin to determine design, data and analysis (pending would be correct); 'illustrating the dynamics' suggests a conceptual or case-illustration piece. Manipulation 'unclear' is equally defensible."
+ },
+ {
+  "row": 3302,
+  "research_question": "Do task–GSS fit and appropriation support explain the effects of group support systems on group performance, resolving past inconsistent findings?",
+  "approach": "Develops a Fit-Appropriation Model and uses it to organize a meta-analysis of past GSS studies.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support",
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "hci_human_ai",
+    "adoption_user_behavior",
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "task_technology_fit",
+    "organization_process",
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "behavior_cognition",
+    "cognition_perception",
+    "observed_behavior"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review",
+    "conceptual"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "documents_text",
+    "experimental_measures"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "meta_analytic"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "group_team"
+   ],
+   "acceptable": [
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "experimental_measurement",
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "fit-appropriation model"
+   ],
+   "acceptable": [
+    "task-technology fit"
+   ]
+  },
+  "note": "GSS is a group decision aid whose effects are studied, so both decision support and digital work/collaboration fit. Manipulation is 'no' because the authors pooled prior studies and assigned nothing. No data_source id fits a meta-analysis cleanly."
+ },
+ {
+  "row": 3663,
+  "research_question": "How do SDLC and prototyping development methods compare on project management, requirements, decision impact and user/designer satisfaction, to guide method selection?",
+  "approach": "Retrospective survey asking respondents to classify and evaluate the development method used in a recent IS project.",
+  "is_topic": {
+   "yes": [
+    "is_development_implementation"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process"
+   ],
+   "acceptable": [
+    "organization_workflow",
+    "task_technology_fit",
+    "behavior_cognition",
+    "cognition_perception"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "questionnaire"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "group_team",
+    "organization",
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Comparing development methods is not 'comparing research methods', so is_theory_methods_discipline does not apply. The unit is the IS project, so the level is debatable. No analysis technique is stated."
+ },
+ {
+  "row": 3761,
+  "research_question": "What organizational stressors affect IS managers, what strain symptoms result, and does social support reduce strain?",
+  "approach": "Field survey questionnaire of IS managers in government and private organizations, relating stressors, strains and social support.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "strategy_governance_transformation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "government"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception",
+    "health_biological_effects"
+   ],
+   "acceptable": [
+    "interaction_collaboration",
+    "organization_process"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "questionnaire"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "regression",
+    "experimental_stats"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "No technology is adopted, so this is not adoption_user_behavior (R7a, like the turnover example). The IT workforce fits digital work only loosely. Government is acceptable only because part of the sample is from government organizations."
+ },
+ {
+  "row": 3963,
+  "research_question": "Can a new synthetic oversampling algorithm with a tunable placement parameter improve machine learning performance on imbalanced datasets?",
+  "approach": "Develop SANSA and benchmark it against seven sampling methods with four ML models on 14 benchmark datasets.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "design_science"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "technical_performance",
+    "design_implementation"
+   ],
+   "acceptable": [
+    "system_quality_performance",
+    "data_information_quality"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "design_build_evaluate"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "benchmark_dataset"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "machine_learning"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "artifact_system"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "performance_benchmark"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Healthcare, fintech and cybersecurity appear only as background examples (S3), so they get no domain label. Comparing the algorithm with existing methods is a benchmark, not a manipulation."
+ },
+ {
+  "row": 4097,
+  "research_question": "What has the collaboration engineering research program contributed so far, what insights does it offer, and which areas remain open for future research?",
+  "approach": "A literature assessment of 331 collaboration engineering publications, synthesizing contributions and identifying future directions.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline",
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "design_science",
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "design_implementation",
+    "organization_process",
+    "organization_workflow"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review"
+   ],
+   "acceptable": [
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "documents_text",
+    "no_empirical_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "content_analysis",
+    "bibliometric"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content",
+    "group_team"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Review of a research stream: collaboration (digital work) is the subject; whether a stream review counts as the IS-discipline topic is arguable. thinkLets is a pattern language, not a theory; analysis/level/evidence are thin for a narrative literature assessment."
+ },
+ {
+  "row": 4251,
+  "research_question": "What objects, criteria and methods are used to evaluate IS artifacts, and how do they relate?",
+  "approach": "Develops a taxonomy of evaluation methods and applies it to ten years of DSR papers in AIS basket journals.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "design_implementation"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review",
+    "conceptual"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "documents_text"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "content_analysis"
+   ],
+   "acceptable": [
+    "bibliometric",
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "text_content"
+   ],
+   "acceptable": [
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "text_evidence"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The paper is about design science methodology rather than building and evaluating an artifact itself, so design_science tradition and design_implementation focus are only arguable (the taxonomy could be read as an artifact). Design science research is a paradigm, not a named theory."
+ },
+ {
+  "row": 4353,
+  "research_question": "Do friends' check-ins in a location-based social network drive users' venue visits through observational learning, and how does network proximity matter?",
+  "approach": "Empirical analysis of a unique location-based social network dataset with friendship ties and check-ins, using proximity-weighted friend check-in measures.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "economics"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "observed_behavior"
+   ],
+   "acceptable": [
+    "interaction_collaboration"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "digital_trace"
+   ],
+   "acceptable": [
+    "user_generated_content"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "regression"
+   ],
+   "acceptable": [
+    "network_analysis"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": [
+    "group_team"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "observational learning model"
+   ],
+   "acceptable": []
+  },
+  "note": "The social network is the setting and data source; the outcome is visiting venues, not using the platform, so adoption_user_behavior does not apply (R7a). Check-ins are digital traces, not transaction records."
+ },
+ {
+  "row": 4528,
+  "research_question": "How can automated document-category management evolve flat and hierarchical categories while preserving users' document-grouping preferences?",
+  "approach": "Develop evolution-based clustering techniques CE2 and CHE and benchmark them on Reuters news and ACM article corpora.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support"
+   ],
+   "acceptable": [
+    "digital_work_knowledge"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "design_science"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "design_implementation",
+    "technical_performance"
+   ],
+   "acceptable": [
+    "system_quality_performance"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "design_build_evaluate"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "documents_text"
+   ],
+   "acceptable": [
+    "benchmark_dataset"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "text_mining_nlp"
+   ],
+   "acceptable": [
+    "machine_learning"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "artifact_system"
+   ],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "performance_benchmark"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Here the document-clustering technique is the artifact built, not just a tool, so the AI/analytics topic applies. Reuters is a common benchmark, but the abstract calls both sources 'document corpora'. 'User preferences' does not make the paper behavioral."
+ },
+ {
+  "row": 4572,
+  "research_question": "What determines the economic value of an organization's portfolio of IS security countermeasures under different threat and business environments?",
+  "approach": "Builds an integrated simulation model (risk analysis plus disaster recovery) of portfolio value and runs simulation experiments.",
+  "is_topic": {
+   "yes": [
+    "security_privacy"
+   ],
+   "acceptable": [
+    "strategy_governance_transformation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "security_privacy",
+    "economics_markets",
+    "economic_value_market_impact"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "simulation"
+   ],
+   "acceptable": [
+    "analytical_model"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "simulated_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "agent_based_simulation"
+   ],
+   "acceptable": [
+    "optimization_derivation"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "simulation_output"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "risk analysis perspective",
+    "disaster recovery perspective"
+   ]
+  },
+  "note": "'Simulation experiments' vary model parameters and assign nothing to participants or units, so manipulation is 'no'. The risk-analysis and disaster-recovery 'perspectives' are borderline as named theories."
+ },
+ {
+  "row": 5353,
+  "research_question": "How can the reliability of data in an information system be measured?",
+  "approach": "Develops three data reliability measures from quality-control concepts and applies them in a field study of a database.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline",
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "design_science"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "data_information_quality"
+   ],
+   "acceptable": [
+    "design_implementation",
+    "technical_performance",
+    "system_quality_performance"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "design_build_evaluate"
+   ],
+   "acceptable": [
+    "case_study",
+    "conceptual",
+    "observational_archival"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "optimization_derivation"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "artifact_system"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "performance_benchmark"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Data quality is explicitly covered by ai_analytics_decision_support. The field study's data (an inspected database plus user requirements) is not described enough for any data_source id; firm_records would violate R7f. Quality control is a field from which concepts are borrowed, not a named theory."
+ },
+ {
+  "row": 5414,
+  "research_question": "What guidelines from organizational strategic planning research should direct research on MIS planning?",
+  "approach": "Critical review of the strategic planning research stream to derive three guidelines for MIS planning research.",
+  "is_topic": {
+   "yes": [
+    "strategy_governance_transformation",
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "organization_process",
+    "policy_governance"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review",
+    "conceptual"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": [
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "organization",
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "contingency theory"
+   ],
+   "acceptable": []
+  },
+  "note": "Contingency theory is recommended as the overarching framework, so it counts as a named theory. Either topic could be primary: MIS planning (strategy) or research guidelines (discipline)."
+ },
+ {
+  "row": 5758,
+  "research_question": "An editorial reflecting on artificial intelligence understood as digital agency (abstract truncated).",
+  "approach": "Editorial commentary opening the 2020 volume of EJIS.",
+  "is_topic": {
+   "yes": [
+    "ai_analytics_decision_support"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "commentary"
+   ],
+   "acceptable": [
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "no_empirical_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The abstract is truncated after two sentences; the title alone decides the AI topic, and the EJIS framing marks it as an editorial. The other facets should be pending, and 'unclear' for manipulation would also be acceptable."
+ },
+ {
+  "row": 5829,
+  "research_question": "How do dominant stakeholder groups enact and connect competing institutional logics in IT governance practices, and how does this affect IT performance?",
+  "approach": "Qualitative study of stakeholder enactment of logics (medical, managerial, IT professionalism) in IT governance, through an institutional logics lens; the method is not stated.",
+  "is_topic": {
+   "yes": [
+    "strategy_governance_transformation"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "healthcare"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "policy_governance",
+    "governance_accountability"
+   ],
+   "acceptable": [
+    "organization_process",
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "case_study",
+    "qualitative_field_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "interviews",
+    "observation",
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "group_team"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "institutional logics"
+   ],
+   "acceptable": []
+  },
+  "note": "The abstract never states the design or data; a case study is strongly implied, so a pending method facet is also correct. Healthcare is inferred only from the 'medical professionalism' logic."
+ },
+ {
+  "row": 6182,
+  "research_question": "What is the relative importance of different agility facets for distributed IS development project success, as judged by managers and technical staff?",
+  "approach": "Analytic Hierarchy Process elicitation of preferences from two stakeholder groups, with three ways to aggregate their priorities.",
+  "is_topic": {
+   "yes": [
+    "is_development_implementation"
+   ],
+   "acceptable": [
+    "digital_work_knowledge"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process"
+   ],
+   "acceptable": [
+    "interaction_collaboration",
+    "behavior_cognition",
+    "cognition_perception"
+   ]
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "survey_study",
+    "analytical_model"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "questionnaire",
+    "interviews"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "optimization_derivation"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "group_team",
+    "individual",
+    "organization"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "AHP is a decision-analysis technique, not a theory (R7e), and has no exact analysis id. The data collection format (pairwise comparison questionnaires or interviews) is implied but not stated."
+ },
+ {
+  "row": 6310,
+  "research_question": "How do managers of hybrid (co-located plus computer-mediated) teams manage strategic contradictions and paradoxical tensions?",
+  "approach": "Qualitative study of management practices in three hybrid teams within one organization, interpreted through strategic contradiction.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "interaction_collaboration",
+    "organization_process"
+   ],
+   "acceptable": [
+    "organization_workflow",
+    "behavior_cognition"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "qualitative_field_study",
+    "case_study"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "interviews",
+    "observation"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "group_team"
+   ],
+   "acceptable": [
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "interview_accounts"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "strategic contradiction"
+   ],
+   "acceptable": [
+    "paradox perspective"
+   ]
+  },
+  "note": "The abstract says only 'qualitative study' of three teams in one organization, so case_study and qualitative_field_study both fit, but the data sources and coding method are not stated. 'Cognitive processes' of teams make behavior_cognition arguable, but nothing is measured at the individual level."
+ },
+ {
+  "row": 6737,
+  "research_question": "How do development methodology, knowledge representation scheme and programmer quality affect the internal and external quality of knowledge-based systems?",
+  "approach": "A seven-week factorial experiment in which 24 subjects built an MBA course-planning knowledge-based system.",
+  "is_topic": {
+   "yes": [
+    "is_development_implementation"
+   ],
+   "acceptable": [
+    "ai_analytics_decision_support"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "education"
+   ]
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "design_science",
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "technical_performance",
+    "system_quality_performance"
+   ],
+   "acceptable": [
+    "organization_process",
+    "design_implementation"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "lab_experiment"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "experimental_measures"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [
+    "experimental_stats"
+   ],
+   "acceptable": [
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "individual",
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "experimental_measurement"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "yes",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Development methodology and representation scheme were assigned factors; programmer quality is a measured attribute. Knowledge-based systems are an AI artifact, but the study is about the development process, so the AI topic is only acceptable; MBA course planning is just the task setting, so education is only acceptable."
+ },
+ {
+  "row": 7562,
+  "research_question": "How did critical IS research develop over 1991–2001, a paradigm missing from Chen and Hirschheim's survey of IS research?",
+  "approach": "Review charting critical IS research published 1991–2001, with critique of the earlier survey's method.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "social_cultural_historical"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "literature_review"
+   ],
+   "acceptable": [
+    "commentary",
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "documents_text"
+   ],
+   "acceptable": [
+    "no_empirical_data"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "bibliometric",
+    "content_analysis"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence",
+    "historical_sources"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The critical paradigm is what is studied, not a theory used (R7e). The analysis approach is not stated."
+ },
+ {
+  "row": 7787,
+  "research_question": "How successful is an interactive, organizational approach to generating information management strategies, and what makes such IS planning work?",
+  "approach": "Action research applying an interactive evolutionary IS planning framework in six organizations.",
+  "is_topic": {
+   "yes": [
+    "strategy_governance_transformation"
+   ],
+   "acceptable": [
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process"
+   ],
+   "acceptable": [
+    "organization_workflow",
+    "design_implementation",
+    "policy_governance",
+    "governance_accountability"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "action_research"
+   ],
+   "acceptable": [
+    "case_study",
+    "design_build_evaluate"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "observation",
+    "interviews"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Action research applies the same framework in all six organizations; no different conditions are assigned, so manipulation is 'no' (a labeller could argue 'unclear'). Data sources and analysis are not stated."
+ },
+ {
+  "row": 7848,
+  "research_question": "How has past research misused valid statistical evidence through the fallacy of affirming the consequent, and what logic (modus tollens) should replace it?",
+  "approach": "Debates and Perspectives essay explaining the fallacy and showing how three published studies commit it.",
+  "is_topic": {
+   "yes": [
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "formal_theory_proof"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "commentary"
+   ],
+   "acceptable": [
+    "conceptual",
+    "literature_review"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": [
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [],
+   "acceptable": [
+    "text_content"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "text_evidence",
+    "formal_proof"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Modus tollens and the fallacy are logic forms, not theories. Formal_theory_proof is debatable because the argument uses formal logic but proves no proposition."
+ },
+ {
+  "row": 8016,
+  "research_question": "Does high-frequency trading change market efficiency across fragmented European trading venues, and what effect did the German HFT Act have?",
+  "approach": "Long-term analysis of CAC 40 securities' midpoints across venues plus a cross-country event study of the German HFT Act.",
+  "is_topic": {
+   "yes": [],
+   "acceptable": [
+    "platforms_ecommerce",
+    "society_policy_sustainability"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "finance"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "policy_governance"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": [
+    "natural_experiment"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "financial_market_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "regression",
+    "causal_identification"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "industry_market"
+   ],
+   "acceptable": [
+    "society_country"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "financial_archival"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "electronic market hypothesis",
+    "efficient market hypothesis"
+   ],
+   "acceptable": [
+    "financialization"
+   ]
+  },
+  "note": "No IS topic fits electronic securities markets cleanly: electronic markets (platforms_ecommerce) or regulation of HFT (society_policy_sustainability) are both arguable, and HFT is not AI. The cross-country event study of the HFT Act is arguably a quasi-experiment; the abstract does not name the analysis technique."
+ },
+ {
+  "row": 8201,
+  "research_question": "What motivates users of online social networks to disclose personal information, and how do privacy risks, trust and control options affect disclosure?",
+  "approach": "Focus groups inform a privacy-calculus structural equation model tested with 259 subjects.",
+  "is_topic": {
+   "yes": [
+    "security_privacy",
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "security_privacy",
+    "behavior_cognition",
+    "cognition_perception"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "survey_study"
+   ],
+   "acceptable": [
+    "qualitative_field_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "interviews"
+   ],
+   "acceptable": [
+    "questionnaire"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "sem_pls"
+   ],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": [
+    "interview_accounts"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "privacy calculus"
+   ],
+   "acceptable": []
+  },
+  "note": "Self-disclosure is privacy behavior, not adoption of a technology (R7a), so adoption_user_behavior is excluded. The SEM sample is almost certainly a questionnaire but the abstract does not say 'survey', hence questionnaire only acceptable while survey design is the natural reading."
+ },
+ {
+  "row": 8559,
+  "research_question": "Why do civil-service workers keep relying on paper case files rather than electronic files in Lotus NOTES, and what does this mean for information sharing?",
+  "approach": "Ethnographic study of a sub-section of the Irish civil service handling benefit-claim disagreements.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior"
+   ],
+   "acceptable": [
+    "digital_work_knowledge",
+    "is_development_implementation"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "government"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process",
+    "organization_workflow"
+   ],
+   "acceptable": [
+    "behavior_cognition",
+    "cognition_perception",
+    "task_technology_fit",
+    "social_cultural_historical",
+    "data_information_quality",
+    "interaction_collaboration"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "qualitative_field_study"
+   ],
+   "acceptable": [
+    "case_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [
+    "observation"
+   ],
+   "acceptable": [
+    "interviews",
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "group_team",
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "interview_accounts"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Restricted use of a named system (Lotus NOTES) driven by workers protecting occupational status counts as resistance/use, so adoption is primary; information sharing makes knowledge management arguable. Workers' perceived threat makes behavioral cognition labels defensible but secondary."
+ },
+ {
+  "row": 8827,
+  "research_question": "What design options and considerations arise when supporting coordination of joint tasks (decision-making and routine office processes) with group systems in organizations?",
+  "approach": "Conceptual analysis that classifies conflicting coordination design options along several axes.",
+  "is_topic": {
+   "yes": [
+    "digital_work_knowledge"
+   ],
+   "acceptable": [
+    "is_development_implementation",
+    "strategy_governance_transformation"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": [
+    "design_science"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "organization_process",
+    "organization_workflow"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "conceptual"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "no_empirical_data"
+   ],
+   "acceptable": []
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "group_team"
+   ],
+   "acceptable": [
+    "organization",
+    "artifact_system"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The paper is a conceptual classification of design options for group systems, with no artifact evaluated, so design_implementation is wrong and design_science is at most arguable. There is no empirical evidence type."
+ },
+ {
+  "row": 9362,
+  "research_question": "How does the nonlinear fit between employees' need for technological functions and their supply affect perceived IS use and task performance?",
+  "approach": "Reconceptualize task-technology fit nonlinearly and atomistically and validate it empirically on employees with a three-dimensional fit model.",
+  "is_topic": {
+   "yes": [
+    "adoption_user_behavior",
+    "is_theory_methods_discipline"
+   ],
+   "acceptable": [
+    "strategy_governance_transformation",
+    "digital_work_knowledge"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": [
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process",
+    "task_technology_fit",
+    "behavior_cognition",
+    "cognition_perception"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [],
+   "acceptable": [
+    "survey_study",
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "questionnaire"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "regression",
+    "sem_pls"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "individual"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "self_reported"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [
+    "task-technology fit"
+   ],
+   "acceptable": []
+  },
+  "note": "The design and data are never named, but 'perceived IS use' and measured need versus supply of functions imply a survey of employees; 'unclear' for manipulation would also be acceptable. The theory/methods topic applies because the paper reconceptualizes and validates the TTF construct, and adoption applies because IS use is the explained outcome."
+ },
+ {
+  "row": 9582,
+  "research_question": "How, and whether, open government data generate sustainable value for society through information-sharing and market mechanisms?",
+  "approach": "Develops a model and tests it with PLS on secondary quantitative data from 76 countries.",
+  "is_topic": {
+   "yes": [
+    "society_policy_sustainability"
+   ],
+   "acceptable": [
+    "ai_analytics_decision_support",
+    "strategy_governance_transformation"
+   ]
+  },
+  "application_domain": {
+   "yes": [
+    "government"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [],
+   "acceptable": [
+    "economics",
+    "organizational"
+   ]
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "policy_governance",
+    "governance_accountability",
+    "environment_resources",
+    "social_impact_fairness"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "secondary_survey",
+    "government_records",
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "sem_pls"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "society_country"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [
+    "financial_archival"
+   ],
+   "acceptable": []
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "'Sustainable value' for society spans economic, governance and sustainability readings, so tradition and focus ids are arguable. The exact source of the 'secondary quantitative data' for 76 countries is unstated (indices vs public statistics). The information-sharing and market mechanisms are the authors' model, not named theories."
+ },
+ {
+  "row": 9617,
+  "research_question": "How are different online consumer visit-behavior metrics dynamically related to online store sales performance, and which metric matters most?",
+  "approach": "Vector autoregression with exogenous variables on visit metrics and sales of online stores, plus relative-importance analysis.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": []
+  },
+  "application_domain": {
+   "yes": [
+    "retail"
+   ],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "economics"
+   ],
+   "acceptable": [
+    "behavioral"
+   ]
+  },
+  "research_focus": {
+   "yes": [
+    "economics_markets",
+    "economic_value_market_impact",
+    "behavior_cognition",
+    "observed_behavior"
+   ],
+   "acceptable": []
+  },
+  "method.design": {
+   "yes": [
+    "observational_archival"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "digital_trace"
+   ],
+   "acceptable": [
+    "firm_records"
+   ]
+  },
+  "method.analysis": {
+   "yes": [
+    "regression"
+   ],
+   "acceptable": []
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "individual",
+    "industry_market"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "observed_records"
+   ],
+   "acceptable": [
+    "financial_archival"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Visits, repeat visits and bookmarking are digital traces; the sales data's source is unstated, so firm_records is only acceptable. VARX is an econometric technique, not a theory; the analysis unit is the online store, with visitor behavior aggregated."
+ },
+ {
+  "row": 9672,
+  "research_question": "How does digital transformation differ from IT-enabled organizational transformation?",
+  "approach": "Integrates organization science and IS literature with two longitudinal case studies to build a conceptualization and process model.",
+  "is_topic": {
+   "yes": [
+    "strategy_governance_transformation"
+   ],
+   "acceptable": [
+    "is_theory_methods_discipline"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "organization_process"
+   ],
+   "acceptable": [
+    "social_cultural_historical",
+    "economics_markets"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "case_study",
+    "conceptual"
+   ],
+   "acceptable": [
+    "literature_review",
+    "qualitative_field_study"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "interviews",
+    "documents_text"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": []
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "interview_accounts",
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "Organizational identity and value proposition are concepts, not named theories. Case-study data sources are unstated; the conceptualization could count as theory development (related topic)."
+ },
+ {
+  "row": 9822,
+  "research_question": "Does a team's emotional attachment to its EPA robots improve team performance and viability, and do robot and team identification increase that attachment?",
+  "approach": "A between-subjects experiment with 57 teams working with robots.",
+  "is_topic": {
+   "yes": [
+    "hci_human_ai"
+   ],
+   "acceptable": [
+    "digital_work_knowledge"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": []
+  },
+  "research_tradition": {
+   "yes": [
+    "behavioral"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [
+    "behavior_cognition",
+    "cognition_perception",
+    "interaction_collaboration"
+   ],
+   "acceptable": [
+    "observed_behavior"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "lab_experiment"
+   ],
+   "acceptable": []
+  },
+  "method.data_source": {
+   "yes": [
+    "experimental_measures"
+   ],
+   "acceptable": [
+    "questionnaire"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "experimental_stats",
+    "sem_pls",
+    "regression"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "group_team"
+   ],
+   "acceptable": [
+    "individual"
+   ]
+  },
+  "evidence_type": {
+   "yes": [
+    "experimental_measurement"
+   ],
+   "acceptable": [
+    "self_reported"
+   ]
+  },
+  "manipulation": "yes",
+  "theories": {
+   "yes": [],
+   "acceptable": []
+  },
+  "note": "The between-subjects design implies assigned conditions (most plausibly robot/team identification). Robots are not described as AI, so ai_analytics_decision_support does not apply, and nothing is adopted or resisted, so adoption_user_behavior does not apply."
+ },
+ {
+  "row": 9824,
+  "research_question": "How can digital platform firms attain platform leadership by managing boundaries across the network of actors on their platform?",
+  "approach": "In-depth case study of China's largest online ticketing firm, interpreted through a boundary management lens.",
+  "is_topic": {
+   "yes": [
+    "platforms_ecommerce"
+   ],
+   "acceptable": [
+    "strategy_governance_transformation",
+    "digital_innovation_entrepreneurship"
+   ]
+  },
+  "application_domain": {
+   "yes": [],
+   "acceptable": [
+    "retail"
+   ]
+  },
+  "research_tradition": {
+   "yes": [
+    "organizational"
+   ],
+   "acceptable": []
+  },
+  "research_focus": {
+   "yes": [],
+   "acceptable": [
+    "organization_process",
+    "policy_governance",
+    "governance_accountability",
+    "interaction_collaboration",
+    "economics_markets",
+    "economic_value_market_impact"
+   ]
+  },
+  "method.design": {
+   "yes": [
+    "case_study"
+   ],
+   "acceptable": [
+    "qualitative_field_study",
+    "conceptual"
+   ]
+  },
+  "method.data_source": {
+   "yes": [],
+   "acceptable": [
+    "interviews",
+    "documents_text",
+    "observation"
+   ]
+  },
+  "method.analysis": {
+   "yes": [],
+   "acceptable": [
+    "qualitative_coding"
+   ]
+  },
+  "level_of_analysis": {
+   "yes": [
+    "organization"
+   ],
+   "acceptable": [
+    "industry_market",
+    "inter_organizational"
+   ]
+  },
+  "evidence_type": {
+   "yes": [],
+   "acceptable": [
+    "interview_accounts",
+    "text_evidence"
+   ]
+  },
+  "manipulation": "no",
+  "theories": {
+   "yes": [],
+   "acceptable": [
+    "boundary management lens"
+   ]
+  },
+  "note": "The research focus is strategic platform/boundary management, which fits no focus id cleanly; governance, organization-process and interaction ids are all arguable. Data sources of the case study are not stated, and the boundary management 'lens' is borderline between a named perspective and a framing."
+ }
+]
