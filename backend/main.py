@@ -18,7 +18,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from litscope import searcher
-from routers import papers, stats, search
+from routers import labels, papers, stats, search
 
 log = logging.getLogger("litscope")
 _warm_up_error: str | None = None
@@ -80,6 +80,7 @@ def health():
 app.include_router(papers.router)
 app.include_router(stats.router)
 app.include_router(search.router)
+app.include_router(labels.router)
 
 # Registered last: a "/" mount would otherwise shadow the /api routes above.
 frontend_dist = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")

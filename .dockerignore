@@ -1,4 +1,5 @@
-# Only backend code + data/papers_classified.csv + data/papers_embeddings.npy are needed at runtime.
+# At runtime the backend needs its code, taxonomy/, data/papers_classified.csv,
+# data/papers_embeddings.npy and data/labels/display_pilot.json.
 **/__pycache__
 **/*.pyc
 **/*.bak
@@ -13,6 +14,7 @@ backend/data/papers_raw.csv
 backend/data/basket_new_raw.csv
 backend/data/synthetic_queries.csv
 backend/data/papers_uncertain.csv
+backend/data/labels/runs*.jsonl
 frontend/
 colab/
 assets/

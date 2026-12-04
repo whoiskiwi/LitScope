@@ -4,6 +4,7 @@ import PaperDetail         from '../components/PaperDetail'
 import ResearchAngles      from '../components/ResearchAngles'
 import BehavioralBadge     from '../components/BehavioralBadge'
 import { useLocation, navigate } from '../router'
+import { shortAuthors }  from '../format'
 import { JOURNALS, FIRST_YEAR, LAST_YEAR, BEHAVIORAL_LABELED } from '../data/journals'
 
 const PAGE_SIZE   = 20
@@ -47,12 +48,6 @@ function apiFilters(s) {
 }
 
 // ── Result card ────────────────────────────────────────────────────────────
-
-function shortAuthors(authors) {
-  if (!authors) return null
-  const names = authors.split(',').map(a => a.trim()).filter(Boolean)
-  return names.length > 3 ? `${names.slice(0, 3).join(', ')} et al.` : names.join(', ')
-}
 
 function TheoryTag({ theory }) {
   return (

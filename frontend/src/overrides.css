@@ -80,3 +80,13 @@
     top: 0;
   }
 }
+
+/* AI label rows in the paper detail: the template's reset hides the <summary> marker */
+.ai-label > summary { list-style: none; }
+.ai-label > summary::-webkit-details-marker { display: none; }
+.ai-label > summary::before { content: '▸'; display: inline-block; width: 1em; color: #1a6a8a; }
+.ai-label[open] > summary::before { content: '▾'; }
+
+/* Label filter chips: a count after the name; empty values cannot be picked */
+.chip .count { margin-left: 5px; opacity: 0.65; font-size: 11px; }
+.chip.sub { font-size: 11px; padding: 2px 9px; }

@@ -18,6 +18,7 @@ import os
 import threading
 import numpy as np
 import pandas as pd
+from litscope import labels
 from litscope.config import CLASSIFIED_CSV, EMBEDDINGS_FILE, SEARCH_MODEL, SEARCH_QUERY_PREFIX
 
 MAX_RESULTS = 100   # deepest rank reachable through offset + top_k
@@ -155,6 +156,7 @@ def search(
             "confidence":    _native(row.get("confidence")),
             "reason":        _native(row.get("reason")),
             "similarity":    round(float(sims[i]), 4),
+            "ai_labels":     labels.for_row(candidates[i]),    # None unless the paper has AI labels
         })
 
     return {"total": len(candidates), "results": results}

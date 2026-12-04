@@ -40,3 +40,13 @@ export function searchPapers({
   if (journals.length)  params.set('journals', journals.join(','))
   return request(`/api/search?${params}`, { signal })
 }
+
+// ── AI-labelled papers ─────────────────────────────────────────────────────
+// filters: ["method.design:survey_study", "is_topic:platforms_ecommerce", ...]
+export function fetchLabeled({ filters = [], offset = 0, limit = 20, signal } = {}) {
+  const params = new URLSearchParams()
+  if (filters.length) params.set('f', filters.join(','))
+  params.set('offset', offset)
+  params.set('limit',  limit)
+  return request(`/api/labels?${params}`, { signal })
+}

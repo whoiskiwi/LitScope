@@ -9,7 +9,8 @@ parents implied by a sub-focus count too. A theory is shown when every model nam
 (names compared on their words, ignoring "theory", "perspective" and the like).
 Free-text facts (subject, setting, measured variables) are not shown.
 
-Each label carries the abstract sentences the agreeing models cited most (its evidence).
+Each label carries the abstract sentences the agreeing models cited most (its evidence);
+each paper carries its authors, URL and cleaned abstract, so the site needs only this file.
 Optional: --hide drops whole facets; --drop-wrong removes labels a blind reference calls
 wrong (only for papers that have one). Duplicate copies (papers_clean.csv duplicate_of)
 are shown once, under the copy kept, with its title and DOI.
@@ -32,7 +33,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from litscope.config import DATA_DIR
+from litscope.config import CLASSIFIED_CSV, DATA_DIR
 from litscope.labeling import codebook
 
 RUNS  = [os.path.join(DATA_DIR, "labels", "runs.jsonl")]
@@ -133,6 +134,7 @@ def main():
     hide   = [f for f in args.hide.split(",") if f]
     runs   = load_runs(args.tag, cb.version)
     clean  = pd.read_csv(CLEAN).set_index("row")
+    classified = pd.read_csv(CLASSIFIED_CSV, usecols=["doi", "authors", "url"])   # same row order as papers_clean
     names  = {(f, v["id"]): v for f, fc in cb.controlled.items() for v in fc.values}
     for v in cb.controlled["research_focus"].values:
         for c in v.get("children", []):
@@ -176,9 +178,12 @@ def main():
                            "zh": v.get("zh", ""), "evidence": [sentences[s] for s in l["sentences"] if s in sentences]})
         theories = [{"name": t["name"], "evidence": [sentences[s] for s in t["sentences"] if s in sentences]}
                     for t in p["theories"]] if "theory" not in hide else []
-        c = clean.loc[target]
+        c, raw = clean.loc[target], classified.iloc[target]
+        text = lambda v: None if pd.isna(v) else str(v)
         out_papers[str(target)] = {"doi": c["doi"], "title": c["title"], "journal": c["journal"], "year": int(c["year"]),
-                                   "labelled_from": int(row), "labels": labels, "theories": theories}
+                                   "authors": text(raw["authors"]), "url": text(raw["url"]),
+                                   "abstract": text(c["abstract"]), "labelled_from": int(row),
+                                   "labels": labels, "theories": theories}
 
     out = os.path.join(DATA_DIR, "labels", f"display_{args.tag}.json")
     with open(out, "w", encoding="utf-8") as f:

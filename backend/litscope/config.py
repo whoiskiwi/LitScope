@@ -98,6 +98,9 @@ CLASSIFIED_CSV  = f"{DATA_DIR}/papers_classified.csv"
 BY_PLATFORM_CSV = f"{DATA_DIR}/papers_by_platform.csv"
 BY_PLATFORM_DIR = f"{DATA_DIR}/by_platform"
 EMBEDDINGS_FILE  = f"{DATA_DIR}/papers_embeddings.npy"
+# Labels shown on the site: those all three labelling models agree on, checked against
+# blind references (scripts/build_display_labels.py). Keyed by row of papers_classified.csv.
+DISPLAY_LABELS   = f"{DATA_DIR}/labels/display_pilot.json"
 
 # ── Search embedding model ────────────────────────────────────────────────────
 # Chosen by evaluation against the manual gold set (backend/data/eval/, RESULTS.md).

@@ -1,8 +1,8 @@
 /**
  * router.js — Minimal client-side routing on the History API.
  *
- * The app has two pages, so a router library is unnecessary: the page is the path
- * ("/" or "/search") and all search state lives in the query string, which makes
+ * The app has three pages, so a router library is unnecessary: the page is the path
+ * ("/", "/search" or "/labels") and all search state lives in the query string, which makes
  * every search shareable, bookmarkable and reachable with the Back button.
  * Production hosting must rewrite unknown paths to /index.html (see vercel.json).
  */
