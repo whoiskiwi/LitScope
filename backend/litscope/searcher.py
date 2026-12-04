@@ -4,7 +4,9 @@ searcher.py — Semantic search over the paper corpus.
 Papers are ranked by pure cosine similarity between the query and each paper's
 (title + abstract) embedding, both encoded with SEARCH_MODEL. Filters (year range,
 journals, behavioral only) narrow the candidate set before ranking, so filtered
-results are exact rather than post-filtered from a fixed top-k.
+results are exact rather than post-filtered from a fixed top-k. A paper stored twice
+(papers_clean.csv duplicate_of) is shown once, under the copy kept, ranked by whichever of
+its two copies matches the query better (their titles and abstract formatting differ).
 
 The additive score boosts this module used to apply (behavioral +0.12, theory
 match +0.08) were removed after evaluation on the unbiased gold set
@@ -19,6 +21,8 @@ import threading
 import numpy as np
 import pandas as pd
 from litscope import labels
+from litscope.cleaning import clean_title
+from litscope.storage import duplicate_copies
 from litscope.config import CLASSIFIED_CSV, EMBEDDINGS_FILE, SEARCH_MODEL, SEARCH_QUERY_PREFIX
 
 MAX_RESULTS = 100   # deepest rank reachable through offset + top_k
@@ -26,11 +30,13 @@ MAX_RESULTS = 100   # deepest rank reachable through offset + top_k
 _model      = None
 _embeddings = None   # shape: (N, dim) float32, rows unit-normalised at load
 _df         = None   # aligned row-by-row with _embeddings
+_paper      = None   # row -> row of the copy kept, for papers stored twice
+_behavioral = None   # kept rows of papers the earlier classifier marked behavioral
 _lock       = threading.Lock()
 
 
 def _load():
-    global _model, _embeddings, _df
+    global _model, _embeddings, _df, _paper
 
     if _model is not None and _embeddings is not None:
         return
@@ -57,7 +63,12 @@ def _load():
                 )
             df["journal"] = df["platform"].str.split(" / ").str[-1]   # "AIS / MISQ" → "MISQ"
 
+            paper = np.arange(len(df))          # row -> row of the copy kept (itself if unique)
+            for r, k in duplicate_copies().items():
+                paper[r] = k
+
             _df         = df
+            _paper      = paper
             _embeddings = emb   # assigned last: the fast path above checks it
 
 
@@ -100,23 +111,35 @@ def _filter_mask(only_behavioral=False, year_min=None, year_max=None, journals=N
         mask &= (_df["year"] <= year_max).values
     if journals:
         mask &= _df["journal"].isin(journals).values
-    if rows is not None:
+    if rows is not None:                         # a paper's duplicate copy goes with it
         keep = np.zeros(len(_df), dtype=bool)
         keep[list(rows)] = True
+        keep |= np.isin(_paper, list(rows))
         mask &= keep
     return mask
 
 
+def _one_per_paper(order):
+    """Keep the first row of each paper in `order` (rows best first), as the paper's kept row."""
+    papers = _paper[order]
+    _, first = np.unique(papers, return_index=True)
+    return papers[np.sort(first)]
+
+
 def behavioral_rows() -> set:
-    """Rows the earlier behavioral classifier marked behavioral."""
+    """Papers (as their kept row) the earlier behavioral classifier marked behavioral in either copy."""
+    global _behavioral
     _load()
-    return set(np.flatnonzero((_df["is_behavioral"] == True).values).tolist())
+    if _behavioral is None:
+        _behavioral = set(np.unique(_paper[(_df["is_behavioral"] == True).values]).tolist())
+    return _behavioral
 
 
 def filtered_rows(year_min=None, year_max=None, journals=None) -> set:
-    """Rows passing the year and journal filters (for label counts)."""
+    """Papers (as their kept row) passing the year and journal filters, for label counts."""
     _load()
-    return set(np.flatnonzero(_filter_mask(year_min=year_min, year_max=year_max, journals=journals)).tolist())
+    mask = _filter_mask(year_min=year_min, year_max=year_max, journals=journals)
+    return set(np.unique(_paper[mask]).tolist())
 
 
 def search(
@@ -149,31 +172,33 @@ def search(
     _load()
 
     candidates = np.flatnonzero(_filter_mask(only_behavioral, year_min, year_max, journals, rows))
+    total = len(np.unique(_paper[candidates]))
 
     if not query:
-        order = candidates[np.lexsort((_df["title"].values[candidates].astype(str),
-                                       -_df["year"].fillna(0).values[candidates]))]
-        page = order[offset:offset + top_k]
-        return {"total": len(candidates), "results": [_result(r, None) for r in page]}
+        papers = np.unique(_paper[candidates])
+        order = papers[np.lexsort((_df["title"].values[papers].astype(str),
+                                   -_df["year"].fillna(0).values[papers]))]
+        return {"total": total, "results": [_result(r, None) for r in order[offset:offset + top_k]]}
 
-    end = min(offset + top_k, MAX_RESULTS, len(candidates))
+    end = min(offset + top_k, MAX_RESULTS, total)
     if offset >= end:
-        return {"total": len(candidates), "results": []}
+        return {"total": total, "results": []}
 
     query_vec = _model.encode(SEARCH_QUERY_PREFIX + query, convert_to_numpy=True,
                               normalize_embeddings=True).astype("float32")
-    sims = (_embeddings @ query_vec)[candidates]
+    sims = _embeddings[candidates] @ query_vec
 
-    top = np.argpartition(-sims, end - 1)[:end]       # unordered best `end`
-    top = top[np.argsort(-sims[top])][offset:end]     # ordered, then paged
-
-    return {"total": len(candidates), "results": [_result(candidates[i], sims[i]) for i in top]}
+    # A paper stored twice ranks by its better-matching copy and is shown once, as the kept copy.
+    best = np.full(len(_df), -np.inf, dtype="float32")
+    np.maximum.at(best, _paper[candidates], sims)
+    papers = _one_per_paper(candidates[np.argsort(-sims, kind="stable")])[offset:end]
+    return {"total": total, "results": [_result(r, best[r]) for r in papers]}
 
 
 def _result(r, similarity) -> dict:
     row = _df.iloc[r]
     return {
-        "title":         _native(row.get("title")),
+        "title":         clean_title(row.get("title")),     # without MISQ's footnote marker ("…Model1")
         "abstract":      _native(row.get("abstract")),
         "year":          _native(row.get("year")),
         "venue":         _native(row.get("venue")),
@@ -182,7 +207,7 @@ def _result(r, similarity) -> dict:
         "doi":           _native(row.get("doi")),
         "url":           _native(row.get("url")),
         "platform":      _native(row.get("platform")),
-        "is_behavioral": _native(row.get("is_behavioral")),
+        "is_behavioral": True if r in behavioral_rows() else _native(row.get("is_behavioral")),
         "theories_used": _native(row.get("theories_used")),
         "confidence":    _native(row.get("confidence")),
         "reason":        _native(row.get("reason")),

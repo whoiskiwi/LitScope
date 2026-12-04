@@ -5,8 +5,12 @@ Runs every evaluation query through litscope.searcher.search() (the exact code t
 API serves) and scores the top 10 against the manual gold set in data/eval/.
 Run this after any change to the searcher, the embeddings or the search model.
 
-Expected on the unbiased gold (458 pairs, gte-small, pure cosine similarity):
-    nDCG@10 = 0.840   recall@10 = 0.558   MRR@10 = 0.950
+Expected on the unbiased gold (458 pairs, gte-small, pure cosine similarity), with each
+paper shown once (duplicate copies merged, gold DOIs of a copy read as the copy kept):
+    nDCG@10 = 0.836   recall@10 = 0.577   MRR@10 = 0.950
+Before duplicates were merged the same ranking scored nDCG 0.840 / recall 0.558: papers
+stored twice filled two top-10 slots and, judged relevant twice, counted twice. The ranking
+itself is unchanged (identical order once copies are collapsed, on all 30 queries).
 
 Usage (from backend/): PYTHONPATH=. python scripts/check_search_quality.py
 """
@@ -18,11 +22,13 @@ import sys
 
 import pandas as pd
 
+from litscope.config import CLASSIFIED_CSV
 from litscope.searcher import search
+from litscope.storage import duplicate_copies
 
 EVAL_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "eval")
 TOP_K    = 10
-EXPECTED = {"ndcg@10": 0.840, "recall@10": 0.558, "mrr@10": 0.950}
+EXPECTED = {"ndcg@10": 0.836, "recall@10": 0.577, "mrr@10": 0.950}
 TOLERANCE = 0.002
 
 
@@ -37,6 +43,10 @@ def score_query(retrieved: list[str], relevant: set[str]) -> dict:
 def main():
     queries = json.load(open(os.path.join(EVAL_DIR, "queries.json"), encoding="utf-8"))
     gold_df = pd.read_csv(os.path.join(EVAL_DIR, "gold.csv"))
+    # Search shows each paper once, under the copy kept; judge a duplicate copy's DOI as that copy.
+    dois    = pd.read_csv(CLASSIFIED_CSV, usecols=["doi"])["doi"]
+    same    = {dois[r]: dois[k] for r, k in duplicate_copies().items()}
+    gold_df["doi"] = gold_df["doi"].map(lambda d: same.get(d, d))
     gold    = {qid: set(g["doi"]) for qid, g in gold_df.groupby("query_id")}
 
     rows = []

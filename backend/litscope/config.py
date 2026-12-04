@@ -95,6 +95,7 @@ FETCH_BATCH         = 200
 DATA_DIR        = "data"
 RAW_CSV         = f"{DATA_DIR}/papers_raw.csv"
 CLASSIFIED_CSV  = f"{DATA_DIR}/papers_classified.csv"
+CLEAN_CSV       = f"{DATA_DIR}/papers_clean.csv"   # same rows; marks duplicate copies (scripts/clean_corpus.py)
 BY_PLATFORM_CSV = f"{DATA_DIR}/papers_by_platform.csv"
 BY_PLATFORM_DIR = f"{DATA_DIR}/by_platform"
 EMBEDDINGS_FILE  = f"{DATA_DIR}/papers_embeddings.npy"

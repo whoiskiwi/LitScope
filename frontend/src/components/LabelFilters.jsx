@@ -56,7 +56,7 @@ export default function LabelFilters({ facets, selected, onToggle, onClear }) {
     <div style={{ borderTop: '1px solid #e0e0e0', paddingTop: 14, marginTop: 4 }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 4 }}>
         <span style={{ fontSize: 12, fontWeight: 600, color: '#1a6a8a', textTransform: 'uppercase', letterSpacing: 0.4 }}>
-          AI labels · pilot of {meta.papers} papers
+          AI labels · filter · pilot of {meta.papers} papers
         </span>
         {selected.length > 0 && (
           <button className="btn-plain" style={{ fontSize: 12, color: '#1a6a8a', textDecoration: 'underline' }}

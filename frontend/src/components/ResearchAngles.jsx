@@ -62,6 +62,14 @@ export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = tr
             </div>
           )}
 
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#1a6a8a', textTransform: 'uppercase',
+                        letterSpacing: 0.4, marginBottom: 4 }}>
+            Topics · search all papers by meaning
+          </div>
+          <p style={{ fontSize: 12, color: '#777', margin: '0 0 12px', lineHeight: 1.6 }}>
+            Each topic runs a prepared query; results are ranked by how closely they match it.
+          </p>
+
           {/* Groups */}
           {domain.groups.map(group => (
             <div key={group.level} style={{ display: 'flex', gap: 14, marginBottom: 14, alignItems: 'baseline', flexWrap: 'wrap' }}>

@@ -4,7 +4,7 @@ routers/stats.py — Statistics data endpoints
 
 from fastapi import APIRouter
 from litscope.config  import CLASSIFIED_CSV
-from litscope.storage import load_csv
+from litscope.storage import duplicate_copies, load_csv
 
 router = APIRouter(prefix="/api/stats", tags=["stats"])
 
@@ -12,6 +12,7 @@ router = APIRouter(prefix="/api/stats", tags=["stats"])
 @router.get("")
 def get_stats():
     df = load_csv(CLASSIFIED_CSV)
+    df = df.drop(index=[r for r in duplicate_copies() if r in df.index])   # each paper once
 
     total        = len(df)
     behavioral   = int((df["is_behavioral"] == True).sum())
