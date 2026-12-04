@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import DashboardPage from './pages/DashboardPage'
 import SearchPage    from './pages/SearchPage'
-import LabelsPage    from './pages/LabelsPage'
-import { useLocation, linkHandler } from './router'
+import { useLocation, linkHandler, navigate } from './router'
 
 const NAV = [
   { path: '/',       label: 'Dashboard', icon: 'fa-chart-bar' },
   { path: '/search', label: 'Search',    icon: 'fa-search' },
-  { path: '/labels', label: 'Labeled papers', icon: 'fa-tags' },
 ]
 
 // Below this width the template shows the sidebar as an overlay (main.css "large").
@@ -38,14 +36,22 @@ function useSidebar() {
 }
 
 export default function App() {
-  const { path } = useLocation()
+  const { path, search } = useLocation()
   const page = NAV.find(n => n.path !== '/' && path.startsWith(n.path))?.path || '/'
+
+  // The labeled-papers page became the AI label filters on Search: keep old links working.
+  useEffect(() => {
+    if (path.startsWith('/labels')) {
+      const f = new URLSearchParams(search).get('f')
+      navigate(f ? `/search?lab=${f}` : '/search', { replace: true })
+    }
+  }, [path, search])
+
   const sidebar = useSidebar()
   const closeIfNarrow = () => { if (sidebar.narrow) sidebar.setOpen(false) }
 
   useEffect(() => {
-    document.title = { '/search': 'Search — LitScope', '/labels': 'Labeled papers — LitScope' }[page]
-      || 'LitScope — IS Literature Search'
+    document.title = page === '/search' ? 'Search — LitScope' : 'LitScope — IS Literature Search'
   }, [page])
 
   return (
@@ -65,7 +71,6 @@ export default function App() {
           {/* Page Content */}
           {page === '/'       && <DashboardPage />}
           {page === '/search' && <SearchPage />}
-          {page === '/labels' && <LabelsPage />}
 
         </div>
       </div>

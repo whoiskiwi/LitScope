@@ -26,27 +26,30 @@ export function fetchStats() {
 }
 
 // ── Search ─────────────────────────────────────────────────────────────────
+// labels: ["method.design:survey_study", ...]; with labels the query may be empty
+// (papers with those labels are then listed newest first).
 export function searchPapers({
-  query, topK = 20, offset = 0, onlyBehavioral = false,
+  query = '', topK = 20, offset = 0, labels = [],
   yearMin = null, yearMax = null, journals = [], signal,
 } = {}) {
   const params = new URLSearchParams()
-  params.set('q',      query)
+  if (query)            params.set('q', query)
   params.set('top_k',  topK)
   params.set('offset', offset)
-  if (onlyBehavioral)   params.set('only_behavioral', 'true')
+  if (labels.length)    params.set('labels', labels.join(','))
   if (yearMin != null)  params.set('year_min', yearMin)
   if (yearMax != null)  params.set('year_max', yearMax)
   if (journals.length)  params.set('journals', journals.join(','))
   return request(`/api/search?${params}`, { signal })
 }
 
-// ── AI-labelled papers ─────────────────────────────────────────────────────
-// filters: ["method.design:survey_study", "is_topic:platforms_ecommerce", ...]
-export function fetchLabeled({ filters = [], offset = 0, limit = 20, signal } = {}) {
+// ── AI label filters ───────────────────────────────────────────────────────
+// Every label with how many papers picking it would leave, under the other filters.
+export function fetchLabelFacets({ labels = [], yearMin = null, yearMax = null, journals = [], signal } = {}) {
   const params = new URLSearchParams()
-  if (filters.length) params.set('f', filters.join(','))
-  params.set('offset', offset)
-  params.set('limit',  limit)
-  return request(`/api/labels?${params}`, { signal })
+  if (labels.length)    params.set('labels', labels.join(','))
+  if (yearMin != null)  params.set('year_min', yearMin)
+  if (yearMax != null)  params.set('year_max', yearMax)
+  if (journals.length)  params.set('journals', journals.join(','))
+  return request(`/api/labels/facets?${params}`, { signal })
 }

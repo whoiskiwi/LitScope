@@ -9,8 +9,10 @@ import { DOMAINS } from '../data/researchAngles'
  * The angle whose query is the current search (activeQuery) is highlighted.
  * Purely data-driven: it renders whatever DOMAINS contains, and shows a domain
  * switcher automatically once there is more than one domain.
+ * `children` (the AI label filters) render below the angles; while labels are picked
+ * (keepOpen) an angle click leaves the panel open so the two can be combined.
  */
-export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = true }) {
+export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = true, keepOpen = false, children }) {
   const [open,     setOpen]     = useState(defaultOpen)
   const [domainId, setDomainId] = useState(DOMAINS[0]?.id)
 
@@ -74,7 +76,7 @@ export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = tr
                   <button
                     key={angle.label}
                     title={angle.query}
-                    onClick={() => { setOpen(false); onSelect(angle.query) }}
+                    onClick={() => { if (!keepOpen) setOpen(false); onSelect(angle.query) }}
                     className={`btn-plain chip${angle.query === activeQuery ? ' active' : ''}`}
                     aria-pressed={angle.query === activeQuery}
                   >
@@ -84,6 +86,8 @@ export default function ResearchAngles({ onSelect, activeQuery, defaultOpen = tr
               </div>
             </div>
           ))}
+
+          {children}
         </div>
       )}
     </div>

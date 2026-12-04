@@ -60,19 +60,13 @@ export default function PaperDetail({ paper, onClose }) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '12px 0' }}>
           <Tag label={paper.venue || paper.platform || paper.journal} />
           <Tag label={paper.year} />
-          {'is_behavioral' in paper && <BehavioralBadge value={paper.is_behavioral} />}
+          <BehavioralBadge paper={paper} />
           {paper.confidence && <Tag label={`Confidence: ${paper.confidence}`} />}
         </div>
 
         {paper.authors && <p style={{ color: '#555', fontSize: 13, margin: '8px 0' }}>
           <b>Authors: </b>{paper.authors}
         </p>}
-
-        {paper.theories_used && (
-          <p style={{ color: '#555', fontSize: 13, margin: '8px 0' }}>
-            <b>Theories: </b>{paper.theories_used}
-          </p>
-        )}
 
         {paper.reason && (
           <p style={{ color: '#555', fontSize: 13, margin: '8px 0' }}>

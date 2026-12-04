@@ -1,21 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { searchPapers }    from '../api'
+import { searchPapers, fetchLabelFacets } from '../api'
 import PaperDetail         from '../components/PaperDetail'
 import ResearchAngles      from '../components/ResearchAngles'
+import LabelFilters        from '../components/LabelFilters'
 import BehavioralBadge     from '../components/BehavioralBadge'
 import { useLocation, navigate } from '../router'
 import { shortAuthors }  from '../format'
-import { JOURNALS, FIRST_YEAR, LAST_YEAR, BEHAVIORAL_LABELED } from '../data/journals'
+import { JOURNALS, FIRST_YEAR, LAST_YEAR } from '../data/journals'
 
 const PAGE_SIZE   = 20
 const MAX_RESULTS = 100    // the backend's cap on offset + top_k (searcher.MAX_RESULTS)
 const SLOW_MS     = 3000   // after this long, explain that the server may be waking up
+const BEHAVIORAL  = 'research_tradition:behavioral'
+const CARD_FACETS = ['is_topic', 'method.design', 'method.data_source']   // AI labels shown on result cards
+const CARD_CHIPS  = 6
 
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => LAST_YEAR - i)
 const VALID_JOURNALS = new Set(JOURNALS.map(j => j.short))
 
 // ── URL ⇄ search state ─────────────────────────────────────────────────────
-// /search?q=…&from=2010&to=2024&j=MISQ,EJIS&beh=1
+// /search?q=…&from=2010&to=2024&j=MISQ,EJIS&lab=method.design:survey_study,research_tradition:behavioral
+// Older links: beh=1 is the Behavioral label.
 
 function parseSearch(search) {
   const p    = new URLSearchParams(search)
@@ -23,28 +28,30 @@ function parseSearch(search) {
     const v = parseInt(p.get(key), 10)
     return Number.isFinite(v) ? v : null
   }
+  const labels = (p.get('lab') || '').split(',').map(s => s.trim()).filter(s => /^[\w.]+:\w+$/.test(s))
+  if (p.get('beh') === '1') labels.push(BEHAVIORAL)
   return {
-    q:              (p.get('q') || '').trim(),
-    yearMin:        year('from'),
-    yearMax:        year('to'),
-    journals:       (p.get('j') || '').split(',').filter(j => VALID_JOURNALS.has(j)),
-    onlyBehavioral: p.get('beh') === '1',
+    q:        (p.get('q') || '').trim(),
+    yearMin:  year('from'),
+    yearMax:  year('to'),
+    journals: (p.get('j') || '').split(',').filter(j => VALID_JOURNALS.has(j)),
+    labels:   [...new Set(labels)].sort(),
   }
 }
 
-function toUrl({ q, yearMin, yearMax, journals, onlyBehavioral }) {
+function toUrl({ q, yearMin, yearMax, journals, labels }) {
   const p = new URLSearchParams()
   if (q)               p.set('q', q)
   if (yearMin != null) p.set('from', yearMin)
   if (yearMax != null) p.set('to', yearMax)
   if (journals.length) p.set('j', journals.join(','))
-  if (onlyBehavioral)  p.set('beh', '1')
-  const qs = p.toString().replace(/%2C/g, ',')   // keep "j=MISQ,EJIS" readable
+  if (labels.length)   p.set('lab', labels.join(','))
+  const qs = p.toString().replace(/%2C/g, ',').replace(/%3A/g, ':')   // keep "j=MISQ,EJIS" readable
   return qs ? `/search?${qs}` : '/search'
 }
 
 function apiFilters(s) {
-  return { yearMin: s.yearMin, yearMax: s.yearMax, journals: s.journals, onlyBehavioral: s.onlyBehavioral }
+  return { yearMin: s.yearMin, yearMax: s.yearMax, journals: s.journals, labels: s.labels }
 }
 
 // ── Result card ────────────────────────────────────────────────────────────
@@ -66,10 +73,23 @@ function TheoryTag({ theory }) {
   )
 }
 
-function ResultCard({ paper, rank, onSelect }) {
-  const theories = paper.theories_used
-    ? paper.theories_used.split(',').map(t => t.trim()).filter(Boolean)
-    : []
+function LabelChip({ label, active }) {
+  return (
+    <span style={{
+      display: 'inline-block', borderRadius: 4, padding: '2px 8px', fontSize: 12, marginRight: 4, marginTop: 4,
+      background: active ? '#1a6a8a' : '#eef1f3', color: active ? '#fff' : '#3d4449',
+    }}>
+      {label.name}
+    </span>
+  )
+}
+
+function ResultCard({ paper, rank, selectedLabels, onSelect }) {
+  // Only labels checked against blind references are shown: the AI labels (none wrong on the
+  // pilot). The earlier classifier's theory names were wrong about one time in five.
+  const ai      = paper.ai_labels
+  const onCard  = ai ? CARD_FACETS.flatMap(f => ai.labels.filter(l => l.facet === f)).slice(0, CARD_CHIPS) : []
+  const more    = ai ? ai.labels.length - onCard.length : 0
   const authors = shortAuthors(paper.authors)
 
   return (
@@ -96,20 +116,25 @@ function ResultCard({ paper, rank, onSelect }) {
           <span style={{ color: '#aaa', fontWeight: 400, marginRight: 6 }}>{rank}.</span>
           {paper.title}
         </h4>
-        <BehavioralBadge value={paper.is_behavioral} />
+        <BehavioralBadge paper={paper} />
       </div>
 
       {/* Meta row */}
       <div style={{ marginTop: 6, fontSize: 13, color: '#666', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
         {authors && <span>{authors}</span>}
         <span><strong style={{ color: '#3d4449' }}>{paper.journal}</strong> · {paper.year}</span>
-        <span style={{ color: '#999' }}>similarity {paper.similarity.toFixed(3)}</span>
+        {paper.similarity != null && <span style={{ color: '#999' }}>similarity {paper.similarity.toFixed(3)}</span>}
       </div>
 
-      {/* Theory tags */}
-      {theories.length > 0 && (
+      {/* AI labels and theories */}
+      {ai && (
         <div style={{ marginTop: 8 }}>
-          {theories.map(t => <TheoryTag key={t} theory={t} />)}
+          {onCard.map(l => <LabelChip key={`${l.facet}:${l.value}`} label={l}
+                                      active={selectedLabels.includes(`${l.facet}:${l.value}`)} />)}
+          {more > 0 && <span style={{ fontSize: 12, color: '#888', marginLeft: 2 }}>+{more} more</span>}
+          {ai.theories.length > 0 && (
+            <div>{ai.theories.map(t => <TheoryTag key={t.name} theory={t.name} />)}</div>
+          )}
         </div>
       )}
 
@@ -124,7 +149,7 @@ function ResultCard({ paper, rank, onSelect }) {
 // ── Filters ────────────────────────────────────────────────────────────────
 
 function Filters({ state, onChange }) {
-  const { yearMin, yearMax, journals, onlyBehavioral } = state
+  const { yearMin, yearMax, journals } = state
   const selectStyle = { width: 'auto', minWidth: 110, height: '2.4em', fontSize: 13, display: 'inline-block' }
 
   function toggleJournal(short) {
@@ -158,7 +183,7 @@ function Filters({ state, onChange }) {
         ))}
       </div>
 
-      {/* Years + behavioral */}
+      {/* Years */}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={{ fontWeight: 600, color: '#3d4449', marginRight: 6, minWidth: 60 }}>Years</span>
         <select
@@ -180,24 +205,7 @@ function Filters({ state, onChange }) {
           <option value="">Any</option>
           {YEARS.filter(y => yearMin == null || y >= yearMin).map(y => <option key={y} value={y}>{y}</option>)}
         </select>
-
-        <span style={{ marginLeft: 18, display: 'inline-flex', alignItems: 'center' }}>
-          <input
-            type="checkbox"
-            id="only-behavioral"
-            checked={onlyBehavioral}
-            onChange={e => onChange({ onlyBehavioral: e.target.checked })}
-          />
-          <label htmlFor="only-behavioral" style={{ margin: 0, fontSize: 13, color: '#3d4449' }}>
-            Behavioral studies only
-          </label>
-        </span>
       </div>
-      {onlyBehavioral && (
-        <div style={{ color: '#8a6d3b', fontSize: 12 }}>
-          Behavioral labels currently cover {BEHAVIORAL_LABELED.join(', ')} only; papers from the other journals are excluded by this filter.
-        </div>
-      )}
     </div>
   )
 }
@@ -216,16 +224,24 @@ export default function SearchPage() {
   const [slow,        setSlow]        = useState(false)
   const [error,       setError]       = useState(null)
   const [selected,    setSelected]    = useState(null)
+  const [facets,      setFacets]      = useState(null)   // AI label filters with counts
   const activeKey      = useRef(key)
   const resultsRef     = useRef(null)
   const scrollOnResult = useRef(false)
+
+  const browsing = !state.q && state.labels.length > 0   // labels only: list papers newest first
+
+  // Old links (beh=1) and unsorted labels: show the canonical URL.
+  useEffect(() => {
+    if (window.location.pathname + window.location.search !== key) navigate(key, { replace: true })
+  }, [key])
 
   // Run the search whenever the URL's search state changes (submit, filter, Back/Forward).
   useEffect(() => {
     activeKey.current = key
     setError(null)
     setLoadingMore(false)
-    if (!state.q) { setResults(null); setLoading(false); return }
+    if (!state.q && !state.labels.length) { setResults(null); setLoading(false); return }
 
     const controller = new AbortController()
     const slowTimer  = setTimeout(() => setSlow(true), SLOW_MS)
@@ -242,6 +258,16 @@ export default function SearchPage() {
 
     return () => { controller.abort(); clearTimeout(slowTimer) }
   }, [key])
+
+  // Label counts depend on the labels picked and the journal/year filters, not on the query.
+  const facetKey = JSON.stringify([state.labels, state.journals, state.yearMin, state.yearMax])
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchLabelFacets({ ...apiFilters(state), signal: controller.signal })
+      .then(setFacets)
+      .catch(() => {})   // the panel simply stays as it was; search errors are shown below
+    return () => controller.abort()
+  }, [facetKey])
 
   // Keep the box in sync with the URL's query (Back/Forward, angle clicks), but don't
   // wipe an unsubmitted draft when only a filter changes.
@@ -264,6 +290,12 @@ export default function SearchPage() {
     if (trimmed) update({ q: trimmed }, { replace: false })
   }
 
+  function toggleLabel(label) {
+    const next = state.labels.includes(label) ? state.labels.filter(l => l !== label) : [...state.labels, label]
+    scrollOnResult.current = false
+    update({ labels: next.sort() }, { replace: false })
+  }
+
   function loadMore() {
     const startKey = key
     setLoadingMore(true)
@@ -276,9 +308,10 @@ export default function SearchPage() {
       .finally(() => { if (activeKey.current === startKey) setLoadingMore(false) })
   }
 
-  const filtersActive = state.yearMin != null || state.yearMax != null || state.journals.length > 0 || state.onlyBehavioral
+  const filtersActive = state.yearMin != null || state.yearMax != null || state.journals.length > 0
   const shown   = results?.key === key ? results : null   // never show results of another search as current
-  const reachable = shown ? Math.min(shown.total, MAX_RESULTS) : 0
+  const reachable = shown ? (browsing ? shown.total : Math.min(shown.total, MAX_RESULTS)) : 0
+  const withLabels = state.labels.length > 0 ? ' with all selected labels' : ''
   const canLoadMore = shown && shown.items.length < reachable
 
   return (
@@ -309,13 +342,17 @@ export default function SearchPage() {
 
       <Filters state={state} onChange={changes => update(changes)} />
 
-      {/* Research angles — click-to-search browsable taxonomy */}
+      {/* Research angles (click-to-search) and the AI label filters, combinable */}
       <ResearchAngles
-        key={state.q ? 'collapsed' : 'open'}
-        defaultOpen={!state.q}
+        key={!state.q || state.labels.length ? 'open' : 'collapsed'}
+        defaultOpen={!state.q || state.labels.length > 0}
+        keepOpen={state.labels.length > 0}
         activeQuery={state.q}
         onSelect={q => { scrollOnResult.current = true; update({ q }, { replace: false }) }}
-      />
+      >
+        <LabelFilters facets={facets} selected={state.labels} onToggle={toggleLabel}
+                      onClear={() => update({ labels: [] }, { replace: false })} />
+      </ResearchAngles>
 
       {/* Loading */}
       {loading && (
@@ -341,23 +378,31 @@ export default function SearchPage() {
         <div ref={resultsRef} style={{ scrollMarginTop: 16 }}>
           {shown.total === 0 ? (
             <p style={{ color: '#666' }}>
-              No papers match these filters. Try a wider year range or more journals.
+              {state.labels.length
+                ? 'No papers carry all of these labels under these filters. Remove a label or widen the filters.'
+                : 'No papers match these filters. Try a wider year range or more journals.'}
             </p>
           ) : (
             <>
               <div style={{ fontSize: 13, color: '#666', marginBottom: 16 }}>
-                Top {shown.items.length} of {shown.total.toLocaleString()} papers
-                {filtersActive ? ' matching your filters' : ''}, ranked by similarity to <strong>"{shown.query}"</strong>
+                {browsing ? (
+                  <>{shown.items.length} of {shown.total.toLocaleString()} papers{withLabels}
+                    {filtersActive ? ' matching your filters' : ''}, newest first</>
+                ) : (
+                  <>Top {shown.items.length} of {shown.total.toLocaleString()} papers{withLabels}
+                    {filtersActive ? ' matching your filters' : ''}, ranked by similarity to <strong>"{shown.query}"</strong></>
+                )}
               </div>
               {shown.items.map((paper, i) => (
-                <ResultCard key={paper.doi || i} paper={paper} rank={i + 1} onSelect={setSelected} />
+                <ResultCard key={paper.doi || i} paper={paper} rank={i + 1} selectedLabels={state.labels}
+                            onSelect={setSelected} />
               ))}
               <div style={{ textAlign: 'center', margin: '8px 0 24px' }}>
                 {canLoadMore ? (
                   <button className="btn-plain btn-outline" onClick={loadMore} disabled={loadingMore}>
                     {loadingMore ? 'Loading…' : 'Load more'}
                   </button>
-                ) : shown.items.length >= MAX_RESULTS && (
+                ) : !browsing && shown.items.length >= MAX_RESULTS && (
                   <span style={{ fontSize: 13, color: '#888' }}>
                     Showing the top {MAX_RESULTS} matches. Refine your query or filters to find others.
                   </span>

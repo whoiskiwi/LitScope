@@ -9,7 +9,8 @@ available() is False, for_row() returns None and search is unaffected.
 Facets are shown in FACETS order; values within a facet in codebook order. Within a facet,
 selected values combine with OR; across facets, with AND. Counts for a facet's values are
 computed under the selections of the other facets, so each count says how many papers
-picking that value would leave.
+picking that value would leave. Search (litscope/searcher.py) applies the selection; the
+"Behavioral" label also takes in the earlier behavioral classifier's positive marks.
 """
 
 import json
@@ -74,7 +75,13 @@ def _load():
             vs.sort(key=lambda x: order.get((facet, x["parent"] or x["value"]), 999) + (0.5 if x["parent"] else 0))
             values[facet] = vs
 
+        by_value = {}
+        for r, p in papers.items():
+            for l in p["labels"]:
+                by_value.setdefault((l["facet"], l["value"]), set()).add(r)
+
         _data = {
+            "by_value": by_value,
             "meta": {"papers": len(papers),
                      "labels": sum(len(p["labels"]) + len(p["theories"]) for p in papers.values()),
                      "models": raw["models"], "need": raw["need"], "codebook_version": raw["codebook_version"]},
@@ -113,32 +120,42 @@ def for_row(row: int):
     return {"labels": p["labels"], "theories": p["theories"]} if p else None
 
 
-def _matches(paper, selected, skip=None):
-    have = {(l["facet"], l["value"]) for l in paper["labels"]}
-    return all(any((f, v) in have for v in vs) for f, vs in selected.items() if f != skip and vs)
+BEHAVIORAL = ("research_tradition", "behavioral")
 
 
-def browse(selected: dict, offset: int = 0, limit: int = 20) -> dict:
-    """Papers matching `selected` ({facet: set of values}), newest first, with facet counts.
-    Each paper has the fields of a search result it shares (doi, title, journal, year, authors,
-    url, abstract) and the same `ai_labels` ({"labels", "theories"})."""
+def rows_with(facet: str, value: str, behavioral_rows=frozenset()) -> set:
+    """Rows carrying one label. "Behavioral" also includes `behavioral_rows`: papers the
+    earlier behavioral classifier marked (0 wrong of 37 on the pilot's blind references)."""
+    rows = set(_load().get("by_value", {}).get((facet, value), ()))
+    return rows | set(behavioral_rows) if (facet, value) == BEHAVIORAL else rows
+
+
+def _match(selected: dict, behavioral_rows, skip=None):
+    """Rows matching every selected facet except `skip` (OR within a facet); None = no constraint."""
+    out = None
+    for facet, values in selected.items():
+        if facet == skip or not values:
+            continue
+        rows = set().union(*(rows_with(facet, v, behavioral_rows) for v in values))
+        out = rows if out is None else out & rows
+    return out
+
+
+def rows_matching(selected: dict, behavioral_rows=frozenset()):
+    """Rows with the selected labels ({facet: set of values}), or None when nothing is selected."""
+    return _match(selected, behavioral_rows)
+
+
+def facet_counts(selected: dict, allowed_rows: set, behavioral_rows=frozenset()) -> dict:
+    """Every facet value with the number of `allowed_rows` (papers passing the journal and year
+    filters) that would remain if it were picked, under the other facets' selections."""
     data = _load()
-    papers = data["papers"]
-    hits = [r for r, p in papers.items() if _matches(p, selected)]
-    hits.sort(key=lambda r: (-(papers[r]["year"] or 0), papers[r]["title"]))
-
     facets = []
     for facet, name in FACETS:
-        pool = [p for p in papers.values() if _matches(p, selected, skip=facet)]
-        counts = {}
-        for p in pool:
-            for v in {l["value"] for l in p["labels"] if l["facet"] == facet}:
-                counts[v] = counts.get(v, 0) + 1
+        pool = _match(selected, behavioral_rows, skip=facet)
+        pool = allowed_rows if pool is None else pool & allowed_rows
         facets.append({"facet": facet, "name": name,
-                       "values": [{**v, "count": counts.get(v["value"], 0),
+                       "values": [{**v, "count": len(pool & rows_with(facet, v["value"], behavioral_rows)),
                                    "selected": v["value"] in selected.get(facet, ())}
-                                  for v in data["values"][facet]]})
-
-    page = [{"row": r, **{k: v for k, v in papers[r].items() if k not in ("labels", "theories")},
-             "ai_labels": for_row(r)} for r in hits[offset:offset + limit]]
-    return {"meta": data["meta"], "facets": facets, "total": len(hits), "offset": offset, "papers": page}
+                                  for v in data.get("values", {}).get(facet, [])]})
+    return {"meta": data.get("meta"), "facets": facets}

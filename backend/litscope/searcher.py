@@ -90,32 +90,7 @@ def _native(val):
     return val
 
 
-def search(
-    query:           str,
-    top_k:           int        = 10,
-    offset:          int        = 0,
-    only_behavioral: bool       = False,
-    year_min:        int | None = None,
-    year_max:        int | None = None,
-    journals:        list[str] | None = None,
-) -> dict:
-    """
-    Return papers ranked by similarity to the query, after applying filters.
-
-    Args:
-        query:           Natural language query from user.
-        top_k:           Number of results to return.
-        offset:          Rank to start from, for paging. offset + top_k is capped
-                         at MAX_RESULTS.
-        only_behavioral: Restrict to papers classified as behavioral.
-        year_min/max:    Inclusive publication-year bounds.
-        journals:        Journal short names (e.g. ["MISQ", "EJIS"]); None = all.
-
-    Returns:
-        {"total": papers matching the filters, "results": [paper dicts]}.
-    """
-    _load()
-
+def _filter_mask(only_behavioral=False, year_min=None, year_max=None, journals=None, rows=None):
     mask = np.ones(len(_df), dtype=bool)
     if only_behavioral:
         mask &= (_df["is_behavioral"] == True).values
@@ -125,8 +100,62 @@ def search(
         mask &= (_df["year"] <= year_max).values
     if journals:
         mask &= _df["journal"].isin(journals).values
+    if rows is not None:
+        keep = np.zeros(len(_df), dtype=bool)
+        keep[list(rows)] = True
+        mask &= keep
+    return mask
 
-    candidates = np.flatnonzero(mask)
+
+def behavioral_rows() -> set:
+    """Rows the earlier behavioral classifier marked behavioral."""
+    _load()
+    return set(np.flatnonzero((_df["is_behavioral"] == True).values).tolist())
+
+
+def filtered_rows(year_min=None, year_max=None, journals=None) -> set:
+    """Rows passing the year and journal filters (for label counts)."""
+    _load()
+    return set(np.flatnonzero(_filter_mask(year_min=year_min, year_max=year_max, journals=journals)).tolist())
+
+
+def search(
+    query:           str | None,
+    top_k:           int        = 10,
+    offset:          int        = 0,
+    only_behavioral: bool       = False,
+    year_min:        int | None = None,
+    year_max:        int | None = None,
+    journals:        list[str] | None = None,
+    rows:            set[int] | None = None,
+) -> dict:
+    """
+    Return papers ranked by similarity to the query, after applying filters. Without a
+    query (browsing by label), the papers passing the filters are listed newest first.
+
+    Args:
+        query:           Natural language query from user, or None to browse.
+        top_k:           Number of results to return.
+        offset:          Rank to start from, for paging. With a query, offset + top_k is
+                         capped at MAX_RESULTS.
+        only_behavioral: Restrict to papers classified as behavioral (earlier classifier).
+        year_min/max:    Inclusive publication-year bounds.
+        journals:        Journal short names (e.g. ["MISQ", "EJIS"]); None = all.
+        rows:            Restrict to these rows (papers with the selected labels); None = all.
+
+    Returns:
+        {"total": papers matching the filters, "results": [paper dicts]}.
+    """
+    _load()
+
+    candidates = np.flatnonzero(_filter_mask(only_behavioral, year_min, year_max, journals, rows))
+
+    if not query:
+        order = candidates[np.lexsort((_df["title"].values[candidates].astype(str),
+                                       -_df["year"].fillna(0).values[candidates]))]
+        page = order[offset:offset + top_k]
+        return {"total": len(candidates), "results": [_result(r, None) for r in page]}
+
     end = min(offset + top_k, MAX_RESULTS, len(candidates))
     if offset >= end:
         return {"total": len(candidates), "results": []}
@@ -138,25 +167,25 @@ def search(
     top = np.argpartition(-sims, end - 1)[:end]       # unordered best `end`
     top = top[np.argsort(-sims[top])][offset:end]     # ordered, then paged
 
-    results = []
-    for i in top:
-        row = _df.iloc[candidates[i]]
-        results.append({
-            "title":         _native(row.get("title")),
-            "abstract":      _native(row.get("abstract")),
-            "year":          _native(row.get("year")),
-            "venue":         _native(row.get("venue")),
-            "journal":       _native(row.get("journal")),
-            "authors":       _native(row.get("authors")),
-            "doi":           _native(row.get("doi")),
-            "url":           _native(row.get("url")),
-            "platform":      _native(row.get("platform")),
-            "is_behavioral": _native(row.get("is_behavioral")),
-            "theories_used": _native(row.get("theories_used")),
-            "confidence":    _native(row.get("confidence")),
-            "reason":        _native(row.get("reason")),
-            "similarity":    round(float(sims[i]), 4),
-            "ai_labels":     labels.for_row(candidates[i]),    # None unless the paper has AI labels
-        })
+    return {"total": len(candidates), "results": [_result(candidates[i], sims[i]) for i in top]}
 
-    return {"total": len(candidates), "results": results}
+
+def _result(r, similarity) -> dict:
+    row = _df.iloc[r]
+    return {
+        "title":         _native(row.get("title")),
+        "abstract":      _native(row.get("abstract")),
+        "year":          _native(row.get("year")),
+        "venue":         _native(row.get("venue")),
+        "journal":       _native(row.get("journal")),
+        "authors":       _native(row.get("authors")),
+        "doi":           _native(row.get("doi")),
+        "url":           _native(row.get("url")),
+        "platform":      _native(row.get("platform")),
+        "is_behavioral": _native(row.get("is_behavioral")),
+        "theories_used": _native(row.get("theories_used")),
+        "confidence":    _native(row.get("confidence")),
+        "reason":        _native(row.get("reason")),
+        "similarity":    None if similarity is None else round(float(similarity), 4),
+        "ai_labels":     labels.for_row(r),    # None unless the paper has AI labels
+    }
