@@ -105,15 +105,17 @@ DISPLAY_LABELS   = f"{DATA_DIR}/labels/display_pilot.json"
 
 # ── Search embedding model ────────────────────────────────────────────────────
 # Chosen by evaluation against the manual gold set (backend/data/eval/, RESULTS.md).
-# On the unbiased multi-model-pooled gold (458 pairs, 10,031 corpus), gte-small and
-# bge-small are the top two and essentially tied:
-#   gte-small  nDCG@10=0.840  recall@10=0.558  MRR@10=0.950
-#   bge-small  nDCG@10=0.822  recall@10=0.546  MRR@10=0.919
-# gte-small selected (marginally best). It needs NO query/document prefix.
-# NOTE: papers_embeddings.npy MUST be encoded with the SAME model (gte-small, no
+# The first unbiased gold (458 pairs) was pooled only from small models, so it under-
+# rated larger ones. After re-pooling the large models' top-10 and judging the new
+# candidates (scripts/repool_benchmark.py; gold grown to 562 pairs), the fair ranking is:
+#   bge-large-en-v1.5  nDCG@10=0.948  recall@10=0.545  MRR@10=1.000   ← selected
+#   gte-large          nDCG@10=0.938  recall@10=0.541  MRR@10=0.967
+#   gte-small          nDCG@10=0.899  recall@10=0.505  MRR@10=0.967   (previous choice)
+# bge wants the instruction prefix on the QUERY only; documents get no prefix.
+# NOTE: papers_embeddings.npy MUST be encoded with the SAME model (bge-large, NO doc
 # prefix, text = title + ". " + abstract). Keep them in sync when changing model.
-SEARCH_MODEL        = "thenlper/gte-small"
-SEARCH_QUERY_PREFIX = ""
+SEARCH_MODEL        = "BAAI/bge-large-en-v1.5"
+SEARCH_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 # ── CSV column order ──────────────────────────────────────────────────────────
 CSV_COLUMNS = [

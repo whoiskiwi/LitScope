@@ -98,3 +98,26 @@ bge-small 是语义检索，会找到 TF-IDF 未匹配但语义高度相关的�
 - judgment_comparison.csv — 四方对照
 - worth_attacking.csv — 100 条分歧攻坚清单
 - emb_BAAI_bge-small-en-v1.5.npy — 10,031 篇 bge-small 向量缓存
+
+## ④ 大模型重新池化（2026-12-03）——生产模型换为 bge-large
+
+延续「建议的下一步」：把两个 ~335M 大模型的 top-10 并进候选池、补判新候选，去掉之前只用小模型池化的偏差。
+
+- 工具：`scripts/repool_benchmark.py`（rank / pool / judge / merge / score 五步）。
+- 池化：`thenlper/gte-large` ∪ `BAAI/bge-large-en-v1.5` 的 top-10，得 **133 个金标外新候选**。
+- 判定：deepseek+qwen 共识定 109 个（91 相关 / 18 不相关），分歧的 24 个由更强的 kimi 裁决（13 相关 / 11 不相关）→ 共 **104 个相关补入 gold**，458 → **562 对**（备份 gold.csv.*.bak）。
+- 判定模型只看查询+标题+摘要，不知道是哪个模型找到的 → 对比公平。
+
+**公平金标（562 对）重排名：**
+
+| 模型 | nDCG@10 | recall@10 | MRR@10 |
+|------|---------|-----------|--------|
+| **BAAI/bge-large-en-v1.5** | **0.948** | 0.545 | 1.000 |
+| thenlper/gte-large | 0.938 | 0.541 | 0.967 |
+| thenlper/gte-small（旧生产） | 0.899 | 0.505 | 0.967 |
+
+- 在**有偏**旧金标上大模型被低估（0.75/0.78），差距全是 pooling bias 的假象。
+- **结论：去偏后两个大模型均胜过 gte-small，`bge-large-en-v1.5` 最佳 → 选为生产模型。** 推翻了 ③ 的「gte-small≈最佳」（彼时未池化大模型）。
+- 已切换：`config.SEARCH_MODEL=BAAI/bge-large-en-v1.5` + 查询前缀；`papers_embeddings.npy` 换为 bge-large 向量；`check_search_quality.py` 基线更新为 0.948/0.545/1.000（生产路径复现通过）。
+- 判定存档：pool_large_to_judge.csv、judgment_large_pool.tsv、judgment_large_flagged.csv。
+- ⚠️ 补判是 LLM 判的，排名可靠但绝对分数受判定宽松度影响；人工抽查可进一步加固。

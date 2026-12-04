@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Bake the search model (config.SEARCH_MODEL) into the image so a cold start needs no
 # download. HF Spaces run the container as uid 1000, so keep the cache outside /root.
 ENV HF_HOME=/app/.hf-cache
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('thenlper/gte-small')"
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-large-en-v1.5')"
 ENV HF_HUB_OFFLINE=1
 
 # Backend source + the two runtime data files (see .dockerignore for what is left out)

@@ -5,12 +5,12 @@ Runs every evaluation query through litscope.searcher.search() (the exact code t
 API serves) and scores the top 10 against the manual gold set in data/eval/.
 Run this after any change to the searcher, the embeddings or the search model.
 
-Expected on the unbiased gold (458 pairs, gte-small, pure cosine similarity), with each
-paper shown once (duplicate copies merged, gold DOIs of a copy read as the copy kept):
-    nDCG@10 = 0.836   recall@10 = 0.577   MRR@10 = 0.950
-Before duplicates were merged the same ranking scored nDCG 0.840 / recall 0.558: papers
-stored twice filled two top-10 slots and, judged relevant twice, counted twice. The ranking
-itself is unchanged (identical order once copies are collapsed, on all 30 queries).
+Expected on the re-pooled gold (562 pairs, BAAI/bge-large-en-v1.5, pure cosine similarity),
+with each paper shown once (duplicate copies merged, gold DOIs of a copy read as the copy kept):
+    nDCG@10 = 0.948   recall@10 = 0.545   MRR@10 = 1.000
+The gold grew from 458 to 562 when the large models' top-10 were pooled and judged
+(scripts/repool_benchmark.py); on that fair gold bge-large beats the earlier gte-small
+(nDCG 0.899). bge needs the instruction prefix on the query only (config.SEARCH_QUERY_PREFIX).
 
 Usage (from backend/): PYTHONPATH=. python scripts/check_search_quality.py
 """
@@ -28,7 +28,7 @@ from litscope.storage import duplicate_copies
 
 EVAL_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "eval")
 TOP_K    = 10
-EXPECTED = {"ndcg@10": 0.836, "recall@10": 0.577, "mrr@10": 0.950}
+EXPECTED = {"ndcg@10": 0.948, "recall@10": 0.545, "mrr@10": 1.000}
 TOLERANCE = 0.002
 
 
