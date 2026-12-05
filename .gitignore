@@ -36,3 +36,6 @@ PLAN.md
 *.bak
 *.bak.npy
 backend/data/eval/*.npy
+deploy_finetuned.py
+backend/bge-large-is-finetuned/
+backend/data/finetune/

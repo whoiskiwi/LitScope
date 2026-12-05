@@ -28,7 +28,7 @@ from litscope.storage import duplicate_copies
 
 EVAL_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "eval")
 TOP_K    = 10
-EXPECTED = {"ndcg@10": 0.948, "recall@10": 0.545, "mrr@10": 1.000}
+EXPECTED = {"ndcg@10": 0.957, "recall@10": 0.541, "mrr@10": 1.000}
 TOLERANCE = 0.002
 
 

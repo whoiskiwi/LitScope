@@ -13,7 +13,8 @@ app_port: 7860
 FastAPI backend for LitScope — IS Literature Explorer.
 
 Semantic search over 10,031 papers from the AIS Senior Scholars' Basket of 8
-(MISQ, ISR, JMIS, EJIS, ISJ, JAIS, JIT, JSIS), using `BAAI/bge-large-en-v1.5` embeddings.
+(MISQ, ISR, JMIS, EJIS, ISJ, JAIS, JIT, JSIS), using `whoiskiwi/bge-large-is-finetuned`
+embeddings (bge-large-en-v1.5 fine-tuned on IS query→paper pairs).
 
 - `GET /api/search?q=...` — optional `journals=MISQ,EJIS`, `year_min`, `year_max`, `only_behavioral`, `top_k`, `offset`
 - `GET /api/stats` — corpus statistics

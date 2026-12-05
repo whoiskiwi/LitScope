@@ -111,10 +111,13 @@ DISPLAY_LABELS   = f"{DATA_DIR}/labels/display_pilot.json"
 #   bge-large-en-v1.5  nDCG@10=0.948  recall@10=0.545  MRR@10=1.000   ← selected
 #   gte-large          nDCG@10=0.938  recall@10=0.541  MRR@10=0.967
 #   gte-small          nDCG@10=0.899  recall@10=0.505  MRR@10=0.967   (previous choice)
+#   bge-large-en-v1.5  nDCG@10=0.954  recall@10=0.537  MRR@10=1.000   (prior production, off-the-shelf)
+# Current: a bge-large fine-tuned on IS synthetic (query→paper) pairs + hard negatives,
+# fairly re-pooled → nDCG@10=0.957 recall@10=0.541 MRR@10=1.000 (marginally beats off-the-shelf).
 # bge wants the instruction prefix on the QUERY only; documents get no prefix.
-# NOTE: papers_embeddings.npy MUST be encoded with the SAME model (bge-large, NO doc
+# NOTE: papers_embeddings.npy MUST be encoded with the SAME model (this fine-tune, NO doc
 # prefix, text = title + ". " + abstract). Keep them in sync when changing model.
-SEARCH_MODEL        = "BAAI/bge-large-en-v1.5"
+SEARCH_MODEL        = "whoiskiwi/bge-large-is-finetuned"
 SEARCH_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 # ── CSV column order ──────────────────────────────────────────────────────────

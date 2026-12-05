@@ -121,3 +121,26 @@ bge-small 是语义检索，会找到 TF-IDF 未匹配但语义高度相关的�
 - 已切换：`config.SEARCH_MODEL=BAAI/bge-large-en-v1.5` + 查询前缀；`papers_embeddings.npy` 换为 bge-large 向量；`check_search_quality.py` 基线更新为 0.948/0.545/1.000（生产路径复现通过）。
 - 判定存档：pool_large_to_judge.csv、judgment_large_pool.tsv、judgment_large_flagged.csv。
 - ⚠️ 补判是 LLM 判的，排名可靠但绝对分数受判定宽松度影响；人工抽查可进一步加固。
+
+---
+
+## ⑤ 微调 bge-large（IS 域适应）+ 再次重新池化（2026-12-05）
+
+延续④，尝试在 `BAAI/bge-large-en-v1.5` 基座上做 IS 域微调，看能否再超越现成模型。
+
+- **训练数据**：`scripts/build_finetune_data.py`。合成查询（百炼 deepseek 生成，3 条/篇）+ 旧 synthetic_queries.csv，共 **14,595 条(query→正例)对、4,860 篇**；每条用当前 bge-large 挖 4 个难负例（过滤近重复 sim>0.92、同理论）。**562 对金标的论文全部排除**（防泄漏）。
+- **微调**：Colab T4，`colab/fine-tuning/06_finetune_bge.ipynb`。MNRL（in-batch + 4 难负例），BATCH=4、max_len=256、2 epoch、lr=2e-5、梯度检查点。查询加 bge 前缀、文档不加（与生产一致）。产物 `whoiskiwi/bge-large-is-finetuned`（1024 维，结构同基座）。self-check：val recall@10（val 池内）=0.870。
+- **公平再池化**：微调版 top-10 得 **27 个金标外新候选**，deepseek+qwen 判定 22 个、5 个分歧人工裁决 → **11 个相关补入**,562 → **573 对**（备份 gold.csv.*.bak）。两模型 top-10 均已入池判定 → 对称公平。
+
+**公平金标（573 对）重排名：**
+
+| 模型 | nDCG@10 | recall@10 | MRR@10 |
+|------|---------|-----------|--------|
+| **whoiskiwi/bge-large-is-finetuned** | **0.957** | **0.541** | 1.000 |
+| BAAI/bge-large-en-v1.5（④ 的生产模型） | 0.954 | 0.537 | 1.000 |
+
+- 在旧 562 金标上微调版被低估为 0.933（自池化偏差）；去偏后 **0.957，小幅胜出且无一项更差**。
+- **结论：微调有效但处于平台期**——基座已近天花板（MRR=1.000、nDCG≈0.95），合成查询与评测查询同源、难负例由基座自挖、评测仅 30 查询,真实增益被噪声淹没。差距在噪声范围内,实为"略优"。
+- 仍选为生产：既然公平评测不输反略赢且域适应,上线微调版。`config.SEARCH_MODEL=whoiskiwi/bge-large-is-finetuned`；`papers_embeddings.npy` 换为微调向量（旧 bge-large 向量备份 .bge-large.bak）；`check_search_quality.py` 基线 0.957/0.541/1.000。
+- 判定存档：pool_ft_to_judge.csv、judgment_ft_pool.tsv、judgment_ft_flagged.csv。
+- 想要更大提升需：真实用户查询(非合成)、评测扩到 100+ 查询、更难的负例,或更弱但更有空间的基座。
