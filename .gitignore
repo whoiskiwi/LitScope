@@ -40,3 +40,4 @@ deploy_finetuned.py
 backend/bge-large-is-finetuned/
 backend/data/finetune/
 backend/data/distill/
+deploy_distill.py
