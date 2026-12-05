@@ -99,9 +99,12 @@ CLEAN_CSV       = f"{DATA_DIR}/papers_clean.csv"   # same rows; marks duplicate 
 BY_PLATFORM_CSV = f"{DATA_DIR}/papers_by_platform.csv"
 BY_PLATFORM_DIR = f"{DATA_DIR}/by_platform"
 EMBEDDINGS_FILE  = f"{DATA_DIR}/papers_embeddings.npy"
-# Labels shown on the site: those all three labelling models agree on, checked against
-# blind references (scripts/build_display_labels.py). Keyed by row of papers_classified.csv.
-DISPLAY_LABELS   = f"{DATA_DIR}/labels/display_pilot.json"
+# Labels shown on the site. Distilled coverage: 3,237 papers carry the 3-LLM consensus
+# labels (source "teacher", with evidence); the other 5,577 are labelled by an embedding
+# classifier distilled from them (source "student", no evidence), only for the (facet,class)
+# pairs the gate trusts (CV-F1 >= 0.60). See scripts/distill_*.py and data/distill/REPORT.md.
+# Keyed by row of papers_classified.csv. (Pilot 281-paper file kept as display_pilot.json.)
+DISPLAY_LABELS   = f"{DATA_DIR}/labels/display_distill.json"
 
 # ── Search embedding model ────────────────────────────────────────────────────
 # Chosen by evaluation against the manual gold set (backend/data/eval/, RESULTS.md).
