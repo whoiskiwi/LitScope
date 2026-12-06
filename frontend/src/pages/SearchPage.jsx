@@ -3,7 +3,6 @@ import { searchPapers, fetchLabelFacets } from '../api'
 import PaperDetail         from '../components/PaperDetail'
 import ResearchAngles      from '../components/ResearchAngles'
 import LabelFilters        from '../components/LabelFilters'
-import BehavioralBadge     from '../components/BehavioralBadge'
 import { useLocation, navigate } from '../router'
 import { shortAuthors }  from '../format'
 import { JOURNALS, FIRST_YEAR, LAST_YEAR } from '../data/journals'
@@ -12,7 +11,7 @@ const PAGE_SIZE   = 20
 const MAX_RESULTS = 100    // the backend's cap on offset + top_k (searcher.MAX_RESULTS)
 const SLOW_MS     = 3000   // after this long, explain that the server may be waking up
 const BEHAVIORAL  = 'research_tradition:behavioral'
-const CARD_FACETS = ['is_topic', 'method.design', 'method.data_source']   // AI labels shown on result cards
+const CARD_FACETS = ['is_topic', 'research_tradition', 'application_domain']   // AI labels shown on result cards (all cover the full corpus)
 const CARD_CHIPS  = 6
 
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => LAST_YEAR - i)
@@ -111,13 +110,10 @@ function ResultCard({ paper, rank, selectedLabels, onSelect }) {
       onMouseLeave={e => e.currentTarget.style.boxShadow = 'none'}
     >
       {/* Title row */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-        <h4 style={{ margin: 0, fontSize: 15, lineHeight: 1.4, flex: 1 }}>
-          <span style={{ color: '#aaa', fontWeight: 400, marginRight: 6 }}>{rank}.</span>
-          {paper.title}
-        </h4>
-        <BehavioralBadge paper={paper} />
-      </div>
+      <h4 style={{ margin: 0, fontSize: 15, lineHeight: 1.4 }}>
+        <span style={{ color: '#aaa', fontWeight: 400, marginRight: 6 }}>{rank}.</span>
+        {paper.title}
+      </h4>
 
       {/* Meta row */}
       <div style={{ marginTop: 6, fontSize: 13, color: '#666', display: 'flex', gap: 16, flexWrap: 'wrap' }}>

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import BehavioralBadge from './BehavioralBadge'
 import AiLabels from './AiLabels'
 
 function isValidDoi(doi) {
@@ -60,7 +59,6 @@ export default function PaperDetail({ paper, onClose }) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '12px 0' }}>
           <Tag label={paper.venue || paper.platform || paper.journal} />
           <Tag label={paper.year} />
-          <BehavioralBadge paper={paper} />
           {paper.confidence && <Tag label={`Confidence: ${paper.confidence}`} />}
         </div>
 
